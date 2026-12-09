@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Penerjemah Menu Budaya &amp; Kartu Pesan</string>
+    <string name="splash_badge">Lensa AI · Pelindung Alergi · Siap Offline</string>
+    <string name="nav_lens">Lensa</string>
+    <string name="nav_saved">Riwayat</string>
+    <string name="nav_guide">Panduan</string>
+    <string name="nav_profile">Pas</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Foto Menu</string>
+    <string name="action_pick_photo">Impor Foto</string>
+    <string name="action_paste_text">Ketik / Tempel</string>
+    <string name="action_show_waiter">Kartu Pelayan</string>
+    <string name="action_listen_local">Ucapkan Pesanan</string>
+    <string name="action_listen">Dengar</string>
+    <string name="action_stop">Berhenti</string>
+    <string name="action_retry_ai">Coba AI Lagi</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_next">Lanjut</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_clear_all">Hapus Semua</string>
+    <string name="action_reset">Atur Ulang</string>
+    <string name="action_later">Nanti Saja</string>
+    <string name="action_never_ask">Jangan Tanya Lagi</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Aman</string>
+    <string name="status_caution">Waspada</string>
+    <string name="status_high_risk">Risiko Tinggi</string>
+    <string name="status_offline">Mode Offline</string>
+    <string name="status_online_cache">Room DB Siap Offline</string>
+    <string name="label_photo">Foto</string>
+    <string name="label_ocr_saved">OCR Tersimpan</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Konteks budaya hidangan asli</string>
+    <string name="home_hero_headline">Foto menu asing apa saja.\nPesan seperti warga lokal.</string>
+    <string name="home_paste_title">Tempel Teks Menu</string>
+    <string name="home_paste_hint">Tempel nama hidangan atau harga</string>
+    <string name="home_sample_title">Coba Menu Contoh</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Izin Kamera Diperlukan</string>
+    <string name="camera_permission_rationale">Menu Lens memakai kamera untuk membaca menu di tempat redup. Anda juga bisa mengimpor foto menu.</string>
+    <string name="camera_permission_grant">Izinkan Kamera</string>
+    <string name="camera_try_sample">Coba Menu Tokyo</string>
+    <string name="camera_flashlight_on">Matikan senter</string>
+    <string name="camera_flashlight_off">Nyalakan senter</string>
+    <string name="camera_flashlight_unavailable">Senter tidak tersedia di perangkat ini</string>
+    <string name="camera_pinch_zoom_hint">Cubit untuk zoom · Ketuk untuk fokus</string>
+    <string name="camera_status_torch_on">Senter Aktif · Arahkan ke menu</string>
+    <string name="camera_status_frame">Arahkan ke menu · Cubit untuk zoom</string>
+    <string name="camera_light_on">Lampu Aktif</string>
+    <string name="camera_light_off">Lampu</string>
+    <string name="camera_set_shield">Atur Pelindung</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Mulai Jelajah</string>
+    <string name="onboard_p1_title">Foto Menu Asing Apa Saja</string>
+    <string name="onboard_p1_body">Perbesar tulisan kecil, nyalakan senter, dan pahami hidangan dengan catatan budaya asli.</string>
+    <string name="onboard_p2_title">Pesan Seperti Warga Lokal</string>
+    <string name="onboard_p2_body">Tampilkan Kartu Pelayan layar penuh dengan tulisan lokal, audio pengucapan, dan catatan alergi.</string>
+    <string name="onboard_p3_title">Offline di Mana Saja</string>
+    <string name="onboard_p3_body">Foto, teks OCR, dan terjemahan tersimpan lokal di Room meski tanpa kuota roaming.</string>
+    <string name="onboard_p4_title">Atur Pelindung Diet</string>
+    <string name="onboard_p4_body">Pilih alergen di bawah untuk memberi sorotan warna pada hasil pindaian dan Kartu Pelayan.</string>
+    <string name="onboard_quick_select">Pilih Cepat</string>
+    <string name="onboard_optional">Opsional</string>
+    <string name="onboard_preview_hint">Aktifkan Bebas Gluten atau Vegan untuk pratinjau langsung.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Riwayat</string>
+    <string name="history_search_hint">Cari teks OCR atau terjemahan…</string>
+    <string name="history_tab_menus">Menu (%1$d)</string>
+    <string name="history_tab_dishes">Hidangan (%1$d)</string>
+    <string name="history_tab_saved">Tersimpan (%1$d)</string>
+    <string name="history_empty_title">Belum Ada Menu Tersimpan</string>
+    <string name="history_empty_body">Menu yang dipindai menyimpan foto, OCR, dan terjemahan secara lokal untuk akses offline.</string>
+    <string name="history_scan_first">Pindai Menu Pertama</string>
+    <string name="history_delete_title">Hapus Menu Tersimpan?</string>
+    <string name="history_open_offline">Ketuk untuk buka offline →</string>
+    <string name="guide_title">Panduan Offline</string>
+    <string name="guide_subtitle">Panduan hidangan &amp; audio tanpa kuota</string>
+    <string name="guide_search_hint">Cari pho, ramen, mole…</string>
+    <string name="guide_empty_title">Tidak Ada Hidangan Cocok</string>
+    <string name="guide_empty_body">Coba kata kunci lain atau atur ulang filter.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Preferensi Diet &amp; Alergi</string>
+    <string name="dietary_custom_title">Alergen Kustom</string>
+    <string name="dietary_custom_hint">mis. Wijen, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Sorotan Pindaian</string>
+    <string name="dietary_strict_title">Peringatan Bahan Tersembunyi Ketat</string>
+    <string name="dietary_pin_safe_title">Sematkan Hidangan Aman di Atas</string>
+    <string name="dietary_preview_title">Pratinjau Kartu Pelayan</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Diet &amp; Pas</string>
+    <string name="profile_subtitle">Keamanan makan, saldo &amp; pengaturan</string>
+    <string name="profile_eco_lite">Mode Eco Lite</string>
+    <string name="profile_about_title">Tentang &amp; Dukungan</string>
+    <string name="profile_support_cta">Dukung Menu Lens</string>
+    <string name="profile_replay_tour">Ulangi Tur Awal</string>
+    <string name="profile_share_app">Bagikan App</string>
+    <string name="profile_rate_app">Beri Nilai</string>
+    <string name="profile_check_update">Cek Pembaruan</string>
+    <string name="profile_activity_title">Log Aktivitas Lokal</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Volume media kecil atau bisu — naikkan agar pelayan dapat mendengar.</string>
+    <string name="scanning_title">Menerjemahkan Menu</string>
+    <string name="scanning_fallback_note">Beralih otomatis ke Flash-Lite atau Offline saat sinyal lemah</string>
+    <string name="error_decode_title">Gagal Membaca Menu</string>
+    <string name="error_back_lens">Kembali ke Lensa</string>
+    <string name="error_open_guide">Buka Panduan Offline</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Suka dengan Menu Lens?</string>
+    <string name="prompt_rate_body">Jika Menu Lens membantu Anda memesan makanan di luar negeri dengan tenang, ulasan singkat membantu pelancong lain.</string>
+    <string name="prompt_rate_cta">Nilai di Google Play</string>
+    <string name="prompt_rate_already">Sudah Dinilai</string>
+    <string name="prompt_share_title">Bagikan ke Sesama Pelancong</string>
+    <string name="prompt_share_body">Ada teman yang akan bepergian? Bagikan Menu Lens agar mereka bisa membaca menu asing dan alergen secara offline.</string>
+    <string name="prompt_share_cta">Bagikan Aplikasi</string>
+    <string name="prompt_share_text">Terjemahkan menu asing, deteksi alergen tersembunyi, dan pesan dengan Kartu Pelayan lokal memakai Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Pembaruan Tersedia</string>
+    <string name="prompt_update_body">Versi terbaru Menu Lens tersedia di Google Play dengan pembacaan menu dan panduan offline lebih baik.</string>
+    <string name="prompt_update_cta">Perbarui Sekarang</string>
+</resources>

@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Dịch thực đơn văn hóa &amp; Thẻ gọi món</string>
+    <string name="splash_badge">Ống kính AI · Khiên dị ứng · Dùng ngoại tuyến</string>
+    <string name="nav_lens">Quét</string>
+    <string name="nav_saved">Lịch sử</string>
+    <string name="nav_guide">Cẩm nang</string>
+    <string name="nav_profile">Thẻ</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Chụp thực đơn</string>
+    <string name="action_pick_photo">Chọn ảnh</string>
+    <string name="action_paste_text">Nhập hoặc dán</string>
+    <string name="action_show_waiter">Thẻ gọi món</string>
+    <string name="action_listen_local">Đọc món</string>
+    <string name="action_listen">Nghe</string>
+    <string name="action_stop">Dừng</string>
+    <string name="action_retry_ai">Thử lại AI</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_next">Tiếp</string>
+    <string name="action_skip">Bỏ qua</string>
+    <string name="action_done">Xong</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_clear_all">Xóa hết</string>
+    <string name="action_reset">Đặt lại</string>
+    <string name="action_later">Để sau</string>
+    <string name="action_never_ask">Không hỏi lại</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">An toàn</string>
+    <string name="status_caution">Lưu ý</string>
+    <string name="status_high_risk">Rủi ro cao</string>
+    <string name="status_offline">Ngoại tuyến</string>
+    <string name="status_online_cache">Lưu Room ngoại tuyến</string>
+    <string name="label_photo">Ảnh</string>
+    <string name="label_ocr_saved">Đã lưu OCR</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Hiểu rõ ngữ cảnh văn hóa món ăn</string>
+    <string name="home_hero_headline">Chụp mọi thực đơn nước ngoài.\nGọi món như người bản địa.</string>
+    <string name="home_paste_title">Dán nội dung thực đơn</string>
+    <string name="home_paste_hint">Dán tên món hoặc giá</string>
+    <string name="home_sample_title">Thử thực đơn mẫu</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Cần quyền camera</string>
+    <string name="camera_permission_rationale">Menu Lens dùng camera để đọc thực đơn trong quán thiếu sáng. Bạn cũng có thể chọn ảnh có sẵn.</string>
+    <string name="camera_permission_grant">Cho phép camera</string>
+    <string name="camera_try_sample">Thử thực đơn Tokyo</string>
+    <string name="camera_flashlight_on">Tắt đèn pin</string>
+    <string name="camera_flashlight_off">Bật đèn pin</string>
+    <string name="camera_flashlight_unavailable">Thiết bị này không có đèn pin</string>
+    <string name="camera_pinch_zoom_hint">Chụm để thu phóng · Chạm để lấy nét</string>
+    <string name="camera_status_torch_on">Đã bật đèn · Canh thực đơn</string>
+    <string name="camera_status_frame">Canh thực đơn · Chụm để phóng to</string>
+    <string name="camera_light_on">Đèn bật</string>
+    <string name="camera_light_off">Đèn pin</string>
+    <string name="camera_set_shield">Đặt khiên dị ứng</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Bắt đầu</string>
+    <string name="onboard_p1_title">Chụp mọi thực đơn ngoại ngữ</string>
+    <string name="onboard_p1_body">Phóng to chữ nhỏ, bật đèn pin và giải mã món ăn kèm ghi chú văn hóa chuẩn xác.</string>
+    <string name="onboard_p2_title">Gọi món như người bản địa</string>
+    <string name="onboard_p2_body">Hiển thị Thẻ gọi món toàn màn hình với chữ bản địa, phát âm và lưu ý dị ứng.</string>
+    <string name="onboard_p3_title">Dùng ngoại tuyến mọi nơi</string>
+    <string name="onboard_p3_body">Ảnh, văn bản OCR và bản dịch lưu cục bộ trên Room, dùng mượt ngay cả khi mất mạng.</string>
+    <string name="onboard_p4_title">Thiết lập khiên dị ứng</string>
+    <string name="onboard_p4_body">Chọn chất gây dị ứng để tô màu cảnh báo món ăn và tự động cập nhật Thẻ gọi món.</string>
+    <string name="onboard_quick_select">Chọn nhanh</string>
+    <string name="onboard_optional">Tùy chọn</string>
+    <string name="onboard_preview_hint">Bật Không gluten hoặc Thuần chay để xem trước màu cảnh báo.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Lịch sử</string>
+    <string name="history_search_hint">Tìm văn bản OCR hoặc bản dịch…</string>
+    <string name="history_tab_menus">Thực đơn (%1$d)</string>
+    <string name="history_tab_dishes">Món ăn (%1$d)</string>
+    <string name="history_tab_saved">Đã lưu (%1$d)</string>
+    <string name="history_empty_title">Chưa có thực đơn nào</string>
+    <string name="history_empty_body">Thực đơn đã quét sẽ lưu ảnh, OCR và bản dịch trên máy để xem ngoại tuyến.</string>
+    <string name="history_scan_first">Quét thực đơn đầu tiên</string>
+    <string name="history_delete_title">Xóa thực đơn đã lưu?</string>
+    <string name="history_open_offline">Chạm để mở ngoại tuyến →</string>
+    <string name="guide_title">Cẩm nang ngoại tuyến</string>
+    <string name="guide_subtitle">Tra cứu món &amp; phát âm không tốn lượt</string>
+    <string name="guide_search_hint">Tìm phở, ramen, mole…</string>
+    <string name="guide_empty_title">Không tìm thấy món phù hợp</string>
+    <string name="guide_empty_body">Thử từ khóa khác hoặc đặt lại bộ lọc.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Chế độ ăn &amp; Dị ứng</string>
+    <string name="dietary_custom_title">Chất dị ứng tùy chỉnh</string>
+    <string name="dietary_custom_hint">vd: Mè, bột ngọt, kiwi</string>
+    <string name="dietary_behavior_title">Hiển thị cảnh báo quét</string>
+    <string name="dietary_strict_title">Cảnh báo nguyên liệu ẩn nghiêm ngặt</string>
+    <string name="dietary_pin_safe_title">Đưa món an toàn lên đầu</string>
+    <string name="dietary_preview_title">Xem trước Thẻ gọi món</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Chế độ ăn &amp; Thẻ</string>
+    <string name="profile_subtitle">An toàn bàn ăn, lượt quét &amp; cài đặt</string>
+    <string name="profile_eco_lite">Chế độ Eco Lite</string>
+    <string name="profile_about_title">Giới thiệu &amp; Ủng hộ</string>
+    <string name="profile_support_cta">Ủng hộ Menu Lens</string>
+    <string name="profile_replay_tour">Xem lại hướng dẫn</string>
+    <string name="profile_share_app">Chia sẻ</string>
+    <string name="profile_rate_app">Đánh giá</string>
+    <string name="profile_check_update">Cập nhật</string>
+    <string name="profile_activity_title">Nhật ký cục bộ</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Âm lượng đang nhỏ hoặc tắt — hãy tăng âm lượng để nhân viên nghe rõ.</string>
+    <string name="scanning_title">Đang giải mã thực đơn</string>
+    <string name="scanning_fallback_note">Tự chuyển sang Flash-Lite hoặc Ngoại tuyến khi sóng yếu</string>
+    <string name="error_decode_title">Không thể đọc thực đơn</string>
+    <string name="error_back_lens">Quay lại Ống kính</string>
+    <string name="error_open_guide">Mở Cẩm nang ngoại tuyến</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Bạn thích Menu Lens chứ?</string>
+    <string name="prompt_rate_body">Nếu Menu Lens giúp bạn tự tin gọi món khi du lịch, một đánh giá nhanh sẽ giúp nhiều người khác biết đến ứng dụng.</string>
+    <string name="prompt_rate_cta">Đánh giá trên Google Play</string>
+    <string name="prompt_rate_already">Đã đánh giá</string>
+    <string name="prompt_share_title">Chia sẻ với bạn đồng hành</string>
+    <string name="prompt_share_body">Có ai sắp đi du lịch không? Chia sẻ Menu Lens để họ dịch thực đơn và kiểm tra dị ứng ngoại tuyến.</string>
+    <string name="prompt_share_cta">Chia sẻ ứng dụng</string>
+    <string name="prompt_share_text">Dịch thực đơn nước ngoài, phát hiện chất dị ứng ẩn và gọi món bằng Thẻ gọi món với Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Đã có bản cập nhật mới</string>
+    <string name="prompt_update_body">Phiên bản Menu Lens mới trên Google Play giúp đọc thực đơn chính xác hơn và thêm món ngoại tuyến.</string>
+    <string name="prompt_update_cta">Cập nhật ngay</string>
+</resources>

@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Kültürel Menü Çevirici &amp; Garson Kartı</string>
+    <string name="splash_badge">Yapay Zeka · Alerjen Kalkanı · Çevrimdışı</string>
+    <string name="nav_lens">Lens</string>
+    <string name="nav_saved">Geçmiş</string>
+    <string name="nav_guide">Rehber</string>
+    <string name="nav_profile">Kart</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Menüyü Tara</string>
+    <string name="action_pick_photo">Fotoğraf Seç</string>
+    <string name="action_paste_text">Yaz veya Yapıştır</string>
+    <string name="action_show_waiter">Garson Kartı</string>
+    <string name="action_listen_local">Siparişi Oku</string>
+    <string name="action_listen">Dinle</string>
+    <string name="action_stop">Durdur</string>
+    <string name="action_retry_ai">AI Tekrar Dene</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_next">İleri</string>
+    <string name="action_skip">Atla</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_clear_all">Tümünü Temizle</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="action_later">Şimdi Değil</string>
+    <string name="action_never_ask">Bir Daha Sorma</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Güvenli</string>
+    <string name="status_caution">Dikkat</string>
+    <string name="status_high_risk">Yüksek Risk</string>
+    <string name="status_offline">Çevrimdışı Mod</string>
+    <string name="status_online_cache">Çevrimdışı Room DB</string>
+    <string name="label_photo">Fotoğraf</string>
+    <string name="label_ocr_saved">OCR Kaydedildi</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Gerçek kültürel yemek bağlamı</string>
+    <string name="home_hero_headline">Yabancı menüleri çekin.\nYerli gibi sipariş verin.</string>
+    <string name="home_paste_title">Menü Metni Yapıştır</string>
+    <string name="home_paste_hint">Yemek adlarını veya fiyatları yapıştırın</string>
+    <string name="home_sample_title">Örnek Menüleri Dene</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Kamera İzni Gerekli</string>
+    <string name="camera_permission_rationale">Menu Lens loş ışıklı restoranlarda menü okumak için kamerayı kullanır. İsterseniz fotoğraf da yükleyebilirsiniz.</string>
+    <string name="camera_permission_grant">Kameraya İzin Ver</string>
+    <string name="camera_try_sample">Tokyo Menüsünü Dene</string>
+    <string name="camera_flashlight_on">Feneri kapat</string>
+    <string name="camera_flashlight_off">Feneri aç</string>
+    <string name="camera_flashlight_unavailable">Bu cihazda fener bulunmuyor</string>
+    <string name="camera_pinch_zoom_hint">Yakınlaştırmak için sıkıştır · Odak için dokun</string>
+    <string name="camera_status_torch_on">Fener Açık · Menüyü çerçevele</string>
+    <string name="camera_status_frame">Menüyü çerçevele · Yakınlaştır</string>
+    <string name="camera_light_on">Işık Açık</string>
+    <string name="camera_light_off">Işık</string>
+    <string name="camera_set_shield">Alerjen Kalkanı</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Keşfetmeye Başla</string>
+    <string name="onboard_p1_title">Her Yabancı Menüyü Tara</string>
+    <string name="onboard_p1_body">Küçük yazıları yakınlaştır, feneri aç ve yemekleri gerçek kültürel notlarla çöz.</string>
+    <string name="onboard_p2_title">Yerli Gibi Sipariş Ver</string>
+    <string name="onboard_p2_body">Yerel dil, sesli telaffuz ve alerji notlarıyla tam ekran Garson Kartı göster.</string>
+    <string name="onboard_p3_title">Her Yerde Çevrimdışı</string>
+    <string name="onboard_p3_body">Fotoğraflar, OCR metinleri ve çeviriler mobil veri olmadan da Room içinde yerel saklanır.</string>
+    <string name="onboard_p4_title">Beslenme Kalkanını Ayarla</string>
+    <string name="onboard_p4_body">Taranan yemekleri renklendirmek ve Garson Kartını güncellemek için alerjenlerini seç.</string>
+    <string name="onboard_quick_select">Hızlı Seçim</string>
+    <string name="onboard_optional">İsteğe Bağlı</string>
+    <string name="onboard_preview_hint">Canlı vurgulamayı görmek için Glutensiz veya Vegan seç.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Geçmiş</string>
+    <string name="history_search_hint">OCR metni veya çeviri ara…</string>
+    <string name="history_tab_menus">Menüler (%1$d)</string>
+    <string name="history_tab_dishes">Yemekler (%1$d)</string>
+    <string name="history_tab_saved">Kaydedilen (%1$d)</string>
+    <string name="history_empty_title">Kayıtlı Menü Yok</string>
+    <string name="history_empty_body">Taranan menüler çevrimdışı erişim için fotoğraf, OCR ve çevirileri yerel olarak kaydeder.</string>
+    <string name="history_scan_first">İlk Menüyü Tara</string>
+    <string name="history_delete_title">Kayıtlı menü silinsin mi?</string>
+    <string name="history_open_offline">Çevrimdışı açmak için dokun →</string>
+    <string name="guide_title">Çevrimdışı Rehber</string>
+    <string name="guide_subtitle">Kotasız yemek rehberi &amp; sipariş sesi</string>
+    <string name="guide_search_hint">Pho, ramen, mole ara…</string>
+    <string name="guide_empty_title">Eşleşen Yemek Yok</string>
+    <string name="guide_empty_body">Başka bir anahtar kelime dene veya filtreleri sıfırla.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Beslenme &amp; Alerjenler</string>
+    <string name="dietary_custom_title">Özel Alerjenler</string>
+    <string name="dietary_custom_hint">örn. Susam, MSG, Kivi</string>
+    <string name="dietary_behavior_title">Tarama Vurgulama</string>
+    <string name="dietary_strict_title">Sıkı Gizli Malzeme Uyarıları</string>
+    <string name="dietary_pin_safe_title">Güvenli Yemekleri Üste Sabitle</string>
+    <string name="dietary_preview_title">Garson Kartı Önizleme</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Beslenme &amp; Kart</string>
+    <string name="profile_subtitle">Masa güvenliği, bakiye ve ayarlar</string>
+    <string name="profile_eco_lite">Eco Lite Modu</string>
+    <string name="profile_about_title">Hakkında &amp; Destek</string>
+    <string name="profile_support_cta">Menu Lens\'i Destekle</string>
+    <string name="profile_replay_tour">Tanıtımı Tekrar İzle</string>
+    <string name="profile_share_app">Uygulamayı Paylaş</string>
+    <string name="profile_rate_app">Değerlendir</string>
+    <string name="profile_check_update">Güncellemeleri Kontrol Et</string>
+    <string name="profile_activity_title">Yerel Etkinlik Günlüğü</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Medya sesi kısık veya kapalı — garsonun duyması için sesi açın.</string>
+    <string name="scanning_title">Menü Çözülüyor</string>
+    <string name="scanning_fallback_note">Sinyal düşerse otomatik Flash-Lite veya Çevrimdışı moda geçer</string>
+    <string name="error_decode_title">Menü Okunamadı</string>
+    <string name="error_back_lens">Lense Dön</string>
+    <string name="error_open_guide">Çevrimdışı Rehberi Aç</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Menu Lens\'i beğendiniz mi?</string>
+    <string name="prompt_rate_body">Yurt dışında güvenle sipariş vermenize yardımcı olduysa hızlı bir puan diğer gezginlere yol gösterir.</string>
+    <string name="prompt_rate_cta">Google Play\'de Değerlendir</string>
+    <string name="prompt_rate_already">Zaten Değerlendirdim</string>
+    <string name="prompt_share_title">Gezginlerle Paylaş</string>
+    <string name="prompt_share_body">Seyahat planlayan bir tanıdığınız mı var? Çevrimdışı menü ve alerjen desteği için Menu Lens\'i paylaşın.</string>
+    <string name="prompt_share_cta">Uygulamayı Paylaş</string>
+    <string name="prompt_share_text">Menu Lens ile yabancı menüleri çözün, gizli alerjenleri görün ve Garson Kartı ile sipariş verin: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Güncelleme Mevcut</string>
+    <string name="prompt_update_body">Geliştirilmiş menü okuma ve çevrimdışı yemek rehberiyle yeni Menu Lens sürümü Google Play\'de hazır.</string>
+    <string name="prompt_update_cta">Şimdi Güncelle</string>
+</resources>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Menu Lens</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --text: #1f1b18;
+      --muted: #5c534c;
+      --accent: #b84a2a;
+      --border: #e8dfd5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151210;
+        --card: #1f1b18;
+        --text: #f5efe8;
+        --muted: #b8ada3;
+        --accent: #e07a5f;
+        --border: #332c27;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 56px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .pill {
+      display: inline-block;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">Menu Lens · com.soloprono.menulens</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>Effective Date:</strong> December 8, 2026<br />
+      <strong>Developer Contact:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+    </p>
+
+    <p>
+      Menu Lens is an independent, ad-free travel and dining utility designed to help travelers read
+      foreign restaurant menus, understand cultural dish context, check dietary allergens, and order
+      confidently—online or offline. We built Menu Lens with a privacy-first architecture: we do not
+      sell your data, we do not embed third-party advertising SDKs, and we do not require account
+      registration to use the app.
+    </p>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>The following data stays strictly on your device unless you choose to export or share it:</p>
+    <ul>
+      <li><strong>Scanned Menus &amp; History (Room Database):</strong> Captured or imported menu photos, extracted OCR text, cultural dish translations, and your saved favorite dishes are stored locally so you can reopen past menus offline.</li>
+      <li><strong>Dietary &amp; Allergen Preferences (Jetpack DataStore):</strong> Your selected dietary filters (such as Gluten-Free, Nut-Free, Vegan) and custom allergen triggers are stored locally to highlight dishes and populate your Waiter Card.</li>
+      <li><strong>On-Device Activity &amp; Prompt Counters:</strong> Basic non-personal interaction counters (such as completed scans, app launch counts, and cooldown timestamps) are stored locally on-device solely to minimize prompt frequency and prevent repetitive pop-ups. These logs are never transmitted to advertising networks or data brokers.</li>
+      <li><strong>Optional User-Provided API Key (BYOK):</strong> If you optionally enter your own Gemini API key, it is stored locally on your device in protected storage and sent only to Google’s Gemini API when you initiate a scan.</li>
+    </ul>
+
+    <h2>2. Permissions &amp; Hardware Access</h2>
+    <ul>
+      <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used only when you open the camera scanner to frame a menu, pinch-to-zoom, and toggle the device flashlight in dimly lit restaurants. No background recording or silent capture ever occurs.</li>
+      <li><strong>Photo Selection (Zero-Permission Android Photo Picker):</strong> When importing an existing menu photo, Menu Lens uses the Android system Photo Picker so you grant access only to the single image you choose—without broad gallery or storage permissions.</li>
+      <li><strong>Network State &amp; Internet:</strong> Used to detect offline status automatically and perform cloud AI menu decoding when you are online.</li>
+      <li><strong>Device Audio / Text-to-Speech:</strong> Pronunciation playback on Waiter Cards uses Android’s built-in on-device Text-to-Speech engine.</li>
+    </ul>
+
+    <h2>3. Cloud AI Menu Decoding (Firebase AI Logic)</h2>
+    <p>
+      When you scan or submit a menu while online, the selected menu image or menu text (together
+      with your active dietary restriction labels, if any) is transmitted over HTTPS to Google’s
+      Firebase AI Logic / Gemini service solely to extract OCR text, translate dishes, identify
+      cultural notes, and flag potential allergens. Firebase App Check is used to protect backend
+      endpoints from automated abuse. We do not maintain a developer server that stores or profiles
+      your dining history.
+    </p>
+
+    <h2>4. Voluntary Support &amp; In-App Contributions</h2>
+    <ul>
+      <li><strong>Google Play Billing:</strong> Optional one-time tips made through Google Play are processed exclusively by Google Play Billing. Menu Lens receives only a purchase confirmation token to unlock your local Active Supporter badge and permanently silence support reminders.</li>
+      <li><strong>External Tip Links (PayPal &amp; Ko-fi):</strong> If you choose to open PayPal or Ko-fi, your browser or PayPal app handles the transaction directly under their respective privacy policies. Menu Lens never collects or sees your payment card or banking details.</li>
+    </ul>
+
+    <h2>5. Third-Party Services</h2>
+    <p>Menu Lens integrates only the essential services required to deliver its core features:</p>
+    <ul>
+      <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Play Services &amp; Google Play Billing</a></li>
+      <li><a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase AI Logic &amp; Firebase App Check</a></li>
+    </ul>
+    <p>Menu Lens contains <strong>no advertising SDKs</strong> and <strong>no cross-app tracking</strong>.</p>
+
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <p>
+      Because your scanned menus, dietary settings, and local event counters reside on your device,
+      you have full control over retention at all times:
+    </p>
+    <ul>
+      <li>Delete any saved menu or cached dish directly inside the <strong>History</strong> tab.</li>
+      <li>Reset dietary rules or remove a saved BYOK key anytime inside <strong>Pass &amp; Settings</strong>.</li>
+      <li>Clearing app storage in Android Settings or uninstalling Menu Lens permanently removes all local data stored by the app.</li>
+    </ul>
+
+    <h2>7. Children’s Privacy</h2>
+    <p>
+      Menu Lens is a general-audience dining and travel tool and does not knowingly collect personal
+      information from children under 13 (or the applicable age of digital consent in your region).
+    </p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect app improvements or legal
+      requirements. The updated version will always be published with a revised effective date.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or how Menu Lens handles your data, please
+      contact the developer at <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>

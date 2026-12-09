@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Traduttore culturale di menu e scheda</string>
+    <string name="splash_badge">Lente IA · Scudo allergeni · Offline</string>
+    <string name="nav_lens">Lente</string>
+    <string name="nav_saved">Cronologia</string>
+    <string name="nav_guide">Guida</string>
+    <string name="nav_profile">Pass</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Scatta menu</string>
+    <string name="action_pick_photo">Importa foto</string>
+    <string name="action_paste_text">Scrivi o incolla</string>
+    <string name="action_show_waiter">Scheda cameriere</string>
+    <string name="action_listen_local">Pronuncia ordine</string>
+    <string name="action_listen">Ascolta</string>
+    <string name="action_stop">Ferma</string>
+    <string name="action_retry_ai">Riprova IA</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_next">Avanti</string>
+    <string name="action_skip">Salta</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_add">Aggiungi</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_clear_all">Cancella tutto</string>
+    <string name="action_reset">Ripristina</string>
+    <string name="action_later">Non ora</string>
+    <string name="action_never_ask">Non chiedere più</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Sicuro</string>
+    <string name="status_caution">Attenzione</string>
+    <string name="status_high_risk">Alto rischio</string>
+    <string name="status_offline">Modalità offline</string>
+    <string name="status_online_cache">Room DB offline</string>
+    <string name="label_photo">Foto</string>
+    <string name="label_ocr_saved">OCR salvato</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Vero contesto culturale dei piatti</string>
+    <string name="home_hero_headline">Scatta ogni menu estero.\nOrdina come un locale.</string>
+    <string name="home_paste_title">Incolla testo del menu</string>
+    <string name="home_paste_hint">Incolla piatti o prezzi</string>
+    <string name="home_sample_title">Prova menu di esempio</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Serve accesso fotocamera</string>
+    <string name="camera_permission_rationale">Menu Lens usa la fotocamera per leggere menu al buio. Puoi anche importare una foto.</string>
+    <string name="camera_permission_grant">Consenti fotocamera</string>
+    <string name="camera_try_sample">Prova menu di Tokyo</string>
+    <string name="camera_flashlight_on">Spegni torcia</string>
+    <string name="camera_flashlight_off">Accendi torcia</string>
+    <string name="camera_flashlight_unavailable">Torcia non disponibile su questo dispositivo</string>
+    <string name="camera_pinch_zoom_hint">Pizzica per zoom · Tocca per fuoco</string>
+    <string name="camera_status_torch_on">Torcia attiva · Inquadra il menu</string>
+    <string name="camera_status_frame">Inquadra il menu · Pizzica per zoom</string>
+    <string name="camera_light_on">Luce on</string>
+    <string name="camera_light_off">Luce</string>
+    <string name="camera_set_shield">Imposta scudo</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Inizia</string>
+    <string name="onboard_p1_title">Scatta ogni menu</string>
+    <string name="onboard_p1_body">Ingrandisci i caratteri piccoli, accendi la torcia e scopri i piatti con note culturali vere.</string>
+    <string name="onboard_p2_title">Ordina come un locale</string>
+    <string name="onboard_p2_body">Mostra la Scheda cameriere a schermo intero con scrittura locale, audio e allergie.</string>
+    <string name="onboard_p3_title">Offline ovunque</string>
+    <string name="onboard_p3_body">Foto, testo OCR e traduzioni restano salvati localmente in Room anche senza rete dati.</string>
+    <string name="onboard_p4_title">Scudo alimentare</string>
+    <string name="onboard_p4_body">Scegli gli allergeni per evidenziare a colori i piatti scansionati e aggiornare la Scheda.</string>
+    <string name="onboard_quick_select">Scelta rapida</string>
+    <string name="onboard_optional">Opzionale</string>
+    <string name="onboard_preview_hint">Attiva Senza glutine o Vegano per l\'anteprima dal vivo.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Cronologia</string>
+    <string name="history_search_hint">Cerca testo OCR o traduzioni…</string>
+    <string name="history_tab_menus">Menu (%1$d)</string>
+    <string name="history_tab_dishes">Piatti (%1$d)</string>
+    <string name="history_tab_saved">Salvati (%1$d)</string>
+    <string name="history_empty_title">Nessun menu salvato</string>
+    <string name="history_empty_body">I menu scansionati salvano foto, OCR e traduzioni in locale per la lettura offline.</string>
+    <string name="history_scan_first">Scansiona primo menu</string>
+    <string name="history_delete_title">Eliminare il menu salvato?</string>
+    <string name="history_open_offline">Apri offline →</string>
+    <string name="guide_title">Guida offline</string>
+    <string name="guide_subtitle">Piatti e audio cameriere senza quota</string>
+    <string name="guide_search_hint">Cerca pho, ramen, mole…</string>
+    <string name="guide_empty_title">Nessun piatto trovato</string>
+    <string name="guide_empty_body">Prova un\'altra parola o azzera i filtri.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Preferenze alimentari</string>
+    <string name="dietary_custom_title">Allergeni personalizzati</string>
+    <string name="dietary_custom_hint">es. Sesamo, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Evidenziazione scan</string>
+    <string name="dietary_strict_title">Avvisi ingredienti nascosti</string>
+    <string name="dietary_pin_safe_title">Piatti sicuri in alto</string>
+    <string name="dietary_preview_title">Anteprima Scheda cameriere</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Dieta e Pass</string>
+    <string name="profile_subtitle">Sicurezza a tavola, saldo e impostazioni</string>
+    <string name="profile_eco_lite">Modalità Eco Lite</string>
+    <string name="profile_about_title">Info e supporto</string>
+    <string name="profile_support_cta">Sostieni Menu Lens</string>
+    <string name="profile_replay_tour">Rivedi il tour</string>
+    <string name="profile_share_app">Condividi app</string>
+    <string name="profile_rate_app">Valuta app</string>
+    <string name="profile_check_update">Controlla aggiornamenti</string>
+    <string name="profile_activity_title">Registro locale</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Il volume multimediale è basso o muto: alzalo per farti sentire dal cameriere.</string>
+    <string name="scanning_title">Analisi menu</string>
+    <string name="scanning_fallback_note">Passa a Flash-Lite o Offline se il segnale cala</string>
+    <string name="error_decode_title">Impossibile leggere il menu</string>
+    <string name="error_back_lens">Torna a Lente</string>
+    <string name="error_open_guide">Apri guida offline</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Ti piace Menu Lens?</string>
+    <string name="prompt_rate_body">Se Menu Lens ti ha aiutato a ordinare all\'estero con sicurezza, una valutazione aiuta altri viaggiatori.</string>
+    <string name="prompt_rate_cta">Valuta su Google Play</string>
+    <string name="prompt_rate_already">Già valutata</string>
+    <string name="prompt_share_title">Condividi con altri viaggiatori</string>
+    <string name="prompt_share_body">Conosci qualcuno in partenza? Condividi Menu Lens per tradurre menu e allergeni offline.</string>
+    <string name="prompt_share_cta">Condividi app</string>
+    <string name="prompt_share_text">Decodifica menu esteri, individua allergeni nascosti e ordina con la Scheda cameriere di Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Aggiornamento disponibile</string>
+    <string name="prompt_update_body">Una nuova versione di Menu Lens è disponibile su Google Play con lettura menu migliorata.</string>
+    <string name="prompt_update_cta">Aggiorna ora</string>
+</resources>

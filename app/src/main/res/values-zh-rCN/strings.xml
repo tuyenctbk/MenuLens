@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">文化菜单解读与点餐卡</string>
+    <string name="splash_badge">AI镜头 · 过敏原防护 · 离线可用</string>
+    <string name="nav_lens">镜头</string>
+    <string name="nav_saved">历史</string>
+    <string name="nav_guide">指南</string>
+    <string name="nav_profile">通行证</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">拍摄菜单</string>
+    <string name="action_pick_photo">导入照片</string>
+    <string name="action_paste_text">输入或粘贴</string>
+    <string name="action_show_waiter">服务员点餐卡</string>
+    <string name="action_listen_local">语音点餐</string>
+    <string name="action_listen">播放</string>
+    <string name="action_stop">停止</string>
+    <string name="action_retry_ai">重试 AI</string>
+    <string name="action_close">关闭</string>
+    <string name="action_back">返回</string>
+    <string name="action_next">下一步</string>
+    <string name="action_skip">跳过</string>
+    <string name="action_done">完成</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_add">添加</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_clear_all">全部清除</string>
+    <string name="action_reset">重置</string>
+    <string name="action_later">以后再说</string>
+    <string name="action_never_ask">不再提示</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">安全</string>
+    <string name="status_caution">注意</string>
+    <string name="status_high_risk">高风险</string>
+    <string name="status_offline">离线模式</string>
+    <string name="status_online_cache">离线 Room 数据库</string>
+    <string name="label_photo">照片</string>
+    <string name="label_ocr_saved">已存 OCR</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">地道菜品文化背景解读</string>
+    <string name="home_hero_headline">拍下任意外语菜单。\n像当地人一样点餐。</string>
+    <string name="home_paste_title">粘贴菜单文字</string>
+    <string name="home_paste_hint">粘贴菜名或价格</string>
+    <string name="home_sample_title">体验示例菜单</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">需要相机权限</string>
+    <string name="camera_permission_rationale">Menu Lens 使用相机在昏暗餐厅识别外语菜单。您也可以直接导入照片。</string>
+    <string name="camera_permission_grant">允许相机</string>
+    <string name="camera_try_sample">体验东京示例菜单</string>
+    <string name="camera_flashlight_on">关闭闪光灯</string>
+    <string name="camera_flashlight_off">打开闪光灯</string>
+    <string name="camera_flashlight_unavailable">此设备不支持闪光灯</string>
+    <string name="camera_pinch_zoom_hint">双指缩放 · 点击对焦</string>
+    <string name="camera_status_torch_on">补光已开 · 对准菜单</string>
+    <string name="camera_status_frame">对准菜单 · 双指缩放</string>
+    <string name="camera_light_on">已开灯</string>
+    <string name="camera_light_off">补光</string>
+    <string name="camera_set_shield">过敏防护</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">开始探索</string>
+    <string name="onboard_p1_title">拍下任意外语菜单</string>
+    <string name="onboard_p1_body">放大细小文字、开启闪光灯，轻松获取地道菜品文化说明。</string>
+    <string name="onboard_p2_title">像当地人一样点餐</string>
+    <string name="onboard_p2_body">全屏展示当地语言点餐卡，内置语音朗读和过敏提示。</string>
+    <string name="onboard_p3_title">随时随地离线可用</string>
+    <string name="onboard_p3_body">照片、OCR 原文与翻译均保存在本地 Room，无网也能随时查看。</string>
+    <string name="onboard_p4_title">设置饮食防护</string>
+    <string name="onboard_p4_body">选择过敏原后，扫描菜品自动按风险配色高亮，并同步到点餐卡。</string>
+    <string name="onboard_quick_select">快速选择</string>
+    <string name="onboard_optional">可选</string>
+    <string name="onboard_preview_hint">切换无麸质或纯素以实时预览高亮效果。</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">历史记录</string>
+    <string name="history_search_hint">搜索 OCR 原文或翻译…</string>
+    <string name="history_tab_menus">菜单 (%1$d)</string>
+    <string name="history_tab_dishes">菜品 (%1$d)</string>
+    <string name="history_tab_saved">收藏 (%1$d)</string>
+    <string name="history_empty_title">暂无保存的菜单</string>
+    <string name="history_empty_body">扫描的菜单会将照片、OCR 和翻译保存在本地，方便离线查看。</string>
+    <string name="history_scan_first">扫描第一份菜单</string>
+    <string name="history_delete_title">删除已保存的菜单？</string>
+    <string name="history_open_offline">离线打开 →</string>
+    <string name="guide_title">离线美食指南</string>
+    <string name="guide_subtitle">零配额菜品指南与点餐语音</string>
+    <string name="guide_search_hint">搜索河粉、拉面、莫莱…</string>
+    <string name="guide_empty_title">未找到匹配菜品</string>
+    <string name="guide_empty_body">请尝试其他关键词或重置筛选。</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">饮食与过敏偏好</string>
+    <string name="dietary_custom_title">自定义过敏原</string>
+    <string name="dietary_custom_hint">例如：芝麻、味精、猕猴桃</string>
+    <string name="dietary_behavior_title">扫描高亮方式</string>
+    <string name="dietary_strict_title">严格隐藏食材提醒</string>
+    <string name="dietary_pin_safe_title">优先置顶安全菜品</string>
+    <string name="dietary_preview_title">点餐卡预览</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">饮食与通行证</string>
+    <string name="profile_subtitle">餐桌安全、额度与应用设置</string>
+    <string name="profile_eco_lite">节能轻量模式</string>
+    <string name="profile_about_title">关于与支持</string>
+    <string name="profile_support_cta">支持 Menu Lens</string>
+    <string name="profile_replay_tour">重看欢迎引导</string>
+    <string name="profile_share_app">分享应用</string>
+    <string name="profile_rate_app">给应用评分</string>
+    <string name="profile_check_update">检查更新</string>
+    <string name="profile_activity_title">本地活动记录</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">媒体音量过低或已静音，请调高音量以便服务员听清。</string>
+    <string name="scanning_title">正在解读菜单</string>
+    <string name="scanning_fallback_note">信号减弱时将自动切换至 Flash-Lite 或离线模式</string>
+    <string name="error_decode_title">无法解读该菜单</string>
+    <string name="error_back_lens">返回镜头</string>
+    <string name="error_open_guide">打开离线指南</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">喜欢 Menu Lens 吗？</string>
+    <string name="prompt_rate_body">如果 Menu Lens 帮您在海外安心点餐，简短评分能帮助更多旅行者发现它。</string>
+    <string name="prompt_rate_cta">去 Google Play 评分</string>
+    <string name="prompt_rate_already">已经评过分</string>
+    <string name="prompt_share_title">分享给同行旅伴</string>
+    <string name="prompt_share_body">有朋友正计划出国旅行？分享 Menu Lens，帮他们离线读懂外语菜单与过敏原。</string>
+    <string name="prompt_share_cta">分享应用</string>
+    <string name="prompt_share_text">使用 Menu Lens 解读外语菜单、识别隐藏过敏原并出示当地点餐卡：https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">发现新版本</string>
+    <string name="prompt_update_body">Google Play 已有新版 Menu Lens，带来更精准的菜单解读与离线菜品指南。</string>
+    <string name="prompt_update_cta">立即更新</string>
+</resources>

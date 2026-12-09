@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">सांस्कृतिक मेनू अनुवादक व ऑर्डर कार्ड</string>
+    <string name="splash_badge">AI लेंस · एलर्जी सुरक्षा · ऑफ़लाइन तैयार</string>
+    <string name="nav_lens">लेंस</string>
+    <string name="nav_saved">इतिहास</string>
+    <string name="nav_guide">गाइड</string>
+    <string name="nav_profile">पास</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">मेनू स्कैन करें</string>
+    <string name="action_pick_photo">फ़ोटो चुनें</string>
+    <string name="action_paste_text">लिखें या पेस्ट करें</string>
+    <string name="action_show_waiter">वेटर कार्ड</string>
+    <string name="action_listen_local">ऑर्डर बोलें</string>
+    <string name="action_listen">सुनें</string>
+    <string name="action_stop">रोकें</string>
+    <string name="action_retry_ai">AI फिर आज़माएँ</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_next">आगे</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_done">पूर्ण</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_clear_all">सब हटाएँ</string>
+    <string name="action_reset">रीसेट करें</string>
+    <string name="action_later">अभी नहीं</string>
+    <string name="action_never_ask">फिर न पूछें</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">सुरक्षित</string>
+    <string name="status_caution">सावधानी</string>
+    <string name="status_high_risk">उच्च जोखिम</string>
+    <string name="status_offline">ऑफ़लाइन मोड</string>
+    <string name="status_online_cache">ऑफ़लाइन Room DB</string>
+    <string name="label_photo">फ़ोटो</string>
+    <string name="label_ocr_saved">OCR सहेजा गया</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">व्यंजनों का वास्तविक सांस्कृतिक संदर्भ</string>
+    <string name="home_hero_headline">किसी भी विदेशी मेनू की फ़ोटो लें।\nस्थानीय की तरह ऑर्डर करें।</string>
+    <string name="home_paste_title">मेनू टेक्स्ट पेस्ट करें</string>
+    <string name="home_paste_hint">व्यंजन या कीमतें पेस्ट करें</string>
+    <string name="home_sample_title">नमूना मेनू आज़माएँ</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">कैमरा अनुमति आवश्यक</string>
+    <string name="camera_permission_rationale">कम रोशनी में मेनू पढ़ने के लिए कैमरा उपयोग होता है। आप बिना कैमरे के फ़ोटो भी आयात कर सकते हैं।</string>
+    <string name="camera_permission_grant">कैमरा अनुमति दें</string>
+    <string name="camera_try_sample">टोक्यो नमूना मेनू आज़माएँ</string>
+    <string name="camera_flashlight_on">फ़्लैशलाइट बंद करें</string>
+    <string name="camera_flashlight_off">फ़्लैशलाइट चालू करें</string>
+    <string name="camera_flashlight_unavailable">इस डिवाइस पर फ़्लैशलाइट उपलब्ध नहीं है</string>
+    <string name="camera_pinch_zoom_hint">ज़ूम के लिए पिंच करें · फ़ोकस हेतु टैप करें</string>
+    <string name="camera_status_torch_on">फ़्लैशलाइट चालू · मेनू फ़्रेम करें</string>
+    <string name="camera_status_frame">मेनू फ़्रेम करें · ज़ूम के लिए पिंच करें</string>
+    <string name="camera_light_on">लाइट चालू</string>
+    <string name="camera_light_off">लाइट</string>
+    <string name="camera_set_shield">एलर्जी सुरक्षा</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">शुरू करें</string>
+    <string name="onboard_p1_title">कोई भी विदेशी मेनू स्कैन करें</string>
+    <string name="onboard_p1_body">छोटे अक्षरों को ज़ूम करें, फ़्लैशलाइट चालू करें और व्यंजनों की सांस्कृतिक जानकारी जानें।</string>
+    <string name="onboard_p2_title">स्थानीय की तरह ऑर्डर करें</string>
+    <string name="onboard_p2_body">स्थानीय लिपि, ऑडियो उच्चारण और एलर्जी नोट्स के साथ फुल-स्क्रीन वेटर कार्ड दिखाएँ।</string>
+    <string name="onboard_p3_title">हर जगह ऑफ़लाइन तैयार</string>
+    <string name="onboard_p3_body">फ़ोटो, OCR टेक्स्ट और अनुवाद बिना रोमिंग डेटा के भी Room में स्थानीय रूप से सहेजे रहते हैं।</string>
+    <string name="onboard_p4_title">आहार सुरक्षा सेट करें</string>
+    <string name="onboard_p4_body">स्कैन व्यंजनों को रंग-कोड से चिह्नित करने और वेटर कार्ड अपडेट करने के लिए एलर्जी चुनें।</string>
+    <string name="onboard_quick_select">त्वरित चयन</string>
+    <string name="onboard_optional">वैकल्पिक</string>
+    <string name="onboard_preview_hint">लाइव हाइलाइट देखने के लिए ग्लूटेन-फ़्री या वीगन टॉगल करें।</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">इतिहास</string>
+    <string name="history_search_hint">OCR टेक्स्ट या अनुवाद खोजें…</string>
+    <string name="history_tab_menus">मेनू (%1$d)</string>
+    <string name="history_tab_dishes">व्यंजन (%1$d)</string>
+    <string name="history_tab_saved">सहेजे गए (%1$d)</string>
+    <string name="history_empty_title">कोई सहेजा मेनू नहीं</string>
+    <string name="history_empty_body">स्कैन किए गए मेनू ऑफ़लाइन उपयोग के लिए फ़ोटो, OCR और अनुवाद सहेजते हैं।</string>
+    <string name="history_scan_first">पहला मेनू स्कैन करें</string>
+    <string name="history_delete_title">सहेजा मेनू हटाएँ?</string>
+    <string name="history_open_offline">ऑफ़लाइन खोलने के लिए टैप करें →</string>
+    <string name="guide_title">ऑफ़लाइन गाइड</string>
+    <string name="guide_subtitle">बिना कोटा व्यंजन गाइड व ऑर्डर ऑडियो</string>
+    <string name="guide_search_hint">फ़ो, रामेन, मोले खोजें…</string>
+    <string name="guide_empty_title">कोई व्यंजन नहीं मिला</string>
+    <string name="guide_empty_body">दूसरा शब्द खोजें या फ़िल्टर रीसेट करें।</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">आहार व एलर्जी प्राथमिकताएँ</string>
+    <string name="dietary_custom_title">कस्टम एलर्जी</string>
+    <string name="dietary_custom_hint">जैसे तिल, MSG, कीवी</string>
+    <string name="dietary_behavior_title">स्कैन हाइलाइटिंग</string>
+    <string name="dietary_strict_title">छिपी सामग्री हेतु सख्त अलर्ट</string>
+    <string name="dietary_pin_safe_title">सुरक्षित व्यंजन सबसे ऊपर</string>
+    <string name="dietary_preview_title">वेटर कार्ड पूर्वावलोकन</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">आहार व पास</string>
+    <string name="profile_subtitle">टेबल सुरक्षा, बैलेंस व ऐप सेटिंग्स</string>
+    <string name="profile_eco_lite">इको लाइट मोड</string>
+    <string name="profile_about_title">परिचय व समर्थन</string>
+    <string name="profile_support_cta">Menu Lens का समर्थन करें</string>
+    <string name="profile_replay_tour">स्वागत टूर फिर देखें</string>
+    <string name="profile_share_app">ऐप साझा करें</string>
+    <string name="profile_rate_app">ऐप रेट करें</string>
+    <string name="profile_check_update">अपडेट जाँचें</string>
+    <string name="profile_activity_title">स्थानीय गतिविधि लॉग</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">मीडिया वॉल्यूम कम या म्यूट है — कृपया बढ़ाएँ ताकि वेटर सुन सके।</string>
+    <string name="scanning_title">मेनू पढ़ा जा रहा है</string>
+    <string name="scanning_fallback_note">सिग्नल कम होने पर Flash-Lite या ऑफ़लाइन मोड पर स्वतः स्विच होता है</string>
+    <string name="error_decode_title">मेनू पढ़ा नहीं जा सका</string>
+    <string name="error_back_lens">लेंस पर वापस जाएँ</string>
+    <string name="error_open_guide">ऑफ़लाइन गाइड खोलें</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">क्या आपको Menu Lens पसंद आया?</string>
+    <string name="prompt_rate_body">यदि Menu Lens ने विदेश में आत्मविश्वास से ऑर्डर करने में मदद की, तो आपकी रेटिंग अन्य यात्रियों की मदद करेगी।</string>
+    <string name="prompt_rate_cta">Google Play पर रेट करें</string>
+    <string name="prompt_rate_already">पहले ही रेट किया</string>
+    <string name="prompt_share_title">साथी यात्रियों के साथ साझा करें</string>
+    <string name="prompt_share_body">क्या कोई मित्र यात्रा की योजना बना रहा है? ऑफ़लाइन मेनू व एलर्जी जांचने के लिए Menu Lens साझा करें।</string>
+    <string name="prompt_share_cta">ऐप साझा करें</string>
+    <string name="prompt_share_text">Menu Lens के साथ विदेशी मेनू समझें, छिपे एलर्जन पहचानें और स्थानीय वेटर कार्ड से ऑर्डर करें: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">नया अपडेट उपलब्ध है</string>
+    <string name="prompt_update_body">बेहतर मेनू स्कैनिंग और ऑफ़लाइन व्यंजन गाइड के साथ Menu Lens का नया संस्करण Google Play पर तैयार है।</string>
+    <string name="prompt_update_cta">अभी अपडेट करें</string>
+</resources>

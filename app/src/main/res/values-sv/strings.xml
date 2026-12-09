@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Kulturell menyöversättare &amp; beställningskort</string>
+    <string name="splash_badge">AI-lins · Allergiskydd · Redo offline</string>
+    <string name="nav_lens">Lins</string>
+    <string name="nav_saved">Historik</string>
+    <string name="nav_guide">Guide</string>
+    <string name="nav_profile">Pass</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Fota meny</string>
+    <string name="action_pick_photo">Välj foto</string>
+    <string name="action_paste_text">Skriv eller klistra in</string>
+    <string name="action_show_waiter">Servitörskort</string>
+    <string name="action_listen_local">Läs upp order</string>
+    <string name="action_listen">Lyssna</string>
+    <string name="action_stop">Stopp</string>
+    <string name="action_retry_ai">Försök AI igen</string>
+    <string name="action_close">Stäng</string>
+    <string name="action_back">Tillbaka</string>
+    <string name="action_next">Nästa</string>
+    <string name="action_skip">Hoppa över</string>
+    <string name="action_done">Klar</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="action_delete">Radera</string>
+    <string name="action_add">Lägg till</string>
+    <string name="action_edit">Redigera</string>
+    <string name="action_clear_all">Rensa allt</string>
+    <string name="action_reset">Återställ</string>
+    <string name="action_later">Inte nu</string>
+    <string name="action_never_ask">Fråga inte igen</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Säker</string>
+    <string name="status_caution">Försiktighet</string>
+    <string name="status_high_risk">Hög risk</string>
+    <string name="status_offline">Offlineläge</string>
+    <string name="status_online_cache">Offline Room DB</string>
+    <string name="label_photo">Foto</string>
+    <string name="label_ocr_saved">OCR sparad</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Äkta kulturell rättskontext</string>
+    <string name="home_hero_headline">Fota valfri utländsk meny.\nBeställ som en lokalbo.</string>
+    <string name="home_paste_title">Klistra in menytext</string>
+    <string name="home_paste_hint">Klistra in rätter eller priser</string>
+    <string name="home_sample_title">Testa exempelmenyer</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Kameraåtkomst krävs</string>
+    <string name="camera_permission_rationale">Menu Lens använder kameran för menyer i svagt ljus. Du kan även importera ett foto.</string>
+    <string name="camera_permission_grant">Tillåt kamera</string>
+    <string name="camera_try_sample">Testa Tokyo-meny</string>
+    <string name="camera_flashlight_on">Släck ficklampa</string>
+    <string name="camera_flashlight_off">Tänd ficklampa</string>
+    <string name="camera_flashlight_unavailable">Ficklampa saknas på denna enhet</string>
+    <string name="camera_pinch_zoom_hint">Nyp för zoom · Tryck för fokus</string>
+    <string name="camera_status_torch_on">Ficklampa på · Rama in meny</string>
+    <string name="camera_status_frame">Rama in meny · Nyp för zoom</string>
+    <string name="camera_light_on">Lampa på</string>
+    <string name="camera_light_off">Lampa</string>
+    <string name="camera_set_shield">Allergiskydd</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Börja utforska</string>
+    <string name="onboard_p1_title">Fota varje utländsk meny</string>
+    <string name="onboard_p1_body">Zooma finstilt text, tänd ficklampan och få rätter förklarade med äkta kulturkontext.</string>
+    <string name="onboard_p2_title">Beställ som en lokalbo</string>
+    <string name="onboard_p2_body">Visa ett helskärms-Servitörskort med lokalt språk, uttalsljud och allerginotiser.</string>
+    <string name="onboard_p3_title">Offline överallt</string>
+    <string name="onboard_p3_body">Foton, OCR-text och översättningar sparas lokalt i Room även utan roamingdata.</string>
+    <string name="onboard_p4_title">Ställ in kostskydd</string>
+    <string name="onboard_p4_body">Välj allergener nedan för färgmarkering på skannade rätter och ditt Servitörskort.</string>
+    <string name="onboard_quick_select">Snabbval</string>
+    <string name="onboard_optional">Valfritt</string>
+    <string name="onboard_preview_hint">Växla Glutenfritt eller Veganskt för live-förhandsvisning.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Historik</string>
+    <string name="history_search_hint">Sök OCR-text eller översättningar…</string>
+    <string name="history_tab_menus">Menyer (%1$d)</string>
+    <string name="history_tab_dishes">Rätter (%1$d)</string>
+    <string name="history_tab_saved">Sparade (%1$d)</string>
+    <string name="history_empty_title">Inga sparade menyer</string>
+    <string name="history_empty_body">Skannade menyer sparar foton, OCR-text och översättningar lokalt för offlineåtkomst.</string>
+    <string name="history_scan_first">Skanna första menyn</string>
+    <string name="history_delete_title">Radera sparad meny?</string>
+    <string name="history_open_offline">Tryck för att öppna offline →</string>
+    <string name="guide_title">Offlineguide</string>
+    <string name="guide_subtitle">Rättsguide &amp; uttal utan kvot</string>
+    <string name="guide_search_hint">Sök pho, ramen, mole…</string>
+    <string name="guide_empty_title">Inga matchande rätter</string>
+    <string name="guide_empty_body">Prova ett annat sökord eller återställ filtren.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Kost &amp; allergener</string>
+    <string name="dietary_custom_title">Egna allergener</string>
+    <string name="dietary_custom_hint">t.ex. Sesam, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Skanningsmarkering</string>
+    <string name="dietary_strict_title">Strikt varning för dolda ingredienser</string>
+    <string name="dietary_pin_safe_title">Fäst säkra rätter överst</string>
+    <string name="dietary_preview_title">Förhandsvisning Servitörskort</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Kost &amp; Pass</string>
+    <string name="profile_subtitle">Matsäkerhet, saldo &amp; appinställningar</string>
+    <string name="profile_eco_lite">Eco Lite-läge</string>
+    <string name="profile_about_title">Om &amp; stöd</string>
+    <string name="profile_support_cta">Stöd Menu Lens</string>
+    <string name="profile_replay_tour">Se välkomstguide igen</string>
+    <string name="profile_share_app">Dela app</string>
+    <string name="profile_rate_app">Betygsätt</string>
+    <string name="profile_check_update">Sök uppdatering</string>
+    <string name="profile_activity_title">Lokal aktivitetslogg</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Mediavolymen är låg eller avstängd — höj volymen så servitören hör.</string>
+    <string name="scanning_title">Avkodar meny</string>
+    <string name="scanning_fallback_note">Växlar automatiskt till Flash-Lite eller Offline vid svag signal</string>
+    <string name="error_decode_title">Kunde inte läsa menyn</string>
+    <string name="error_back_lens">Tillbaka till Lins</string>
+    <string name="error_open_guide">Öppna offlineguide</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Gillar du Menu Lens?</string>
+    <string name="prompt_rate_body">Om Menu Lens hjälpt dig beställa tryggt utomlands hjälper ett snabbt betyg andra resenärer.</string>
+    <string name="prompt_rate_cta">Betygsätt på Google Play</string>
+    <string name="prompt_rate_already">Redan betygsatt</string>
+    <string name="prompt_share_title">Dela med medresenärer</string>
+    <string name="prompt_share_body">Känner du någon som planerar en resa? Dela Menu Lens för menyöversättning och allergikoll offline.</string>
+    <string name="prompt_share_cta">Dela app</string>
+    <string name="prompt_share_text">Översätt utländska menyer, hitta dolda allergener och beställ med lokala Servitörskort i Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Uppdatering tillgänglig</string>
+    <string name="prompt_update_body">En nyare version av Menu Lens finns på Google Play med förbättrad menytolkning och offlineguide.</string>
+    <string name="prompt_update_cta">Uppdatera nu</string>
+</resources>

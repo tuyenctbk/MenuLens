@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Tradutor cultural de cardápios e cartão</string>
+    <string name="splash_badge">Lente IA · Escudo alérgico · Offline</string>
+    <string name="nav_lens">Lente</string>
+    <string name="nav_saved">Histórico</string>
+    <string name="nav_guide">Guia</string>
+    <string name="nav_profile">Passe</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Escanear cardápio</string>
+    <string name="action_pick_photo">Importar foto</string>
+    <string name="action_paste_text">Digitar ou colar</string>
+    <string name="action_show_waiter">Cartão garçom</string>
+    <string name="action_listen_local">Falar pedido</string>
+    <string name="action_listen">Ouvir</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_retry_ai">Tentar IA</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_next">Próximo</string>
+    <string name="action_skip">Pular</string>
+    <string name="action_done">Concluir</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_clear_all">Limpar tudo</string>
+    <string name="action_reset">Redefinir</string>
+    <string name="action_later">Agora não</string>
+    <string name="action_never_ask">Não perguntar mais</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Seguro</string>
+    <string name="status_caution">Atenção</string>
+    <string name="status_high_risk">Alto risco</string>
+    <string name="status_offline">Modo offline</string>
+    <string name="status_online_cache">Room DB offline</string>
+    <string name="label_photo">Foto</string>
+    <string name="label_ocr_saved">OCR salvo</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Contexto cultural real dos pratos</string>
+    <string name="home_hero_headline">Fotografe qualquer cardápio.\nPeça como um local.</string>
+    <string name="home_paste_title">Colar texto do cardápio</string>
+    <string name="home_paste_hint">Cole pratos ou preços</string>
+    <string name="home_sample_title">Testar cardápios de exemplo</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Acesso à câmera</string>
+    <string name="camera_permission_rationale">O Menu Lens usa a câmera para ler cardápios com pouca luz. Você também pode importar fotos.</string>
+    <string name="camera_permission_grant">Permitir câmera</string>
+    <string name="camera_try_sample">Testar cardápio de Tóquio</string>
+    <string name="camera_flashlight_on">Desligar lanterna</string>
+    <string name="camera_flashlight_off">Ligar lanterna</string>
+    <string name="camera_flashlight_unavailable">Lanterna indisponível neste aparelho</string>
+    <string name="camera_pinch_zoom_hint">Pinça para zoom · Toque para focar</string>
+    <string name="camera_status_torch_on">Lanterna ligada · Enquadre o menu</string>
+    <string name="camera_status_frame">Enquadre o menu · Pinça para zoom</string>
+    <string name="camera_light_on">Luz ligada</string>
+    <string name="camera_light_off">Luz</string>
+    <string name="camera_set_shield">Definir escudo</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Começar</string>
+    <string name="onboard_p1_title">Capture qualquer cardápio</string>
+    <string name="onboard_p1_body">Dê zoom em letras miúdas, ligue a lanterna e entenda pratos com notas culturais reais.</string>
+    <string name="onboard_p2_title">Peça como um local</string>
+    <string name="onboard_p2_body">Mostre o Cartão do garçom em tela cheia com idioma nativo, áudio e avisos de alergia.</string>
+    <string name="onboard_p3_title">Offline em todo lugar</string>
+    <string name="onboard_p3_body">Fotos, texto OCR e traduções ficam salvos localmente no Room mesmo sem roaming.</string>
+    <string name="onboard_p4_title">Escudo alimentar</string>
+    <string name="onboard_p4_body">Escolha alérgenos para destacar pratos por cor e atualizar seu Cartão do garçom.</string>
+    <string name="onboard_quick_select">Seleção rápida</string>
+    <string name="onboard_optional">Opcional</string>
+    <string name="onboard_preview_hint">Ative Sem glúten ou Vegano para ver o destaque ao vivo.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Histórico</string>
+    <string name="history_search_hint">Buscar texto OCR ou traduções…</string>
+    <string name="history_tab_menus">Cardápios (%1$d)</string>
+    <string name="history_tab_dishes">Pratos (%1$d)</string>
+    <string name="history_tab_saved">Salvos (%1$d)</string>
+    <string name="history_empty_title">Nenhum cardápio salvo</string>
+    <string name="history_empty_body">Cardápios escaneados salvam fotos, OCR e traduções localmente para acesso offline.</string>
+    <string name="history_scan_first">Escanear primeiro cardápio</string>
+    <string name="history_delete_title">Excluir cardápio salvo?</string>
+    <string name="history_open_offline">Abrir offline →</string>
+    <string name="guide_title">Guia offline</string>
+    <string name="guide_subtitle">Pratos e áudio local sem cota</string>
+    <string name="guide_search_hint">Buscar pho, ramen, mole…</string>
+    <string name="guide_empty_title">Nenhum prato encontrado</string>
+    <string name="guide_empty_body">Tente outra palavra ou limpe os filtros.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Preferências alimentares</string>
+    <string name="dietary_custom_title">Alérgenos personalizados</string>
+    <string name="dietary_custom_hint">ex. Gergelim, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Destaque na leitura</string>
+    <string name="dietary_strict_title">Alertas de ingredientes ocultos</string>
+    <string name="dietary_pin_safe_title">Pratos seguros primeiro</string>
+    <string name="dietary_preview_title">Prévia do Cartão garçom</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Dieta e Passe</string>
+    <string name="profile_subtitle">Segurança à mesa, saldo e ajustes</string>
+    <string name="profile_eco_lite">Modo Eco Lite</string>
+    <string name="profile_about_title">Sobre e apoio</string>
+    <string name="profile_support_cta">Apoiar o Menu Lens</string>
+    <string name="profile_replay_tour">Rever tour inicial</string>
+    <string name="profile_share_app">Compartilhar</string>
+    <string name="profile_rate_app">Avaliar app</string>
+    <string name="profile_check_update">Ver atualizações</string>
+    <string name="profile_activity_title">Registro local</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">O volume de mídia está baixo ou mudo; aumente para o garçom ouvir.</string>
+    <string name="scanning_title">Decodificando cardápio</string>
+    <string name="scanning_fallback_note">Alterna para Flash-Lite ou Offline se o sinal cair</string>
+    <string name="error_decode_title">Não foi possível ler o cardápio</string>
+    <string name="error_back_lens">Voltar para Lente</string>
+    <string name="error_open_guide">Abrir guia offline</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Gostando do Menu Lens?</string>
+    <string name="prompt_rate_body">Se o Menu Lens ajudou você a pedir no exterior com segurança, uma avaliação ajuda outros viajantes.</string>
+    <string name="prompt_rate_cta">Avaliar no Google Play</string>
+    <string name="prompt_rate_already">Já avaliei</string>
+    <string name="prompt_share_title">Compartilhe com viajantes</string>
+    <string name="prompt_share_body">Alguém planejando viagem? Compartilhe o Menu Lens para traduzir cardápios e alergias offline.</string>
+    <string name="prompt_share_cta">Compartilhar app</string>
+    <string name="prompt_share_text">Decodifique cardápios estrangeiros, encontre alérgenos ocultos e peça com o Cartão garçom no Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Atualização disponível</string>
+    <string name="prompt_update_body">Uma nova versão do Menu Lens está no Google Play com leitura de cardápios aprimorada.</string>
+    <string name="prompt_update_cta">Atualizar agora</string>
+</resources>

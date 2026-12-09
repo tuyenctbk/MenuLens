@@ -1,0 +1,6 @@
+{
+  "name": "Menu Lens",
+  "description": "Snap foreign restaurant menus for cultural dish explanations, allergen flags, offline fallback, and local-language audio ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

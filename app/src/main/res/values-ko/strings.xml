@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">해외 메뉴 해설 및 주문 카드</string>
+    <string name="splash_badge">AI 렌즈 · 알레르기 보호 · 오프라인 지원</string>
+    <string name="nav_lens">렌즈</string>
+    <string name="nav_saved">기록</string>
+    <string name="nav_guide">가이드</string>
+    <string name="nav_profile">패스</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">메뉴 촬영</string>
+    <string name="action_pick_photo">사진 불러오기</string>
+    <string name="action_paste_text">텍스트 입력</string>
+    <string name="action_show_waiter">주문 카드</string>
+    <string name="action_listen_local">음성 주문</string>
+    <string name="action_listen">듣기</string>
+    <string name="action_stop">중지</string>
+    <string name="action_retry_ai">AI 다시 시도</string>
+    <string name="action_close">닫기</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_next">다음</string>
+    <string name="action_skip">건너뛰기</string>
+    <string name="action_done">완료</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_add">추가</string>
+    <string name="action_edit">편집</string>
+    <string name="action_clear_all">모두 해제</string>
+    <string name="action_reset">초기화</string>
+    <string name="action_later">나중에</string>
+    <string name="action_never_ask">다시 묻지 않기</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">안심</string>
+    <string name="status_caution">주의</string>
+    <string name="status_high_risk">고위험</string>
+    <string name="status_offline">오프라인 모드</string>
+    <string name="status_online_cache">오프라인 Room DB</string>
+    <string name="label_photo">사진</string>
+    <string name="label_ocr_saved">OCR 저장됨</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">요리의 진짜 문화적 배경까지</string>
+    <string name="home_hero_headline">해외 메뉴를 찍어보세요.\n현지인처럼 주문하세요.</string>
+    <string name="home_paste_title">메뉴 텍스트 붙여넣기</string>
+    <string name="home_paste_hint">요리명이나 가격 붙여넣기</string>
+    <string name="home_sample_title">샘플 메뉴 체험</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">카메라 권한 필요</string>
+    <string name="camera_permission_rationale">어두운 식당에서 메뉴를 읽기 위해 카메라를 사용합니다. 권한 없이 사진을 불러올 수도 있습니다.</string>
+    <string name="camera_permission_grant">카메라 허용</string>
+    <string name="camera_try_sample">도쿄 샘플 메뉴 체험</string>
+    <string name="camera_flashlight_on">플래시 끄기</string>
+    <string name="camera_flashlight_off">플래시 켜기</string>
+    <string name="camera_flashlight_unavailable">이 기기에서는 플래시를 사용할 수 없습니다</string>
+    <string name="camera_pinch_zoom_hint">핀치로 확대 · 탭하여 초점</string>
+    <string name="camera_status_torch_on">플래시 켜짐 · 메뉴를 맞추세요</string>
+    <string name="camera_status_frame">메뉴를 맞추세요 · 핀치로 확대</string>
+    <string name="camera_light_on">조명 켜짐</string>
+    <string name="camera_light_off">조명</string>
+    <string name="camera_set_shield">알레르기 설정</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">시작하기</string>
+    <string name="onboard_p1_title">모든 외국어 메뉴 촬영</string>
+    <string name="onboard_p1_body">작은 글씨를 확대하고 플래시를 켜서 실제 문화 해설과 함께 메뉴를 파악하세요.</string>
+    <string name="onboard_p2_title">현지인처럼 주문하기</string>
+    <string name="onboard_p2_body">현지 표기, 발음 음성, 알레르기 안내가 담긴 전체 화면 주문 카드를 직원에게 보여주세요.</string>
+    <string name="onboard_p3_title">어디서나 오프라인 지원</string>
+    <string name="onboard_p3_body">사진, OCR 텍스트, 번역이 Room에 로컬 저장되어 로밍 없이도 확인할 수 있습니다.</string>
+    <string name="onboard_p4_title">식단 보호 설정</string>
+    <string name="onboard_p4_body">알레르겐을 선택하면 스캔한 메뉴에 색상 강조가 적용되고 주문 카드가 자동 업데이트됩니다.</string>
+    <string name="onboard_quick_select">빠른 선택</string>
+    <string name="onboard_optional">선택 사항</string>
+    <string name="onboard_preview_hint">글루텐 프리 또는 비건을 전환해 실시간 강조를 미리 보세요.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">기록</string>
+    <string name="history_search_hint">OCR 텍스트 또는 번역 검색…</string>
+    <string name="history_tab_menus">메뉴 (%1$d)</string>
+    <string name="history_tab_dishes">요리 (%1$d)</string>
+    <string name="history_tab_saved">저장됨 (%1$d)</string>
+    <string name="history_empty_title">저장된 메뉴 없음</string>
+    <string name="history_empty_body">스캔한 메뉴의 사진, OCR, 번역이 오프라인 열람을 위해 기기에 저장됩니다.</string>
+    <string name="history_scan_first">첫 메뉴 스캔하기</string>
+    <string name="history_delete_title">저장된 메뉴를 삭제할까요?</string>
+    <string name="history_open_offline">오프라인으로 열기 →</string>
+    <string name="guide_title">오프라인 가이드</string>
+    <string name="guide_subtitle">무제한 요리 가이드 및 주문 음성</string>
+    <string name="guide_search_hint">쌀국수, 라멘, 몰레 검색…</string>
+    <string name="guide_empty_title">일치하는 요리 없음</string>
+    <string name="guide_empty_body">다른 검색어를 입력하거나 필터를 초기화하세요.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">식단 및 알레르기 설정</string>
+    <string name="dietary_custom_title">직접 추가 알레르겐</string>
+    <string name="dietary_custom_hint">예: 참깨, MSG, 키위</string>
+    <string name="dietary_behavior_title">스캔 강조 설정</string>
+    <string name="dietary_strict_title">숨겨진 재료 엄격 알림</string>
+    <string name="dietary_pin_safe_title">안심 요리 상단 고정</string>
+    <string name="dietary_preview_title">주문 카드 미리보기</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">식단 및 패스</string>
+    <string name="profile_subtitle">알레르기 보호, 잔액 및 앱 설정</string>
+    <string name="profile_eco_lite">에코 라이트 모드</string>
+    <string name="profile_about_title">정보 및 후원</string>
+    <string name="profile_support_cta">Menu Lens 후원하기</string>
+    <string name="profile_replay_tour">안내 다시 보기</string>
+    <string name="profile_share_app">앱 공유</string>
+    <string name="profile_rate_app">앱 평가</string>
+    <string name="profile_check_update">업데이트 확인</string>
+    <string name="profile_activity_title">로컬 활동 기록</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">미디어 볼륨이 낮거나 음소거 상태입니다. 직원이 들을 수 있게 볼륨을 높이세요.</string>
+    <string name="scanning_title">메뉴 분석 중</string>
+    <string name="scanning_fallback_note">신호가 약하면 Flash-Lite 또는 오프라인 모드로 자동 전환됩니다</string>
+    <string name="error_decode_title">메뉴를 분석할 수 없습니다</string>
+    <string name="error_back_lens">렌즈로 돌아가기</string>
+    <string name="error_open_guide">오프라인 가이드 열기</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Menu Lens가 도움이 되었나요?</string>
+    <string name="prompt_rate_body">해외에서 자신 있게 주문하는 데 도움이 되었다면 리뷰로 다른 여행자에게도 알려주세요.</string>
+    <string name="prompt_rate_cta">Google Play에서 평가</string>
+    <string name="prompt_rate_already">이미 평가함</string>
+    <string name="prompt_share_title">여행 친구와 공유하기</string>
+    <string name="prompt_share_body">여행을 준비 중인 지인이 있나요? Menu Lens를 공유해 오프라인 메뉴 번역과 알레르기 확인을 도와주세요.</string>
+    <string name="prompt_share_cta">앱 공유</string>
+    <string name="prompt_share_text">해외 메뉴 번역, 숨은 알레르기 확인, 현지 주문 카드까지 Menu Lens로 간편하게: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">업데이트 가능</string>
+    <string name="prompt_update_body">향상된 메뉴 인식과 오프라인 요리 가이드가 포함된 최신 Menu Lens를 Google Play에서 만나보세요.</string>
+    <string name="prompt_update_cta">지금 업데이트</string>
+</resources>

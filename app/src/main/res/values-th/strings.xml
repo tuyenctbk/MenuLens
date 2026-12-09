@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">แปลเมนูวัฒนธรรมและการ์ดสั่งอาหาร</string>
+    <string name="splash_badge">เลนส์ AI · ป้องกันภูมิแพ้ · ใช้ออฟไลน์ได้</string>
+    <string name="nav_lens">เลนส์</string>
+    <string name="nav_saved">ประวัติ</string>
+    <string name="nav_guide">คู่มือ</string>
+    <string name="nav_profile">พาส</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">ถ่ายรูปเมนู</string>
+    <string name="action_pick_photo">นำเข้ารูป</string>
+    <string name="action_paste_text">พิมพ์หรือวาง</string>
+    <string name="action_show_waiter">การ์ดสั่งอาหาร</string>
+    <string name="action_listen_local">พูดคำสั่ง</string>
+    <string name="action_listen">ฟัง</string>
+    <string name="action_stop">หยุด</string>
+    <string name="action_retry_ai">ลอง AI อีกครั้ง</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_back">กลับ</string>
+    <string name="action_next">ถัดไป</string>
+    <string name="action_skip">ข้าม</string>
+    <string name="action_done">เสร็จสิ้น</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_delete">ลบ</string>
+    <string name="action_add">เพิ่ม</string>
+    <string name="action_edit">แก้ไข</string>
+    <string name="action_clear_all">ล้างทั้งหมด</string>
+    <string name="action_reset">รีเซ็ต</string>
+    <string name="action_later">ไว้ทีหลัง</string>
+    <string name="action_never_ask">ไม่ต้องถามอีก</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">ปลอดภัย</string>
+    <string name="status_caution">ควรระวัง</string>
+    <string name="status_high_risk">เสี่ยงสูง</string>
+    <string name="status_offline">โหมดออฟไลน์</string>
+    <string name="status_online_cache">ฐานข้อมูล Room ออฟไลน์</string>
+    <string name="label_photo">รูปภาพ</string>
+    <string name="label_ocr_saved">บันทึก OCR แล้ว</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">เข้าใจบริบทอาหารท้องถิ่นแท้จริง</string>
+    <string name="home_hero_headline">ถ่ายเมนูต่างชาติได้ทุกที่\nสั่งอาหารเหมือนคนท้องถิ่น</string>
+    <string name="home_paste_title">วางข้อความเมนู</string>
+    <string name="home_paste_hint">วางชื่ออาหารหรือราคา</string>
+    <string name="home_sample_title">ลองเมนูตัวอย่าง</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">ต้องใช้สิทธิ์กล้อง</string>
+    <string name="camera_permission_rationale">Menu Lens ใช้กล้องอ่านเมนูในร้านแสงน้อย หรือเลือกนำเข้ารูปเมนูได้โดยไม่ใช้กล้อง</string>
+    <string name="camera_permission_grant">อนุญาตกล้อง</string>
+    <string name="camera_try_sample">ลองเมนูตัวอย่างโตเกียว</string>
+    <string name="camera_flashlight_on">ปิดไฟฉาย</string>
+    <string name="camera_flashlight_off">เปิดไฟฉาย</string>
+    <string name="camera_flashlight_unavailable">อุปกรณ์นี้ไม่มีไฟฉาย</string>
+    <string name="camera_pinch_zoom_hint">จีบนิ้วเพื่อซูม · แตะเพื่อโฟกัส</string>
+    <string name="camera_status_torch_on">เปิดไฟฉายแล้ว · จัดกรอบเมนู</string>
+    <string name="camera_status_frame">จัดกรอบเมนู · จีบนิ้วเพื่อซูม</string>
+    <string name="camera_light_on">ไฟเปิดอยู่</string>
+    <string name="camera_light_off">ไฟฉาย</string>
+    <string name="camera_set_shield">ตั้งค่าภูมิแพ้</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">เริ่มใช้งาน</string>
+    <string name="onboard_p1_title">ถ่ายเมนูต่างชาติได้ทันที</string>
+    <string name="onboard_p1_body">ซูมตัวอักษรเล็ก เปิดไฟฉาย และเข้าใจเมนูพร้อมเกร็ดวัฒนธรรมอาหารจริง</string>
+    <string name="onboard_p2_title">สั่งอาหารเหมือนคนท้องถิ่น</string>
+    <string name="onboard_p2_body">แสดงการ์ดสั่งอาหารเต็มจอพร้อมภาษาท้องถิ่น เสียงอ่าน และคำเตือนสารก่อภูมิแพ้</string>
+    <string name="onboard_p3_title">พร้อมใช้งานออฟไลน์ทุกที่</string>
+    <string name="onboard_p3_body">รูปภาพ ข้อความ OCR และคำแปลบันทึกในเครื่องด้วย Room แม้ไม่มีเน็ตโรมมิ่ง</string>
+    <string name="onboard_p4_title">ตั้งค่าเกราะอาหาร</string>
+    <string name="onboard_p4_body">เลือกสารก่อภูมิแพ้ด้านล่างเพื่อไฮไลต์สีเมนูที่สแกนและอัปเดตการ์ดสั่งอาหาร</string>
+    <string name="onboard_quick_select">เลือกด่วน</string>
+    <string name="onboard_optional">ไม่บังคับ</string>
+    <string name="onboard_preview_hint">ลองสลับปลอดกลูเตนหรือวีแกนเพื่อดูตัวอย่างไฮไลต์สด</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">ประวัติ</string>
+    <string name="history_search_hint">ค้นหาข้อความ OCR หรือคำแปล…</string>
+    <string name="history_tab_menus">เมนู (%1$d)</string>
+    <string name="history_tab_dishes">จาน (%1$d)</string>
+    <string name="history_tab_saved">ที่บันทึก (%1$d)</string>
+    <string name="history_empty_title">ยังไม่มีเมนูที่บันทึก</string>
+    <string name="history_empty_body">เมนูที่สแกนจะบันทึกรูป ข้อความ OCR และคำแปลในเครื่องเพื่อเปิดดูออฟไลน์</string>
+    <string name="history_scan_first">สแกนเมนูแรก</string>
+    <string name="history_delete_title">ลบเมนูที่บันทึกไว้หรือไม่?</string>
+    <string name="history_open_offline">แตะเพื่อเปิดออฟไลน์ →</string>
+    <string name="guide_title">คู่มือออฟไลน์</string>
+    <string name="guide_subtitle">คู่มืออาหารและเสียงสั่งไม่เสียโควตา</string>
+    <string name="guide_search_hint">ค้นหา เฝอ, ราเมง, โมเล…</string>
+    <string name="guide_empty_title">ไม่พบอาหารที่ตรงกัน</string>
+    <string name="guide_empty_body">ลองคำค้นอื่นหรือรีเซ็ตตัวกรอง</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">การตั้งค่าอาหารและภูมิแพ้</string>
+    <string name="dietary_custom_title">สารก่อภูมิแพ้กำหนดเอง</string>
+    <string name="dietary_custom_hint">เช่น งา, ผงชูรส, กีวี</string>
+    <string name="dietary_behavior_title">การไฮไลต์ผลการสแกน</string>
+    <string name="dietary_strict_title">เตือนส่วนผสมแฝงอย่างเข้มงวด</string>
+    <string name="dietary_pin_safe_title">จัดจานปลอดภัยไว้ด้านบน</string>
+    <string name="dietary_preview_title">ตัวอย่างการ์ดสั่งอาหาร</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">อาหารและพาส</string>
+    <string name="profile_subtitle">ความปลอดภัยบนโต๊ะ โควตา และการตั้งค่า</string>
+    <string name="profile_eco_lite">โหมด Eco Lite</string>
+    <string name="profile_about_title">เกี่ยวกับและสนับสนุน</string>
+    <string name="profile_support_cta">สนับสนุน Menu Lens</string>
+    <string name="profile_replay_tour">ดูแนะนำอีกครั้ง</string>
+    <string name="profile_share_app">แชร์แอป</string>
+    <string name="profile_rate_app">ให้คะแนน</string>
+    <string name="profile_check_update">ตรวจอัปเดต</string>
+    <string name="profile_activity_title">บันทึกกิจกรรมในเครื่อง</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">ระดับเสียงสื่อเบาหรือปิดอยู่ — กรุณาเพิ่มเสียงเพื่อให้พนักงานได้ยิน</string>
+    <string name="scanning_title">กำลังแปลเมนู</string>
+    <string name="scanning_fallback_note">สลับเป็น Flash-Lite หรือโหมดออฟไลน์อัตโนมัติเมื่อสัญญาณอ่อน</string>
+    <string name="error_decode_title">ไม่สามารถอ่านเมนูได้</string>
+    <string name="error_back_lens">กลับไปที่เลนส์</string>
+    <string name="error_open_guide">เปิดคู่มือออฟไลน์</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">ชอบ Menu Lens ไหม?</string>
+    <string name="prompt_rate_body">หาก Menu Lens ช่วยให้คุณสั่งอาหารต่างแดนได้อย่างมั่นใจ การให้คะแนนจะช่วยนักเดินทางคนอื่นได้มาก</string>
+    <string name="prompt_rate_cta">ให้คะแนนบน Google Play</string>
+    <string name="prompt_rate_already">ให้คะแนนแล้ว</string>
+    <string name="prompt_share_title">แชร์ให้เพื่อนนักเดินทาง</string>
+    <string name="prompt_share_body">มีเพื่อนกำลังวางแผนเที่ยวไหม? แชร์ Menu Lens เพื่อช่วยแปลเมนูและเช็กสารก่อภูมิแพ้แบบออฟไลน์</string>
+    <string name="prompt_share_cta">แชร์แอป</string>
+    <string name="prompt_share_text">แปลเมนูต่างชาติ ตรวจสารก่อภูมิแพ้แฝง และสั่งอาหารด้วยการ์ดภาษาท้องถิ่นกับ Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">มีเวอร์ชันใหม่พร้อมอัปเดต</string>
+    <string name="prompt_update_body">Menu Lens เวอร์ชันใหม่บน Google Play ปรับปรุงการอ่านเมนูและเพิ่มข้อมูลอาหารออฟไลน์แล้ว</string>
+    <string name="prompt_update_cta">อัปเดตเลย</string>
+</resources>

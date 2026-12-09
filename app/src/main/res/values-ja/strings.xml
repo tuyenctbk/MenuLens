@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">海外メニュー解説＆注文カード</string>
+    <string name="splash_badge">AIレンズ · アレルゲン保護 · オフライン対応</string>
+    <string name="nav_lens">レンズ</string>
+    <string name="nav_saved">履歴</string>
+    <string name="nav_guide">ガイド</string>
+    <string name="nav_profile">パス</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">メニュー撮影</string>
+    <string name="action_pick_photo">写真を選ぶ</string>
+    <string name="action_paste_text">文字入力</string>
+    <string name="action_show_waiter">注文カード</string>
+    <string name="action_listen_local">音声で注文</string>
+    <string name="action_listen">聴く</string>
+    <string name="action_stop">停止</string>
+    <string name="action_retry_ai">AI再試行</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_back">戻る</string>
+    <string name="action_next">次へ</string>
+    <string name="action_skip">スキップ</string>
+    <string name="action_done">完了</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_delete">削除</string>
+    <string name="action_add">追加</string>
+    <string name="action_edit">編集</string>
+    <string name="action_clear_all">すべて解除</string>
+    <string name="action_reset">リセット</string>
+    <string name="action_later">今はしない</string>
+    <string name="action_never_ask">今後表示しない</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">安心</string>
+    <string name="status_caution">要確認</string>
+    <string name="status_high_risk">高リスク</string>
+    <string name="status_offline">オフライン</string>
+    <string name="status_online_cache">Room DB保存済み</string>
+    <string name="label_photo">写真</string>
+    <string name="label_ocr_saved">OCR保存</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">料理の文化的背景まで解説</string>
+    <string name="home_hero_headline">海外メニューを撮るだけ。\n現地のように注文。</string>
+    <string name="home_paste_title">メニュー文字を貼り付け</string>
+    <string name="home_paste_hint">料理名や価格を入力</string>
+    <string name="home_sample_title">サンプルメニューを試す</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">カメラ権限が必要です</string>
+    <string name="camera_permission_rationale">暗い店内のメニューを読み取るためカメラを使用します。権限なしで写真を読み込むことも可能です。</string>
+    <string name="camera_permission_grant">カメラを許可</string>
+    <string name="camera_try_sample">東京サンプルを試す</string>
+    <string name="camera_flashlight_on">ライトを消す</string>
+    <string name="camera_flashlight_off">ライトをつける</string>
+    <string name="camera_flashlight_unavailable">この端末ではライトを利用できません</string>
+    <string name="camera_pinch_zoom_hint">ピンチで拡大 · タップで焦点</string>
+    <string name="camera_status_torch_on">ライト点灯中 · メニューを枠内へ</string>
+    <string name="camera_status_frame">メニューを枠内へ · ピンチで拡大</string>
+    <string name="camera_light_on">ライトON</string>
+    <string name="camera_light_off">ライト</string>
+    <string name="camera_set_shield">アレルギー設定</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">はじめる</string>
+    <string name="onboard_p1_title">海外メニューを瞬時に解析</string>
+    <string name="onboard_p1_body">細かい文字もズームやライトで鮮明に撮影し、料理の背景までわかりやすく解説。</string>
+    <string name="onboard_p2_title">現地のようにスマート注文</string>
+    <string name="onboard_p2_body">現地語表記・発音音声・アレルギー注意つきの全画面注文カードを店員に見せるだけ。</string>
+    <string name="onboard_p3_title">オフラインでも安心</string>
+    <string name="onboard_p3_body">写真・OCRテキスト・翻訳はRoomにローカル保存され、通信なしでも確認できます。</string>
+    <string name="onboard_p4_title">アレルギー保護を設定</string>
+    <string name="onboard_p4_body">対象のアレルゲンを選ぶとスキャン結果を色分け表示し、注文カードに自動反映します。</string>
+    <string name="onboard_quick_select">クイック選択</string>
+    <string name="onboard_optional">任意</string>
+    <string name="onboard_preview_hint">グルテンフリーやヴィーガンを切り替えてプレビュー。</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">履歴</string>
+    <string name="history_search_hint">OCRや翻訳を検索…</string>
+    <string name="history_tab_menus">メニュー (%1$d)</string>
+    <string name="history_tab_dishes">料理 (%1$d)</string>
+    <string name="history_tab_saved">保存 (%1$d)</string>
+    <string name="history_empty_title">保存済みメニューなし</string>
+    <string name="history_empty_body">スキャンした写真・OCR・翻訳はオフライン閲覧用に端末内へ保存されます。</string>
+    <string name="history_scan_first">最初のメニューを撮影</string>
+    <string name="history_delete_title">保存済みメニューを削除しますか？</string>
+    <string name="history_open_offline">オフラインで開く →</string>
+    <string name="guide_title">オフラインガイド</string>
+    <string name="guide_subtitle">通信不要の料理ガイド＆注文音声</string>
+    <string name="guide_search_hint">フォー、ラーメン、モレを検索…</string>
+    <string name="guide_empty_title">一致する料理がありません</string>
+    <string name="guide_empty_body">別のキーワードを試すかフィルターを解除してください。</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">食事・アレルギー設定</string>
+    <string name="dietary_custom_title">カスタムアレルゲン</string>
+    <string name="dietary_custom_hint">例：ごま、MSG、キウイ</string>
+    <string name="dietary_behavior_title">ハイライト設定</string>
+    <string name="dietary_strict_title">隠し食材の厳格アラート</string>
+    <string name="dietary_pin_safe_title">安心な料理を上部に表示</string>
+    <string name="dietary_preview_title">注文カードプレビュー</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">食事設定＆パス</string>
+    <string name="profile_subtitle">アレルゲン保護、残高＆アプリ設定</string>
+    <string name="profile_eco_lite">エコライトモード</string>
+    <string name="profile_about_title">アプリ情報＆応援</string>
+    <string name="profile_support_cta">Menu Lensを応援する</string>
+    <string name="profile_replay_tour">ガイドを再表示</string>
+    <string name="profile_share_app">アプリを共有</string>
+    <string name="profile_rate_app">アプリを評価</string>
+    <string name="profile_check_update">更新を確認</string>
+    <string name="profile_activity_title">ローカル活動ログ</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">メディア音量が小さいか消音中です。店員に聞こえるよう音量を上げてください。</string>
+    <string name="scanning_title">メニューを解析中</string>
+    <string name="scanning_fallback_note">電波が弱い場合はFlash-Liteまたはオフラインへ自動切替</string>
+    <string name="error_decode_title">メニューを解析できませんでした</string>
+    <string name="error_back_lens">レンズに戻る</string>
+    <string name="error_open_guide">オフラインガイドを開く</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Menu Lensはお役に立ちましたか？</string>
+    <string name="prompt_rate_body">海外での注文に役立っていれば、Google Playでの評価が他の旅行者の助けになります。</string>
+    <string name="prompt_rate_cta">Google Playで評価</string>
+    <string name="prompt_rate_already">評価済み</string>
+    <string name="prompt_share_title">旅仲間と共有しませんか？</string>
+    <string name="prompt_share_body">海外旅行を予定している方にMenu Lensを共有して、オフラインでも安心して注文できるようにしましょう。</string>
+    <string name="prompt_share_cta">アプリを共有</string>
+    <string name="prompt_share_text">海外メニューの解説、隠しアレルゲン検出、注文カードが使えるMenu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">アップデートがあります</string>
+    <string name="prompt_update_body">メニュー認識とオフライン料理ガイドが向上した最新版がGoogle Playで公開されています。</string>
+    <string name="prompt_update_cta">今すぐ更新</string>
+</resources>

@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">مترجم القوائم الثقافي وبطاقة النادل</string>
+    <string name="splash_badge">عدسة ذكية · درع الحساسية · يعمل بلا إنترنت</string>
+    <string name="nav_lens">العدسة</string>
+    <string name="nav_saved">السجل</string>
+    <string name="nav_guide">الدليل</string>
+    <string name="nav_profile">البطاقة</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">تصوير القائمة</string>
+    <string name="action_pick_photo">استيراد صورة</string>
+    <string name="action_paste_text">كتابة أو لصق</string>
+    <string name="action_show_waiter">بطاقة النادل</string>
+    <string name="action_listen_local">نطق الطلب</string>
+    <string name="action_listen">استماع</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="action_retry_ai">إعادة المحاولة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_next">التالي</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_done">تم</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_clear_all">مسح الكل</string>
+    <string name="action_reset">إعادة تعيين</string>
+    <string name="action_later">ليس الآن</string>
+    <string name="action_never_ask">عدم السؤال مجددًا</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">آمن</string>
+    <string name="status_caution">تنبيه</string>
+    <string name="status_high_risk">خطر مرتفع</string>
+    <string name="status_offline">وضع عدم الاتصال</string>
+    <string name="status_online_cache">قاعدة Room محلية</string>
+    <string name="label_photo">صورة</string>
+    <string name="label_ocr_saved">تم حفظ OCR</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">سياق ثقافي حقيقي للأطباق</string>
+    <string name="home_hero_headline">صوّر أي قائمة طعام أجنبية.\nاطلب كأهل البلد.</string>
+    <string name="home_paste_title">لصق نص القائمة</string>
+    <string name="home_paste_hint">الصق أسماء الأطباق أو الأسعار</string>
+    <string name="home_sample_title">جرّب قوائم نموذجية</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">يلزم إذن الكاميرا</string>
+    <string name="camera_permission_rationale">يستخدم Menu Lens الكاميرا لقراءة القوائم في الإضاءة الخافتة. يمكنك أيضًا استيراد صورة.</string>
+    <string name="camera_permission_grant">السماح بالكاميرا</string>
+    <string name="camera_try_sample">جرّب قائمة طوكيو</string>
+    <string name="camera_flashlight_on">إطفاء الفلاش</string>
+    <string name="camera_flashlight_off">تشغيل الفلاش</string>
+    <string name="camera_flashlight_unavailable">الفلاش غير متوفر على هذا الجهاز</string>
+    <string name="camera_pinch_zoom_hint">قرّب للتكبير · انقر للتركيز</string>
+    <string name="camera_status_torch_on">الفلاش يعمل · وجّه نحو القائمة</string>
+    <string name="camera_status_frame">وجّه نحو القائمة · قرّب للتكبير</string>
+    <string name="camera_light_on">الضوء يعمل</string>
+    <string name="camera_light_off">ضوء</string>
+    <string name="camera_set_shield">إعداد الحساسية</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">ابدأ الاستكشاف</string>
+    <string name="onboard_p1_title">صوّر أي قائمة أجنبية</string>
+    <string name="onboard_p1_body">كبّر الخط الصغير وشغّل الفلاش وافهم الأطباق مع ملاحظات ثقافية دقيقة.</string>
+    <string name="onboard_p2_title">اطلب كأهل البلد</string>
+    <string name="onboard_p2_body">اعرض بطاقة النادل بملء الشاشة باللغة المحلية مع النطق الصوتي وتنبيهات الحساسية.</string>
+    <string name="onboard_p3_title">يعمل بلا إنترنت دائمًا</string>
+    <string name="onboard_p3_body">تُحفظ الصور ونصوص OCR والترجمات محليًا في Room للوصول إليها دون تجوال بيانات.</string>
+    <string name="onboard_p4_title">فعّل درع الغذاء</string>
+    <string name="onboard_p4_body">اختر مسببات الحساسية أدناه لتلوين الأطباق الممسوحة وتحديث بطاقة النادل تلقائيًا.</string>
+    <string name="onboard_quick_select">اختيار سريع</string>
+    <string name="onboard_optional">اختياري</string>
+    <string name="onboard_preview_hint">فعّل خالٍ من الغلوتين أو نباتي لمعاينة التمييز المباشر.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">السجل</string>
+    <string name="history_search_hint">ابحث في نص OCR أو الترجمة…</string>
+    <string name="history_tab_menus">القوائم (%1$d)</string>
+    <string name="history_tab_dishes">الأطباق (%1$d)</string>
+    <string name="history_tab_saved">المحفوظة (%1$d)</string>
+    <string name="history_empty_title">لا توجد قوائم محفوظة</string>
+    <string name="history_empty_body">تحفظ القوائم الممسوحة الصور ونص OCR والترجمات محليًا للعرض دون إنترنت.</string>
+    <string name="history_scan_first">امسح أول قائمة</string>
+    <string name="history_delete_title">حذف القائمة المحفوظة؟</string>
+    <string name="history_open_offline">اضغط للفتح بلا إنترنت →</string>
+    <string name="guide_title">الدليل بلا إنترنت</string>
+    <string name="guide_subtitle">دليل أطباق ونطق صوتي بلا رصيد</string>
+    <string name="guide_search_hint">ابحث عن فو، رامين، مولي…</string>
+    <string name="guide_empty_title">لا توجد أطباق مطابقة</string>
+    <string name="guide_empty_body">جرّب كلمة أخرى أو أعد تعيين الفلاتر.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">التفضيلات الغذائية والحساسية</string>
+    <string name="dietary_custom_title">مسببات حساسية مخصصة</string>
+    <string name="dietary_custom_hint">مثل: سمسم، MSG، كيوي</string>
+    <string name="dietary_behavior_title">تمييز المسح</string>
+    <string name="dietary_strict_title">تنبيهات صارمة للمكونات الخفية</string>
+    <string name="dietary_pin_safe_title">عرض الأطباق الآمنة أولًا</string>
+    <string name="dietary_preview_title">معاينة بطاقة النادل</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">النظام الغذائي والبطاقة</string>
+    <string name="profile_subtitle">سلامة المائدة والرصيد والإعدادات</string>
+    <string name="profile_eco_lite">وضع Eco Lite</string>
+    <string name="profile_about_title">حول التطبيق والدعم</string>
+    <string name="profile_support_cta">دعم Menu Lens</string>
+    <string name="profile_replay_tour">إعادة الجولة الترحيبية</string>
+    <string name="profile_share_app">مشاركة التطبيق</string>
+    <string name="profile_rate_app">تقييم التطبيق</string>
+    <string name="profile_check_update">التحقق من التحديثات</string>
+    <string name="profile_activity_title">سجل النشاط المحلي</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">صوت الوسائط منخفض أو مكتوم — ارفعه ليسمعك النادل.</string>
+    <string name="scanning_title">جارٍ قراءة القائمة</string>
+    <string name="scanning_fallback_note">ينتقل تلقائيًا إلى Flash-Lite أو الوضع المحلي عند ضعف الإشارة</string>
+    <string name="error_decode_title">تعذّرت قراءة القائمة</string>
+    <string name="error_back_lens">العودة إلى العدسة</string>
+    <string name="error_open_guide">فتح الدليل بلا إنترنت</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">هل يعجبك Menu Lens؟</string>
+    <string name="prompt_rate_body">إذا ساعدك Menu Lens على الطلب بثقة أثناء السفر، فإن تقييمًا سريعًا يساعد مسافرين آخرين.</string>
+    <string name="prompt_rate_cta">قيّم على Google Play</string>
+    <string name="prompt_rate_already">تم التقييم مسبقًا</string>
+    <string name="prompt_share_title">شارك مع المسافرين</string>
+    <string name="prompt_share_body">هل يخطط صديق لرحلة؟ شارك Menu Lens لترجمة القوائم وكشف مسببات الحساسية بلا إنترنت.</string>
+    <string name="prompt_share_cta">مشاركة التطبيق</string>
+    <string name="prompt_share_text">ترجم القوائم الأجنبية واكتشف مسببات الحساسية الخفية واطلب ببطاقة النادل عبر Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">يتوفر تحديث جديد</string>
+    <string name="prompt_update_body">يتوفر إصدار أحدث من Menu Lens على Google Play مع قراءة أدق للقوائم ومزيد من الأطباق بلا إنترنت.</string>
+    <string name="prompt_update_cta">تحديث الآن</string>
+</resources>

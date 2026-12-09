@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Cultural Menu Decoder &amp; Waiter Card</string>
+    <string name="splash_badge">AI Lens · Allergen Shield · Offline Ready</string>
+    <string name="nav_lens">Lens</string>
+    <string name="nav_saved">History</string>
+    <string name="nav_guide">Guide</string>
+    <string name="nav_profile">Pass</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Snap Menu</string>
+    <string name="action_pick_photo">Import Photo</string>
+    <string name="action_paste_text">Type or Paste</string>
+    <string name="action_show_waiter">Waiter Card</string>
+    <string name="action_listen_local">Speak Order</string>
+    <string name="action_listen">Listen</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_retry_ai">Retry AI</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_done">Done</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_later">Not Now</string>
+    <string name="action_never_ask">Don\'t Ask Again</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Safe</string>
+    <string name="status_caution">Caution</string>
+    <string name="status_high_risk">High Risk</string>
+    <string name="status_offline">Offline Mode</string>
+    <string name="status_online_cache">Offline-Ready Room DB</string>
+    <string name="label_photo">Photo</string>
+    <string name="label_ocr_saved">OCR Saved</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">True cultural dish context</string>
+    <string name="home_hero_headline">Snap any foreign menu.\nOrder like a local.</string>
+    <string name="home_paste_title">Paste Menu Text</string>
+    <string name="home_paste_hint">Paste dishes or prices</string>
+    <string name="home_sample_title">Try Sample Menus</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Camera Access Needed</string>
+    <string name="camera_permission_rationale">Menu Lens uses your camera to read foreign menus in dim light. You can also import a menu photo without camera access.</string>
+    <string name="camera_permission_grant">Allow Camera</string>
+    <string name="camera_try_sample">Try Sample Tokyo Menu</string>
+    <string name="camera_flashlight_on">Turn off flashlight</string>
+    <string name="camera_flashlight_off">Turn on flashlight</string>
+    <string name="camera_flashlight_unavailable">Flashlight unavailable on this device</string>
+    <string name="camera_pinch_zoom_hint">Pinch to zoom · Tap to focus</string>
+    <string name="camera_status_torch_on">Flashlight On · Frame menu</string>
+    <string name="camera_status_frame">Frame menu · Pinch to zoom</string>
+    <string name="camera_light_on">Light On</string>
+    <string name="camera_light_off">Light</string>
+    <string name="camera_set_shield">Set Dietary Shield</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Start Exploring</string>
+    <string name="onboard_p1_title">Snap Any Foreign Menu</string>
+    <string name="onboard_p1_body">Zoom tiny print, toggle the flashlight, and decode dishes with real cultural notes.</string>
+    <string name="onboard_p2_title">Order Like a Local</string>
+    <string name="onboard_p2_body">Show a full-screen Waiter Card with native script, audio pronunciation, and allergy notes.</string>
+    <string name="onboard_p3_title">Offline Everywhere</string>
+    <string name="onboard_p3_body">Photos, OCR text, and translations stay saved locally in Room even without roaming data.</string>
+    <string name="onboard_p4_title">Set Dietary Shield</string>
+    <string name="onboard_p4_body">Pick allergens below to color-highlight scanned dishes and update your Waiter Card.</string>
+    <string name="onboard_quick_select">Quick Select</string>
+    <string name="onboard_optional">Optional</string>
+    <string name="onboard_preview_hint">Toggle Gluten-Free or Vegan to preview live highlights.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">History</string>
+    <string name="history_search_hint">Search OCR text or translations...</string>
+    <string name="history_tab_menus">Menus (%1$d)</string>
+    <string name="history_tab_dishes">Dishes (%1$d)</string>
+    <string name="history_tab_saved">Saved (%1$d)</string>
+    <string name="history_empty_title">No Saved Menus</string>
+    <string name="history_empty_body">Scanned menus save photos, OCR text, and translations locally for offline access.</string>
+    <string name="history_scan_first">Scan First Menu</string>
+    <string name="history_delete_title">Delete Saved Menu?</string>
+    <string name="history_open_offline">Tap to open offline →</string>
+    <string name="guide_title">Offline Guide</string>
+    <string name="guide_subtitle">Zero-quota dish guide &amp; waiter audio</string>
+    <string name="guide_search_hint">Search pho, ramen, mole...</string>
+    <string name="guide_empty_title">No Matching Dishes</string>
+    <string name="guide_empty_body">Try another keyword or reset filters.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Dietary Preferences</string>
+    <string name="dietary_custom_title">Custom Allergens</string>
+    <string name="dietary_custom_hint">e.g. Sesame, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Scan Highlighting</string>
+    <string name="dietary_strict_title">Strict Hidden-Ingredient Alerts</string>
+    <string name="dietary_pin_safe_title">Pin Safe Dishes First</string>
+    <string name="dietary_preview_title">Waiter Card Preview</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Dietary &amp; Pass</string>
+    <string name="profile_subtitle">Table safety, pass balance &amp; app settings</string>
+    <string name="profile_eco_lite">Eco Lite Mode</string>
+    <string name="profile_about_title">About &amp; Support</string>
+    <string name="profile_support_cta">Support Menu Lens</string>
+    <string name="profile_replay_tour">Replay Welcome Tour</string>
+    <string name="profile_share_app">Share App</string>
+    <string name="profile_rate_app">Rate App</string>
+    <string name="profile_check_update">Check Updates</string>
+    <string name="profile_activity_title">Local Activity Log</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Media volume is muted or low — turn it up so your server can hear.</string>
+    <string name="scanning_title">Decoding Menu</string>
+    <string name="scanning_fallback_note">Auto-switches to Flash-Lite or Offline Mode if signal drops</string>
+    <string name="error_decode_title">Could Not Decode Menu</string>
+    <string name="error_back_lens">Back to Lens</string>
+    <string name="error_open_guide">Open Offline Guide</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Enjoying Menu Lens?</string>
+    <string name="prompt_rate_body">If Menu Lens helped you order abroad with confidence, a quick rating helps fellow travelers find it.</string>
+    <string name="prompt_rate_cta">Rate on Google Play</string>
+    <string name="prompt_rate_already">Already Rated</string>
+    <string name="prompt_share_title">Share With Fellow Travelers</string>
+    <string name="prompt_share_body">Know someone planning a trip? Share Menu Lens so they can decode foreign menus and allergies offline.</string>
+    <string name="prompt_share_cta">Share App</string>
+    <string name="prompt_share_text">Decode foreign menus, spot hidden allergens, and order with local Waiter Cards using Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Update Available</string>
+    <string name="prompt_update_body">A newer version of Menu Lens is ready on Google Play with improved menu decoding and offline dishes.</string>
+    <string name="prompt_update_cta">Update Now</string>
+</resources>

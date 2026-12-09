@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Culturele menuvertaler &amp; oberkaart</string>
+    <string name="splash_badge">AI-lens · Allergieschild · Offline klaar</string>
+    <string name="nav_lens">Lens</string>
+    <string name="nav_saved">Geschiedenis</string>
+    <string name="nav_guide">Gids</string>
+    <string name="nav_profile">Pas</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Menu scannen</string>
+    <string name="action_pick_photo">Foto kiezen</string>
+    <string name="action_paste_text">Typ of plak</string>
+    <string name="action_show_waiter">Oberkaart</string>
+    <string name="action_listen_local">Spreek bestelling</string>
+    <string name="action_listen">Luister</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_retry_ai">AI opnieuw</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_back">Terug</string>
+    <string name="action_next">Volgende</string>
+    <string name="action_skip">Overslaan</string>
+    <string name="action_done">Klaar</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_delete">Verwijderen</string>
+    <string name="action_add">Toevoegen</string>
+    <string name="action_edit">Bewerken</string>
+    <string name="action_clear_all">Alles wissen</string>
+    <string name="action_reset">Herstellen</string>
+    <string name="action_later">Niet nu</string>
+    <string name="action_never_ask">Niet meer vragen</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Veilig</string>
+    <string name="status_caution">Let op</string>
+    <string name="status_high_risk">Hoog risico</string>
+    <string name="status_offline">Offlinemodus</string>
+    <string name="status_online_cache">Offline Room DB</string>
+    <string name="label_photo">Foto</string>
+    <string name="label_ocr_saved">OCR opgeslagen</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Echte culturele gerechtcontext</string>
+    <string name="home_hero_headline">Scan elk buitenlands menu.\nBestel als een local.</string>
+    <string name="home_paste_title">Menutekst plakken</string>
+    <string name="home_paste_hint">Plak gerechten of prijzen</string>
+    <string name="home_sample_title">Probeer voorbeeldmenu\'s</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Cameratoegang nodig</string>
+    <string name="camera_permission_rationale">Menu Lens gebruikt je camera voor menu\'s bij weinig licht. Je kunt ook een foto importeren.</string>
+    <string name="camera_permission_grant">Camera toestaan</string>
+    <string name="camera_try_sample">Probeer Tokio-menu</string>
+    <string name="camera_flashlight_on">Zaklamp uit</string>
+    <string name="camera_flashlight_off">Zaklamp aan</string>
+    <string name="camera_flashlight_unavailable">Zaklamp niet beschikbaar op dit apparaat</string>
+    <string name="camera_pinch_zoom_hint">Knijp om te zoomen · Tik voor focus</string>
+    <string name="camera_status_torch_on">Zaklamp aan · Richt op menu</string>
+    <string name="camera_status_frame">Richt op menu · Knijp om te zoomen</string>
+    <string name="camera_light_on">Licht aan</string>
+    <string name="camera_light_off">Licht</string>
+    <string name="camera_set_shield">Allergieschild</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Starten</string>
+    <string name="onboard_p1_title">Scan elk buitenlands menu</string>
+    <string name="onboard_p1_body">Zoom in op kleine letters, zet de zaklamp aan en krijg echte culturele uitleg bij elk gerecht.</string>
+    <string name="onboard_p2_title">Bestel als een local</string>
+    <string name="onboard_p2_body">Toon een schermvullende Oberkaart met lokale taal, spraakuitspraak en allergiewaarschuwingen.</string>
+    <string name="onboard_p3_title">Overal offline klaar</string>
+    <string name="onboard_p3_body">Foto\'s, OCR-tekst en vertalingen blijven lokaal opgeslagen in Room zonder mobiele data.</string>
+    <string name="onboard_p4_title">Stel je dieetschild in</string>
+    <string name="onboard_p4_body">Kies allergenen om gescande gerechten met kleur te markeren en je Oberkaart bij te werken.</string>
+    <string name="onboard_quick_select">Snel kiezen</string>
+    <string name="onboard_optional">Optioneel</string>
+    <string name="onboard_preview_hint">Schakel Glutenvrij of Vegan in voor live voorbeeld.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">Geschiedenis</string>
+    <string name="history_search_hint">Zoek OCR-tekst of vertalingen…</string>
+    <string name="history_tab_menus">Menu\'s (%1$d)</string>
+    <string name="history_tab_dishes">Gerechten (%1$d)</string>
+    <string name="history_tab_saved">Bewaard (%1$d)</string>
+    <string name="history_empty_title">Geen opgeslagen menu\'s</string>
+    <string name="history_empty_body">Gescande menu\'s bewaren foto\'s, OCR-tekst en vertalingen lokaal voor offline toegang.</string>
+    <string name="history_scan_first">Eerste menu scannen</string>
+    <string name="history_delete_title">Opgeslagen menu verwijderen?</string>
+    <string name="history_open_offline">Tik om offline te openen →</string>
+    <string name="guide_title">Offline gids</string>
+    <string name="guide_subtitle">Gerechten &amp; bestelaudio zonder limiet</string>
+    <string name="guide_search_hint">Zoek pho, ramen, mole…</string>
+    <string name="guide_empty_title">Geen gerechten gevonden</string>
+    <string name="guide_empty_body">Probeer een ander trefwoord of herstel de filters.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Dieet &amp; allergenen</string>
+    <string name="dietary_custom_title">Eigen allergenen</string>
+    <string name="dietary_custom_hint">bijv. Sesam, MSG, Kiwi</string>
+    <string name="dietary_behavior_title">Scanmarkering</string>
+    <string name="dietary_strict_title">Strenge melding verborgen ingrediënten</string>
+    <string name="dietary_pin_safe_title">Veilige gerechten bovenaan</string>
+    <string name="dietary_preview_title">Voorbeeld Oberkaart</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Dieet &amp; Pas</string>
+    <string name="profile_subtitle">Tafelveiligheid, tegoed &amp; instellingen</string>
+    <string name="profile_eco_lite">Eco Lite-modus</string>
+    <string name="profile_about_title">Over &amp; steun</string>
+    <string name="profile_support_cta">Steun Menu Lens</string>
+    <string name="profile_replay_tour">Rondleiding herhalen</string>
+    <string name="profile_share_app">App delen</string>
+    <string name="profile_rate_app">Beoordelen</string>
+    <string name="profile_check_update">Updates zoeken</string>
+    <string name="profile_activity_title">Lokaal logboek</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Het mediavolume is laag of gedempt — zet het hoger zodat de ober het hoort.</string>
+    <string name="scanning_title">Menu analyseren</string>
+    <string name="scanning_fallback_note">Schakelt bij zwak signaal automatisch naar Flash-Lite of Offline</string>
+    <string name="error_decode_title">Kan menu niet lezen</string>
+    <string name="error_back_lens">Terug naar Lens</string>
+    <string name="error_open_guide">Offline gids openen</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Blij met Menu Lens?</string>
+    <string name="prompt_rate_body">Heeft Menu Lens je geholpen om gerust te bestellen op reis? Een snelle beoordeling helpt andere reizigers.</string>
+    <string name="prompt_rate_cta">Beoordeel op Google Play</string>
+    <string name="prompt_rate_already">Al beoordeeld</string>
+    <string name="prompt_share_title">Deel met medereizigers</string>
+    <string name="prompt_share_body">Ken je iemand met reisplannen? Deel Menu Lens voor offline menuvertalingen en allergiechecks.</string>
+    <string name="prompt_share_cta">App delen</string>
+    <string name="prompt_share_text">Vertaal buitenlandse menu\'s, ontdek verborgen allergenen en bestel met lokale Oberkaarten in Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Update beschikbaar</string>
+    <string name="prompt_update_body">Een nieuwere versie van Menu Lens staat klaar op Google Play met betere menuherkenning.</string>
+    <string name="prompt_update_cta">Nu updaten</string>
+</resources>

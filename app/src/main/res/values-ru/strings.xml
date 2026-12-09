@@ -1,0 +1,137 @@
+<resources>
+    <!-- Brand & Navigation -->
+    <string name="app_name">Menu Lens</string>
+    <string name="app_tagline">Культурный переводчик меню и карточка</string>
+    <string name="splash_badge">ИИ-линза · Защита от аллергенов · Офлайн</string>
+    <string name="nav_lens">Линза</string>
+    <string name="nav_saved">История</string>
+    <string name="nav_guide">Гид</string>
+    <string name="nav_profile">Пасс</string>
+
+    <!-- Core Actions -->
+    <string name="action_scan_camera">Снять меню</string>
+    <string name="action_pick_photo">Выбрать фото</string>
+    <string name="action_paste_text">Ввести текст</string>
+    <string name="action_show_waiter">Карта официанту</string>
+    <string name="action_listen_local">Озвучить заказ</string>
+    <string name="action_listen">Слушать</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_retry_ai">Повторить ИИ</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_back">Назад</string>
+    <string name="action_next">Далее</string>
+    <string name="action_skip">Пропустить</string>
+    <string name="action_done">Готово</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_clear_all">Очистить всё</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="action_later">Не сейчас</string>
+    <string name="action_never_ask">Больше не спрашивать</string>
+
+    <!-- Status & Safety -->
+    <string name="status_safe">Безопасно</string>
+    <string name="status_caution">Внимание</string>
+    <string name="status_high_risk">Высокий риск</string>
+    <string name="status_offline">Офлайн-режим</string>
+    <string name="status_online_cache">Офлайн-база Room</string>
+    <string name="label_photo">Фото</string>
+    <string name="label_ocr_saved">OCR сохранён</string>
+
+    <!-- Home Screen -->
+    <string name="home_hero_badge">Настоящий культурный контекст блюд</string>
+    <string name="home_hero_headline">Снимайте любое меню.\nЗаказывайте как местный.</string>
+    <string name="home_paste_title">Вставить текст меню</string>
+    <string name="home_paste_hint">Вставьте блюда или цены</string>
+    <string name="home_sample_title">Примеры меню</string>
+
+    <!-- CameraX Preview -->
+    <string name="camera_permission_title">Нужен доступ к камере</string>
+    <string name="camera_permission_rationale">Menu Lens использует камеру для чтения меню при слабом освещении. Вы также можете загрузить фото.</string>
+    <string name="camera_permission_grant">Разрешить камеру</string>
+    <string name="camera_try_sample">Пример меню Токио</string>
+    <string name="camera_flashlight_on">Выключить фонарик</string>
+    <string name="camera_flashlight_off">Включить фонарик</string>
+    <string name="camera_flashlight_unavailable">Фонарик недоступен на этом устройстве</string>
+    <string name="camera_pinch_zoom_hint">Щипок для зума · Нажмите для фокуса</string>
+    <string name="camera_status_torch_on">Фонарик вкл. · Наведите на меню</string>
+    <string name="camera_status_frame">Наведите на меню · Щипок для зума</string>
+    <string name="camera_light_on">Свет вкл.</string>
+    <string name="camera_light_off">Свет</string>
+    <string name="camera_set_shield">Защита диеты</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_start">Начать</string>
+    <string name="onboard_p1_title">Снимайте любое меню</string>
+    <string name="onboard_p1_body">Увеличивайте мелкий шрифт, включайте фонарик и узнавайте культурный контекст блюд.</string>
+    <string name="onboard_p2_title">Заказывайте как местный</string>
+    <string name="onboard_p2_body">Показывайте полноэкранную Карточку официанту с местным текстом, озвучкой и аллергиями.</string>
+    <string name="onboard_p3_title">Офлайн везде</string>
+    <string name="onboard_p3_body">Фото, текст OCR и переводы хранятся локально в Room даже без мобильного интернета.</string>
+    <string name="onboard_p4_title">Настройте защиту</string>
+    <string name="onboard_p4_body">Выберите аллергены для цветовой подсветки блюд и автоматического добавления на Карточку.</string>
+    <string name="onboard_quick_select">Быстрый выбор</string>
+    <string name="onboard_optional">Необязательно</string>
+    <string name="onboard_preview_hint">Включите Без глютена или Веган для живого предпросмотра.</string>
+
+    <!-- Menu History & Offline Guide -->
+    <string name="history_title">История</string>
+    <string name="history_search_hint">Поиск по OCR или переводу…</string>
+    <string name="history_tab_menus">Меню (%1$d)</string>
+    <string name="history_tab_dishes">Блюда (%1$d)</string>
+    <string name="history_tab_saved">Сохранённые (%1$d)</string>
+    <string name="history_empty_title">Нет сохранённых меню</string>
+    <string name="history_empty_body">Отсканированные меню сохраняют фото, OCR и переводы локально для офлайн-доступа.</string>
+    <string name="history_scan_first">Снять первое меню</string>
+    <string name="history_delete_title">Удалить сохранённое меню?</string>
+    <string name="history_open_offline">Открыть офлайн →</string>
+    <string name="guide_title">Офлайн-гид</string>
+    <string name="guide_subtitle">Справочник блюд и озвучка без квоты</string>
+    <string name="guide_search_hint">Искать фо, рамен, моле…</string>
+    <string name="guide_empty_title">Блюда не найдены</string>
+    <string name="guide_empty_body">Попробуйте другое слово или сбросьте фильтры.</string>
+
+    <!-- Dietary Preferences -->
+    <string name="dietary_title">Диета и аллергены</string>
+    <string name="dietary_custom_title">Свои аллергены</string>
+    <string name="dietary_custom_hint">напр. Кунжут, MSG, Киви</string>
+    <string name="dietary_behavior_title">Подсветка сканирования</string>
+    <string name="dietary_strict_title">Строгие уведомления о скрытых ингредиентах</string>
+    <string name="dietary_pin_safe_title">Безопасные блюда сверху</string>
+    <string name="dietary_preview_title">Предпросмотр карты официанту</string>
+
+    <!-- Profile, Pass & About -->
+    <string name="profile_title">Диета и пасс</string>
+    <string name="profile_subtitle">Безопасность, баланс и настройки</string>
+    <string name="profile_eco_lite">Режим Eco Lite</string>
+    <string name="profile_about_title">О приложении и поддержка</string>
+    <string name="profile_support_cta">Поддержать Menu Lens</string>
+    <string name="profile_replay_tour">Повторить обучение</string>
+    <string name="profile_share_app">Поделиться</string>
+    <string name="profile_rate_app">Оценить</string>
+    <string name="profile_check_update">Обновления</string>
+    <string name="profile_activity_title">Локальный журнал</string>
+
+    <!-- Audio, Scanning & Errors -->
+    <string name="volume_muted_warning">Громкость мультимедиа слишком низкая или выключена — прибавьте звук для официанта.</string>
+    <string name="scanning_title">Анализ меню</string>
+    <string name="scanning_fallback_note">Автопереключение на Flash-Lite или Офлайн при слабом сигнале</string>
+    <string name="error_decode_title">Не удалось распознать меню</string>
+    <string name="error_back_lens">Назад к линзе</string>
+    <string name="error_open_guide">Открыть офлайн-гид</string>
+
+    <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
+    <string name="prompt_rate_title">Нравится Menu Lens?</string>
+    <string name="prompt_rate_body">Если Menu Lens помог уверенно сделать заказ за границей, короткая оценка поможет другим путешественникам.</string>
+    <string name="prompt_rate_cta">Оценить в Google Play</string>
+    <string name="prompt_rate_already">Уже оценено</string>
+    <string name="prompt_share_title">Поделитесь с путешественниками</string>
+    <string name="prompt_share_body">Кто-то из друзей планирует поездку? Поделитесь Menu Lens для офлайн-перевода меню и аллергенов.</string>
+    <string name="prompt_share_cta">Поделиться приложением</string>
+    <string name="prompt_share_text">Переводите иностранные меню, находите скрытые аллергены и заказывайте по Карточке официанту в Menu Lens: https://play.google.com/store/apps/details?id=com.soloprono.menulens</string>
+    <string name="prompt_update_title">Доступно обновление</string>
+    <string name="prompt_update_body">В Google Play вышла новая версия Menu Lens с улучшенным распознаванием меню и офлайн-справочником.</string>
+    <string name="prompt_update_cta">Обновить сейчас</string>
+</resources>
