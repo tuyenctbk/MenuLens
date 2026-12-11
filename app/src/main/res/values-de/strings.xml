@@ -5,7 +5,6 @@
     <string name="splash_badge">KI-Linse · Allergen-Schutz · Offline</string>
     <string name="nav_lens">Linse</string>
     <string name="nav_saved">Verlauf</string>
-    <string name="nav_guide">Guide</string>
     <string name="nav_profile">Pass</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Jede Speisekarte scannen.\nBestellen wie Einheimische.</string>
     <string name="home_paste_title">Menütext einfügen</string>
     <string name="home_paste_hint">Gerichte oder Preise einfügen</string>
-    <string name="home_sample_title">Beispielmenüs testen</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Kamerazugriff nötig</string>
     <string name="camera_permission_rationale">Menu Lens nutzt die Kamera zum Lesen von Menüs bei wenig Licht. Du kannst auch Fotos importieren.</string>
     <string name="camera_permission_grant">Kamera erlauben</string>
-    <string name="camera_try_sample">Tokio-Menü testen</string>
     <string name="camera_flashlight_on">Taschenlampe aus</string>
     <string name="camera_flashlight_off">Taschenlampe an</string>
     <string name="camera_flashlight_unavailable">Taschenlampe auf diesem Gerät nicht verfügbar</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Erstes Menü scannen</string>
     <string name="history_delete_title">Gespeichertes Menü löschen?</string>
     <string name="history_open_offline">Offline öffnen →</string>
-    <string name="guide_title">Offline-Guide</string>
-    <string name="guide_subtitle">Gerichte &amp; Bestell-Audio ohne Kontingent</string>
-    <string name="guide_search_hint">Pho, Ramen, Mole suchen…</string>
-    <string name="guide_empty_title">Keine Treffer</string>
-    <string name="guide_empty_body">Anderes Stichwort testen oder Filter zurücksetzen.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Ernährungsprofil</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Wechselt bei schwachem Netz automatisch zu Flash-Lite oder Offline</string>
     <string name="error_decode_title">Menü konnte nicht gelesen werden</string>
     <string name="error_back_lens">Zurück zur Linse</string>
-    <string name="error_open_guide">Offline-Guide öffnen</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Gefällt dir Menu Lens?</string>

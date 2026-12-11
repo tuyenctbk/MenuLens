@@ -5,7 +5,6 @@
     <string name="splash_badge">Obiektyw AI · Tarcza alergenów · Offline</string>
     <string name="nav_lens">Obiektyw</string>
     <string name="nav_saved">Historia</string>
-    <string name="nav_guide">Przewodnik</string>
     <string name="nav_profile">Karta</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Zeskanuj każde obce menu.\nZamawiaj jak miejscowy.</string>
     <string name="home_paste_title">Wklej tekst menu</string>
     <string name="home_paste_hint">Wklej nazwy dań lub ceny</string>
-    <string name="home_sample_title">Wypróbuj przykładowe menu</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Wymagany dostęp do aparatu</string>
     <string name="camera_permission_rationale">Menu Lens używa aparatu do czytania menu przy słabym świetle. Możesz też wczytać zdjęcie.</string>
     <string name="camera_permission_grant">Zezwól na aparat</string>
-    <string name="camera_try_sample">Wypróbuj menu z Tokio</string>
     <string name="camera_flashlight_on">Wyłącz latarkę</string>
     <string name="camera_flashlight_off">Włącz latarkę</string>
     <string name="camera_flashlight_unavailable">Latarka niedostępna na tym urządzeniu</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Zeskanuj pierwsze menu</string>
     <string name="history_delete_title">Usunąć zapisane menu?</string>
     <string name="history_open_offline">Dotknij, aby otworzyć offline →</string>
-    <string name="guide_title">Przewodnik offline</string>
-    <string name="guide_subtitle">Opisy dań i wymowa bez limitu</string>
-    <string name="guide_search_hint">Szukaj pho, ramen, mole…</string>
-    <string name="guide_empty_title">Brak pasujących dań</string>
-    <string name="guide_empty_body">Spróbuj innego hasła lub wyczyść filtry.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Preferencje żywieniowe</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Automatycznie przełącza na Flash-Lite lub Offline przy słabym sygnale</string>
     <string name="error_decode_title">Nie udało się odczytać menu</string>
     <string name="error_back_lens">Powrót do Obiektywu</string>
-    <string name="error_open_guide">Otwórz przewodnik offline</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Podoba Ci się Menu Lens?</string>

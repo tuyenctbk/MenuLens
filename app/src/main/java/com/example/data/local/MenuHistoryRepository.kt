@@ -105,7 +105,6 @@ class MenuHistoryRepository(private val dao: MenuDao) {
             fallbackReason = resolved.fallbackReason,
             scannedAt = resolved.scannedAt,
             sourceImageUri = resolved.sourceImageUri,
-            sampleDrawableName = resolved.sampleDrawableName,
             contentHash = resolved.contentHash,
             rawOcrText = resolved.rawOcrText,
             translatedContent = resolved.translatedContent
@@ -200,7 +199,6 @@ private fun MenuEntity.toDomain(dishes: List<DishItem>): ScannedMenu = ScannedMe
     dishes = dishes,
     scannedAt = scannedAt,
     sourceImageUri = sourceImageUri,
-    sampleDrawableName = sampleDrawableName,
     contentHash = contentHash,
     rawOcrText = rawOcrText.ifBlank { ScannedMenu.buildOcrFallback(dishes) },
     translatedContent = translatedContent.ifBlank { ScannedMenu.buildTranslatedSummary(dishes) }

@@ -5,7 +5,6 @@
     <string name="splash_badge">เลนส์ AI · ป้องกันภูมิแพ้ · ใช้ออฟไลน์ได้</string>
     <string name="nav_lens">เลนส์</string>
     <string name="nav_saved">ประวัติ</string>
-    <string name="nav_guide">คู่มือ</string>
     <string name="nav_profile">พาส</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">ถ่ายเมนูต่างชาติได้ทุกที่\nสั่งอาหารเหมือนคนท้องถิ่น</string>
     <string name="home_paste_title">วางข้อความเมนู</string>
     <string name="home_paste_hint">วางชื่ออาหารหรือราคา</string>
-    <string name="home_sample_title">ลองเมนูตัวอย่าง</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">ต้องใช้สิทธิ์กล้อง</string>
     <string name="camera_permission_rationale">Menu Lens ใช้กล้องอ่านเมนูในร้านแสงน้อย หรือเลือกนำเข้ารูปเมนูได้โดยไม่ใช้กล้อง</string>
     <string name="camera_permission_grant">อนุญาตกล้อง</string>
-    <string name="camera_try_sample">ลองเมนูตัวอย่างโตเกียว</string>
     <string name="camera_flashlight_on">ปิดไฟฉาย</string>
     <string name="camera_flashlight_off">เปิดไฟฉาย</string>
     <string name="camera_flashlight_unavailable">อุปกรณ์นี้ไม่มีไฟฉาย</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">สแกนเมนูแรก</string>
     <string name="history_delete_title">ลบเมนูที่บันทึกไว้หรือไม่?</string>
     <string name="history_open_offline">แตะเพื่อเปิดออฟไลน์ →</string>
-    <string name="guide_title">คู่มือออฟไลน์</string>
-    <string name="guide_subtitle">คู่มืออาหารและเสียงสั่งไม่เสียโควตา</string>
-    <string name="guide_search_hint">ค้นหา เฝอ, ราเมง, โมเล…</string>
-    <string name="guide_empty_title">ไม่พบอาหารที่ตรงกัน</string>
-    <string name="guide_empty_body">ลองคำค้นอื่นหรือรีเซ็ตตัวกรอง</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">การตั้งค่าอาหารและภูมิแพ้</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">สลับเป็น Flash-Lite หรือโหมดออฟไลน์อัตโนมัติเมื่อสัญญาณอ่อน</string>
     <string name="error_decode_title">ไม่สามารถอ่านเมนูได้</string>
     <string name="error_back_lens">กลับไปที่เลนส์</string>
-    <string name="error_open_guide">เปิดคู่มือออฟไลน์</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">ชอบ Menu Lens ไหม?</string>

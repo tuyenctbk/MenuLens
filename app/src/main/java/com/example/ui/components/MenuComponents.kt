@@ -57,7 +57,6 @@ import com.example.model.DietaryProfile
 import com.example.model.DietaryRestriction
 import com.example.model.DishItem
 import com.example.model.QuotaState
-import com.example.model.ResilienceTestMode
 import com.example.model.SafetyEvaluation
 import com.example.model.SafetyStatus
 import com.example.ui.theme.LocalDiningSafetyColors
@@ -183,16 +182,13 @@ fun QuotaSummaryPill(
     modifier: Modifier = Modifier
 ) {
     val label = when {
-        quota.resilienceMode == ResilienceTestMode.FORCE_OFFLINE -> "Offline Test"
-        quota.resilienceMode == ResilienceTestMode.SIMULATE_429_QUOTA -> "429 Test"
         quota.hasByokKey -> "BYOK Active"
         quota.ecoLiteMode && quota.remainingStandardScans > 0 -> "Eco · ${quota.remainingStandardScans} left"
         quota.remainingStandardScans > 0 -> "${quota.remainingStandardScans} AI left"
         quota.remainingGraceScans > 0 -> "Grace: ${quota.remainingGraceScans}"
         else -> "Offline · Recover"
     }
-    val isWarning = quota.resilienceMode != ResilienceTestMode.LIVE_AI ||
-        (!quota.hasByokKey && quota.remainingStandardScans == 0)
+    val isWarning = !quota.hasByokKey && quota.remainingStandardScans == 0
     Surface(
         color = when {
             quota.hasByokKey -> MaterialTheme.colorScheme.tertiaryContainer

@@ -5,7 +5,6 @@
     <string name="splash_badge">ИИ-линза · Защита от аллергенов · Офлайн</string>
     <string name="nav_lens">Линза</string>
     <string name="nav_saved">История</string>
-    <string name="nav_guide">Гид</string>
     <string name="nav_profile">Пасс</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Снимайте любое меню.\nЗаказывайте как местный.</string>
     <string name="home_paste_title">Вставить текст меню</string>
     <string name="home_paste_hint">Вставьте блюда или цены</string>
-    <string name="home_sample_title">Примеры меню</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Нужен доступ к камере</string>
     <string name="camera_permission_rationale">Menu Lens использует камеру для чтения меню при слабом освещении. Вы также можете загрузить фото.</string>
     <string name="camera_permission_grant">Разрешить камеру</string>
-    <string name="camera_try_sample">Пример меню Токио</string>
     <string name="camera_flashlight_on">Выключить фонарик</string>
     <string name="camera_flashlight_off">Включить фонарик</string>
     <string name="camera_flashlight_unavailable">Фонарик недоступен на этом устройстве</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Снять первое меню</string>
     <string name="history_delete_title">Удалить сохранённое меню?</string>
     <string name="history_open_offline">Открыть офлайн →</string>
-    <string name="guide_title">Офлайн-гид</string>
-    <string name="guide_subtitle">Справочник блюд и озвучка без квоты</string>
-    <string name="guide_search_hint">Искать фо, рамен, моле…</string>
-    <string name="guide_empty_title">Блюда не найдены</string>
-    <string name="guide_empty_body">Попробуйте другое слово или сбросьте фильтры.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Диета и аллергены</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Автопереключение на Flash-Lite или Офлайн при слабом сигнале</string>
     <string name="error_decode_title">Не удалось распознать меню</string>
     <string name="error_back_lens">Назад к линзе</string>
-    <string name="error_open_guide">Открыть офлайн-гид</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Нравится Menu Lens?</string>

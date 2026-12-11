@@ -5,7 +5,6 @@
     <string name="splash_badge">Lente IA · Scudo allergeni · Offline</string>
     <string name="nav_lens">Lente</string>
     <string name="nav_saved">Cronologia</string>
-    <string name="nav_guide">Guida</string>
     <string name="nav_profile">Pass</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Scatta ogni menu estero.\nOrdina come un locale.</string>
     <string name="home_paste_title">Incolla testo del menu</string>
     <string name="home_paste_hint">Incolla piatti o prezzi</string>
-    <string name="home_sample_title">Prova menu di esempio</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Serve accesso fotocamera</string>
     <string name="camera_permission_rationale">Menu Lens usa la fotocamera per leggere menu al buio. Puoi anche importare una foto.</string>
     <string name="camera_permission_grant">Consenti fotocamera</string>
-    <string name="camera_try_sample">Prova menu di Tokyo</string>
     <string name="camera_flashlight_on">Spegni torcia</string>
     <string name="camera_flashlight_off">Accendi torcia</string>
     <string name="camera_flashlight_unavailable">Torcia non disponibile su questo dispositivo</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Scansiona primo menu</string>
     <string name="history_delete_title">Eliminare il menu salvato?</string>
     <string name="history_open_offline">Apri offline →</string>
-    <string name="guide_title">Guida offline</string>
-    <string name="guide_subtitle">Piatti e audio cameriere senza quota</string>
-    <string name="guide_search_hint">Cerca pho, ramen, mole…</string>
-    <string name="guide_empty_title">Nessun piatto trovato</string>
-    <string name="guide_empty_body">Prova un\'altra parola o azzera i filtri.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Preferenze alimentari</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Passa a Flash-Lite o Offline se il segnale cala</string>
     <string name="error_decode_title">Impossibile leggere il menu</string>
     <string name="error_back_lens">Torna a Lente</string>
-    <string name="error_open_guide">Apri guida offline</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Ti piace Menu Lens?</string>

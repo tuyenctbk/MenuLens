@@ -334,59 +334,19 @@ enum class TripPassTier(
     val id: String,
     val title: String,
     val subtitle: String,
-    val priceLabel: String,
     val totalDeepScans: Int,
     val graceBufferScans: Int
 ) {
     FREE_EXPLORER(
         id = "FREE_EXPLORER",
-        title = "Explorer Free Tier",
-        subtitle = "3 Deep Cultural AI Scans + Unlimited Offline Menu & Waiter Card",
-        priceLabel = "Included",
+        title = "Daily Free Allowance",
+        subtitle = "3 Deep Cultural AI Scans daily + Unlimited Offline History & Waiter Cards",
         totalDeepScans = 3,
-        graceBufferScans = 2
-    ),
-    TRIP_PASS_7_DAY(
-        id = "TRIP_PASS_7_DAY",
-        title = "7-Day Prepaid Trip Pass",
-        subtitle = "100 Deep AI Menu Scans + Unlimited Offline Audio · No auto-renewal",
-        priceLabel = "$4.99 · 7 Days",
-        totalDeepScans = 100,
-        graceBufferScans = 2
-    ),
-    TRIP_PACK_25(
-        id = "TRIP_PACK_25",
-        title = "25-Scan Non-Expiring Pack",
-        subtitle = "Keep across weekend trips + Unlimited Offline Cultural Mode",
-        priceLabel = "$3.99 · One-Time",
-        totalDeepScans = 25,
         graceBufferScans = 2
     );
 
     companion object {
         fun fromId(id: String): TripPassTier = entries.find { it.id == id } ?: FREE_EXPLORER
-    }
-}
-
-enum class ResilienceTestMode(val id: String, val label: String, val description: String) {
-    LIVE_AI(
-        id = "LIVE_AI",
-        label = "Live Gemini AI (Default)",
-        description = "Calls Gemini 4 Hydrogen with automatic Flash-Lite failover and local Room cache."
-    ),
-    SIMULATE_429_QUOTA(
-        id = "SIMULATE_429_QUOTA",
-        label = "Simulate API 429 Quota Exceeded",
-        description = "Test peak-dinner-rush upstream quota exhaustion dropping smoothly into Offline Cultural Mode."
-    ),
-    FORCE_OFFLINE(
-        id = "FORCE_OFFLINE",
-        label = "Force Offline / Airplane Mode",
-        description = "Zero network calls — runs 100% on-device cultural catalog, allergen engine, and local TTS."
-    );
-
-    companion object {
-        fun fromId(id: String): ResilienceTestMode = entries.find { it.id == id } ?: LIVE_AI
     }
 }
 
@@ -413,8 +373,7 @@ data class QuotaState(
     val waiterCardsToday: Int = 0,
     val fallbackCascadeCount: Int = 0,
     val hasByokKey: Boolean = false,
-    val byokKeyHint: String? = null,
-    val resilienceMode: ResilienceTestMode = ResilienceTestMode.LIVE_AI
+    val byokKeyHint: String? = null
 ) {
     val totalAllowance: Int get() = passTier.totalDeepScans + bonusScans
     val remainingStandardScans: Int get() = (totalAllowance - deepScansUsed).coerceAtLeast(0)
@@ -623,7 +582,6 @@ data class ScannedMenu(
     val dishes: List<DishItem>,
     val scannedAt: Long = System.currentTimeMillis(),
     val sourceImageUri: String? = null,
-    val sampleDrawableName: String? = null,
     val contentHash: String = "",
     val rawOcrText: String = "",
     val translatedContent: String = ""
@@ -657,14 +615,3 @@ data class ScannedMenu(
             }
     }
 }
-
-data class SampleMenuPreset(
-    val id: String,
-    val title: String,
-    val cityCountry: String,
-    val languageName: String,
-    val languageCode: String,
-    val cuisineType: String,
-    val rawMenuText: String,
-    val hasRealPhotoDrawable: Boolean = false
-)

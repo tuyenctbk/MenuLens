@@ -5,7 +5,6 @@
     <string name="splash_badge">AIレンズ · アレルゲン保護 · オフライン対応</string>
     <string name="nav_lens">レンズ</string>
     <string name="nav_saved">履歴</string>
-    <string name="nav_guide">ガイド</string>
     <string name="nav_profile">パス</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">海外メニューを撮るだけ。\n現地のように注文。</string>
     <string name="home_paste_title">メニュー文字を貼り付け</string>
     <string name="home_paste_hint">料理名や価格を入力</string>
-    <string name="home_sample_title">サンプルメニューを試す</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">カメラ権限が必要です</string>
     <string name="camera_permission_rationale">暗い店内のメニューを読み取るためカメラを使用します。権限なしで写真を読み込むことも可能です。</string>
     <string name="camera_permission_grant">カメラを許可</string>
-    <string name="camera_try_sample">東京サンプルを試す</string>
     <string name="camera_flashlight_on">ライトを消す</string>
     <string name="camera_flashlight_off">ライトをつける</string>
     <string name="camera_flashlight_unavailable">この端末ではライトを利用できません</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">最初のメニューを撮影</string>
     <string name="history_delete_title">保存済みメニューを削除しますか？</string>
     <string name="history_open_offline">オフラインで開く →</string>
-    <string name="guide_title">オフラインガイド</string>
-    <string name="guide_subtitle">通信不要の料理ガイド＆注文音声</string>
-    <string name="guide_search_hint">フォー、ラーメン、モレを検索…</string>
-    <string name="guide_empty_title">一致する料理がありません</string>
-    <string name="guide_empty_body">別のキーワードを試すかフィルターを解除してください。</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">食事・アレルギー設定</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">電波が弱い場合はFlash-Liteまたはオフラインへ自動切替</string>
     <string name="error_decode_title">メニューを解析できませんでした</string>
     <string name="error_back_lens">レンズに戻る</string>
-    <string name="error_open_guide">オフラインガイドを開く</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Menu Lensはお役に立ちましたか？</string>

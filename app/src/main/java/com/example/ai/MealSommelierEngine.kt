@@ -5,7 +5,6 @@ import com.example.model.AnalysisEngine
 import com.example.model.DietaryRestriction
 import com.example.model.DishItem
 import com.example.model.MealRecommendation
-import com.example.model.ResilienceTestMode
 import com.example.model.SafetyStatus
 import com.example.model.ScannedMenu
 import com.example.model.SommelierIntent
@@ -86,7 +85,6 @@ class MealSommelierEngine {
         customAllergens: Set<String> = emptySet(),
         strictHiddenAlerts: Boolean = true,
         isOnline: Boolean = true,
-        resilienceMode: ResilienceTestMode,
         ecoLiteMode: Boolean,
         isUserQuotaExhausted: Boolean,
         byokApiKey: String?
@@ -117,17 +115,12 @@ class MealSommelierEngine {
             )
         }
 
-        // Tier 3: Zero-Cost Local Reflex Engine when offline, simulated 429, or user quota is 0
-        if (!isOnline || resilienceMode != ResilienceTestMode.LIVE_AI || isUserQuotaExhausted) {
-            val reason = when {
-                !isOnline ->
-                    "No internet connection — curated instantly on-device with your dietary profile (0 cloud credits)."
-                resilienceMode == ResilienceTestMode.SIMULATE_429_QUOTA ->
-                    "Simulated 429 limit — curated instantly by On-Device Local Reflex Engine (0 cloud credits)."
-                resilienceMode == ResilienceTestMode.FORCE_OFFLINE ->
-                    "Offline Mode active — curated locally with your dietary shield (0 cloud credits)."
-                else ->
-                    "Cloud credits paused — Instant Local Reflex Engine picked safe dishes for free."
+        // Tier 3: Zero-Cost Local Reflex Engine when offline or user quota is 0
+        if (!isOnline || isUserQuotaExhausted) {
+            val reason = if (!isOnline) {
+                "No internet connection — curated instantly on-device with your dietary profile (0 cloud credits)."
+            } else {
+                "Cloud credits paused — Instant Local Reflex Engine picked safe dishes for free."
             }
             val localRec = buildLocalReflexRecommendation(
                 menu = menu,

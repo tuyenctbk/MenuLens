@@ -5,7 +5,6 @@
     <string name="splash_badge">عدسة ذكية · درع الحساسية · يعمل بلا إنترنت</string>
     <string name="nav_lens">العدسة</string>
     <string name="nav_saved">السجل</string>
-    <string name="nav_guide">الدليل</string>
     <string name="nav_profile">البطاقة</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">صوّر أي قائمة طعام أجنبية.\nاطلب كأهل البلد.</string>
     <string name="home_paste_title">لصق نص القائمة</string>
     <string name="home_paste_hint">الصق أسماء الأطباق أو الأسعار</string>
-    <string name="home_sample_title">جرّب قوائم نموذجية</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">يلزم إذن الكاميرا</string>
     <string name="camera_permission_rationale">يستخدم Menu Lens الكاميرا لقراءة القوائم في الإضاءة الخافتة. يمكنك أيضًا استيراد صورة.</string>
     <string name="camera_permission_grant">السماح بالكاميرا</string>
-    <string name="camera_try_sample">جرّب قائمة طوكيو</string>
     <string name="camera_flashlight_on">إطفاء الفلاش</string>
     <string name="camera_flashlight_off">تشغيل الفلاش</string>
     <string name="camera_flashlight_unavailable">الفلاش غير متوفر على هذا الجهاز</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">امسح أول قائمة</string>
     <string name="history_delete_title">حذف القائمة المحفوظة؟</string>
     <string name="history_open_offline">اضغط للفتح بلا إنترنت →</string>
-    <string name="guide_title">الدليل بلا إنترنت</string>
-    <string name="guide_subtitle">دليل أطباق ونطق صوتي بلا رصيد</string>
-    <string name="guide_search_hint">ابحث عن فو، رامين، مولي…</string>
-    <string name="guide_empty_title">لا توجد أطباق مطابقة</string>
-    <string name="guide_empty_body">جرّب كلمة أخرى أو أعد تعيين الفلاتر.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">التفضيلات الغذائية والحساسية</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">ينتقل تلقائيًا إلى Flash-Lite أو الوضع المحلي عند ضعف الإشارة</string>
     <string name="error_decode_title">تعذّرت قراءة القائمة</string>
     <string name="error_back_lens">العودة إلى العدسة</string>
-    <string name="error_open_guide">فتح الدليل بلا إنترنت</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">هل يعجبك Menu Lens؟</string>

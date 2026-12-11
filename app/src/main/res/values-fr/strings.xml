@@ -5,7 +5,6 @@
     <string name="splash_badge">Objectif IA · Bouclier allergènes · Hors ligne</string>
     <string name="nav_lens">Objectif</string>
     <string name="nav_saved">Historique</string>
-    <string name="nav_guide">Guide</string>
     <string name="nav_profile">Pass</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Scannez tout menu étranger.\nCommandez comme un local.</string>
     <string name="home_paste_title">Coller le texte du menu</string>
     <string name="home_paste_hint">Collez des plats ou des prix</string>
-    <string name="home_sample_title">Essayer des menus exemples</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Accès caméra requis</string>
     <string name="camera_permission_rationale">Menu Lens utilise la caméra pour lire les menus peu éclairés. Vous pouvez aussi importer une photo.</string>
     <string name="camera_permission_grant">Autoriser caméra</string>
-    <string name="camera_try_sample">Essayer le menu Tokyo</string>
     <string name="camera_flashlight_on">Éteindre la lampe</string>
     <string name="camera_flashlight_off">Allumer la lampe</string>
     <string name="camera_flashlight_unavailable">Lampe indisponible sur cet appareil</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Scanner un premier menu</string>
     <string name="history_delete_title">Supprimer ce menu ?</string>
     <string name="history_open_offline">Ouvrir hors ligne →</string>
-    <string name="guide_title">Guide hors ligne</string>
-    <string name="guide_subtitle">Plats culturels et audio sans quota</string>
-    <string name="guide_search_hint">Chercher pho, ramen, mole…</string>
-    <string name="guide_empty_title">Aucun plat trouvé</string>
-    <string name="guide_empty_body">Essayez un autre mot-clé ou réinitialisez les filtres.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Préférences alimentaires</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Bascule vers Flash-Lite ou hors ligne si le signal faiblit</string>
     <string name="error_decode_title">Impossible de lire le menu</string>
     <string name="error_back_lens">Retour à l\'objectif</string>
-    <string name="error_open_guide">Ouvrir le guide hors ligne</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Vous aimez Menu Lens ?</string>

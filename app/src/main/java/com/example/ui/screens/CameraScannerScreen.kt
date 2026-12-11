@@ -70,11 +70,9 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.HealthAndSafety
-import androidx.compose.material.icons.filled.RestaurantMenu
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
@@ -143,7 +141,6 @@ internal fun formatZoomRatioLabel(zoomRatio: Float): String {
 @Composable
 fun CameraScannerScreen(
     onBitmapCaptured: (Bitmap) -> Unit,
-    onTrySampleMenu: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     dietaryProfile: DietaryProfile = DietaryProfile(),
@@ -202,7 +199,6 @@ fun CameraScannerScreen(
                 } catch (_: Exception) {
                 }
             },
-            onTrySampleMenu = onTrySampleMenu,
             onClose = onClose,
             modifier = modifier
         )
@@ -222,7 +218,6 @@ private fun CameraPermissionFallback(
     permissionDeniedOnce: Boolean,
     onRequestPermission: () -> Unit,
     onOpenAppSettings: () -> Unit,
-    onTrySampleMenu: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -284,17 +279,6 @@ private fun CameraPermissionFallback(
                 ) {
                     Text("Open App Settings")
                 }
-            }
-            Spacer(Modifier.height(10.dp))
-            FilledTonalButton(
-                onClick = onTrySampleMenu,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("camera_fallback_sample_button")
-            ) {
-                Icon(Icons.Filled.RestaurantMenu, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.size(8.dp))
-                Text(stringResource(R.string.camera_try_sample))
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
@@ -510,7 +494,7 @@ private fun LiveMenuCameraView(
                             else -> null
                         }
                         if (selector == null) {
-                            cameraError = "No camera sensor detected on this device. Go back and use Import Photo or Sample Menu."
+                            cameraError = "No camera sensor detected on this device. Go back and use Import Photo or Type or Paste."
                             return@addListener
                         }
                         val preview = Preview.Builder().build().also {
@@ -539,7 +523,7 @@ private fun LiveMenuCameraView(
                         }
                     } catch (e: Exception) {
                         Log.e(TAG, "CameraX bind failed", e)
-                        cameraError = "Camera unavailable on this device. Go back and use Import Photo or Sample Menu."
+                        cameraError = "Camera unavailable on this device. Go back and use Import Photo or Type or Paste."
                     }
                 }, ContextCompat.getMainExecutor(ctx))
                 previewView

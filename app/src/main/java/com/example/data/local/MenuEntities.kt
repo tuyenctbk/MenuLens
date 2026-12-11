@@ -25,7 +25,6 @@ data class MenuEntity(
     val fallbackReason: String?,
     val scannedAt: Long,
     val sourceImageUri: String?,
-    val sampleDrawableName: String?,
     val contentHash: String,
     @ColumnInfo(defaultValue = "") val rawOcrText: String = "",
     @ColumnInfo(defaultValue = "") val translatedContent: String = ""

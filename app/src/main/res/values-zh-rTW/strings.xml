@@ -5,7 +5,6 @@
     <string name="splash_badge">AI鏡頭 · 過敏原防護 · 離線可用</string>
     <string name="nav_lens">鏡頭</string>
     <string name="nav_saved">紀錄</string>
-    <string name="nav_guide">指南</string>
     <string name="nav_profile">通行證</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">拍下任何外語菜單。\n像當地人一樣點餐。</string>
     <string name="home_paste_title">貼上菜單文字</string>
     <string name="home_paste_hint">貼上菜名或價格</string>
-    <string name="home_sample_title">體驗範例菜單</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">需要相機權限</string>
     <string name="camera_permission_rationale">Menu Lens 使用相機在昏暗餐廳辨識外語菜單。您也可以直接匯入照片。</string>
     <string name="camera_permission_grant">允許相機</string>
-    <string name="camera_try_sample">體驗東京範例菜單</string>
     <string name="camera_flashlight_on">關閉手電筒</string>
     <string name="camera_flashlight_off">開啟手電筒</string>
     <string name="camera_flashlight_unavailable">此裝置不支援手電筒</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">掃描第一份菜單</string>
     <string name="history_delete_title">要刪除已儲存的菜單嗎？</string>
     <string name="history_open_offline">離線開啟 →</string>
-    <string name="guide_title">離線美食指南</string>
-    <string name="guide_subtitle">免額度菜色指南與點餐語音</string>
-    <string name="guide_search_hint">搜尋河粉、拉麵、莫萊…</string>
-    <string name="guide_empty_title">找不到符合菜色</string>
-    <string name="guide_empty_body">請嘗試其他關鍵字或重設篩選。</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">飲食與過敏偏好</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">訊號減弱時將自動切換為 Flash-Lite 或離線模式</string>
     <string name="error_decode_title">無法解讀此菜單</string>
     <string name="error_back_lens">返回鏡頭</string>
-    <string name="error_open_guide">開啟離線指南</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">喜歡 Menu Lens 嗎？</string>

@@ -5,7 +5,6 @@
     <string name="splash_badge">AI लेंस · एलर्जी सुरक्षा · ऑफ़लाइन तैयार</string>
     <string name="nav_lens">लेंस</string>
     <string name="nav_saved">इतिहास</string>
-    <string name="nav_guide">गाइड</string>
     <string name="nav_profile">पास</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">किसी भी विदेशी मेनू की फ़ोटो लें।\nस्थानीय की तरह ऑर्डर करें।</string>
     <string name="home_paste_title">मेनू टेक्स्ट पेस्ट करें</string>
     <string name="home_paste_hint">व्यंजन या कीमतें पेस्ट करें</string>
-    <string name="home_sample_title">नमूना मेनू आज़माएँ</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">कैमरा अनुमति आवश्यक</string>
     <string name="camera_permission_rationale">कम रोशनी में मेनू पढ़ने के लिए कैमरा उपयोग होता है। आप बिना कैमरे के फ़ोटो भी आयात कर सकते हैं।</string>
     <string name="camera_permission_grant">कैमरा अनुमति दें</string>
-    <string name="camera_try_sample">टोक्यो नमूना मेनू आज़माएँ</string>
     <string name="camera_flashlight_on">फ़्लैशलाइट बंद करें</string>
     <string name="camera_flashlight_off">फ़्लैशलाइट चालू करें</string>
     <string name="camera_flashlight_unavailable">इस डिवाइस पर फ़्लैशलाइट उपलब्ध नहीं है</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">पहला मेनू स्कैन करें</string>
     <string name="history_delete_title">सहेजा मेनू हटाएँ?</string>
     <string name="history_open_offline">ऑफ़लाइन खोलने के लिए टैप करें →</string>
-    <string name="guide_title">ऑफ़लाइन गाइड</string>
-    <string name="guide_subtitle">बिना कोटा व्यंजन गाइड व ऑर्डर ऑडियो</string>
-    <string name="guide_search_hint">फ़ो, रामेन, मोले खोजें…</string>
-    <string name="guide_empty_title">कोई व्यंजन नहीं मिला</string>
-    <string name="guide_empty_body">दूसरा शब्द खोजें या फ़िल्टर रीसेट करें।</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">आहार व एलर्जी प्राथमिकताएँ</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">सिग्नल कम होने पर Flash-Lite या ऑफ़लाइन मोड पर स्वतः स्विच होता है</string>
     <string name="error_decode_title">मेनू पढ़ा नहीं जा सका</string>
     <string name="error_back_lens">लेंस पर वापस जाएँ</string>
-    <string name="error_open_guide">ऑफ़लाइन गाइड खोलें</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">क्या आपको Menu Lens पसंद आया?</string>

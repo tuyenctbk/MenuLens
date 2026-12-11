@@ -5,7 +5,6 @@
     <string name="splash_badge">AI镜头 · 过敏原防护 · 离线可用</string>
     <string name="nav_lens">镜头</string>
     <string name="nav_saved">历史</string>
-    <string name="nav_guide">指南</string>
     <string name="nav_profile">通行证</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">拍下任意外语菜单。\n像当地人一样点餐。</string>
     <string name="home_paste_title">粘贴菜单文字</string>
     <string name="home_paste_hint">粘贴菜名或价格</string>
-    <string name="home_sample_title">体验示例菜单</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">需要相机权限</string>
     <string name="camera_permission_rationale">Menu Lens 使用相机在昏暗餐厅识别外语菜单。您也可以直接导入照片。</string>
     <string name="camera_permission_grant">允许相机</string>
-    <string name="camera_try_sample">体验东京示例菜单</string>
     <string name="camera_flashlight_on">关闭闪光灯</string>
     <string name="camera_flashlight_off">打开闪光灯</string>
     <string name="camera_flashlight_unavailable">此设备不支持闪光灯</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">扫描第一份菜单</string>
     <string name="history_delete_title">删除已保存的菜单？</string>
     <string name="history_open_offline">离线打开 →</string>
-    <string name="guide_title">离线美食指南</string>
-    <string name="guide_subtitle">零配额菜品指南与点餐语音</string>
-    <string name="guide_search_hint">搜索河粉、拉面、莫莱…</string>
-    <string name="guide_empty_title">未找到匹配菜品</string>
-    <string name="guide_empty_body">请尝试其他关键词或重置筛选。</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">饮食与过敏偏好</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">信号减弱时将自动切换至 Flash-Lite 或离线模式</string>
     <string name="error_decode_title">无法解读该菜单</string>
     <string name="error_back_lens">返回镜头</string>
-    <string name="error_open_guide">打开离线指南</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">喜欢 Menu Lens 吗？</string>

@@ -6,7 +6,6 @@ import com.example.data.local.OfflineDishCatalog
 import com.example.model.AnalysisEngine
 import com.example.model.DietaryRestriction
 import com.example.model.DishItem
-import com.example.model.ResilienceTestMode
 import com.example.model.ScannedMenu
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
@@ -254,42 +253,11 @@ class MenuLensAiRepository {
         languageCodeHint: String?,
         activeRestrictions: Set<DietaryRestriction>,
         customAllergens: Set<String> = emptySet(),
-        resilienceMode: ResilienceTestMode,
         ecoLiteMode: Boolean = false,
         byokApiKey: String? = null,
         sourceImageUri: String?,
-        sampleDrawableName: String?,
         contentHash: String
     ): MenuAnalysisOutcome {
-        // Explicit Resilience Test Mode (for testing 429 quota & offline cascade)
-        if (resilienceMode == ResilienceTestMode.FORCE_OFFLINE) {
-            val offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
-                rawText = rawMenuText,
-                titleHint = titleHint,
-                languageCodeHint = languageCodeHint,
-                fallbackReason = "Offline Resilience Mode active — decoded 100% on-device with 0 AI quota used. Local audio & Waiter Card ready.",
-                sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
-                contentHash = contentHash,
-                customAllergens = customAllergens
-            )
-            return MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
-        }
-
-        if (resilienceMode == ResilienceTestMode.SIMULATE_429_QUOTA) {
-            val offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
-                rawText = rawMenuText,
-                titleHint = titleHint,
-                languageCodeHint = languageCodeHint,
-                fallbackReason = "Peak dinner rush (simulated HTTP 429 Quota Exceeded)! Seamlessly switched to Instant Offline Cultural Mode & Local Audio. Tap any dish to retry deep AI.",
-                sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
-                contentHash = contentHash,
-                customAllergens = customAllergens
-            )
-            return MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
-        }
-
         // 45s Fingerprint Deduplication Cache (Playbook Section 1C)
         val bitmapFp = bitmap?.let { FingerprintDedupCache.computeBitmapFingerprint(it) }.orEmpty()
         val customKey = customAllergens.sorted().joinToString(",") { it.lowercase() }
@@ -335,7 +303,6 @@ class MenuLensAiRepository {
                 rawMenuText = rawMenuText,
                 ecoLiteMode = ecoLiteMode,
                 sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
                 contentHash = contentHash
             )
             if (byokResult is MenuAnalysisOutcome.Success) {
@@ -383,7 +350,6 @@ class MenuLensAiRepository {
                     engineUsed = engineUsed,
                     fallbackBanner = bannerMsg,
                     sourceImageUri = sourceImageUri,
-                    sampleDrawableName = sampleDrawableName,
                     contentHash = contentHash,
                     rawMenuText = rawMenuText
                 )
@@ -405,30 +371,35 @@ class MenuLensAiRepository {
                 usedFallbackCascade = isFailover
             )
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Both primary and fallback Gemini models timed out; dropping to offline cultural fallback", e)
+            Log.e(TAG, "Both primary and fallback Gemini models timed out; checking offline text fallback", e)
             val offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
                 rawText = rawMenuText,
                 titleHint = titleHint,
                 languageCodeHint = languageCodeHint,
-                fallbackReason = "Cloud AI timed out on slow dining-room data — showing Instant Offline Cultural Mode & Waiter Card. Tap any dish to retry deep AI.",
+                fallbackReason = "Cloud AI timed out on slow dining-room data — showing local allergen check & Waiter Card. Tap any dish to retry AI.",
                 sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
                 contentHash = contentHash,
                 customAllergens = customAllergens
             )
-            MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
+            if (offlineMenu != null) {
+                MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
+            } else {
+                MenuAnalysisOutcome.Error(
+                    "Cloud AI timed out while reading this menu photo. Try again with a stronger connection, or use Type or Paste for instant offline allergen checks."
+                )
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             if (isTransientOrQuotaFailure(e)) {
-                Log.w(TAG, "Upstream AI quota/network unavailable; activating Tier-4 Offline Cultural Fallback", e)
+                Log.w(TAG, "Upstream AI quota/network unavailable; checking local text fallback", e)
                 val reason = when {
                     isFirebaseUnavailable(e) ->
-                        "Showing Instant Offline Cultural Mode, Allergen Shield & Local Audio (0 cloud credits used). Add a BYOK Gemini key in Pass & Settings for live cloud vision."
+                        "Decoded locally with Allergen Shield & Waiter Card (0 cloud credits used). Add your Gemini BYOK key in Settings for live cloud vision."
                     e is QuotaExceededException || e.message.orEmpty().contains("429") || e.message.orEmpty().contains("quota", ignoreCase = true) ->
-                        "Peak dinner rush (AI API quota reached)! Showing Instant Offline Translations, Allergen Flags & Local Audio. Tap any dish to retry deep AI."
+                        "Cloud AI quota is busy — showing local allergen flags & Waiter Card. Tap any dish to retry AI."
                     else ->
-                        "No cloud AI connection right now — switched to Instant Offline Cultural Mode & Local Audio."
+                        "No cloud AI connection right now — switched to local allergen check & Waiter Card."
                 }
                 val offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
                     rawText = rawMenuText,
@@ -436,11 +407,22 @@ class MenuLensAiRepository {
                     languageCodeHint = languageCodeHint,
                     fallbackReason = reason,
                     sourceImageUri = sourceImageUri,
-                    sampleDrawableName = sampleDrawableName,
                     contentHash = contentHash,
                     customAllergens = customAllergens
                 )
-                MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
+                if (offlineMenu != null) {
+                    MenuAnalysisOutcome.Success(offlineMenu, consumedAiQuota = false)
+                } else {
+                    val photoErrorMsg = when {
+                        isFirebaseUnavailable(e) ->
+                            "Photo menu scanning requires Cloud AI or your own Gemini BYOK key (configure in Pass & Settings). You can also use Type or Paste for offline allergen checks."
+                        e is QuotaExceededException || e.message.orEmpty().contains("429") || e.message.orEmpty().contains("quota", ignoreCase = true) ->
+                            "Cloud AI is temporarily busy. Please try again in a moment, add a BYOK Gemini key, or use Type or Paste."
+                        else ->
+                            "Could not reach Cloud AI to read this menu photo. Check your internet connection or use Type or Paste for offline allergen checks."
+                    }
+                    MenuAnalysisOutcome.Error(photoErrorMsg)
+                }
             } else {
                 // Non-transient error (e.g., HTTP 403 App Check or 400): surface authentically!
                 Log.e(TAG, "Non-transient Firebase AI error during menu analysis", e)
@@ -459,15 +441,9 @@ class MenuLensAiRepository {
         languageCode: String,
         activeRestrictions: Set<DietaryRestriction>,
         customAllergens: Set<String> = emptySet(),
-        resilienceMode: ResilienceTestMode,
         ecoLiteMode: Boolean = false,
         byokApiKey: String? = null
     ): SingleDishHydrationOutcome {
-        if (resilienceMode != ResilienceTestMode.LIVE_AI) {
-            return SingleDishHydrationOutcome.QuotaFallback(
-                "Resilience Test Mode (${resilienceMode.label}) is active — switch back to Live Gemini AI in Dietary & Pass to hydrate from the cloud."
-            )
-        }
 
         val restrictionSummary = buildList {
             activeRestrictions.forEach { add(it.label) }
@@ -583,7 +559,6 @@ class MenuLensAiRepository {
         rawMenuText: String,
         ecoLiteMode: Boolean,
         sourceImageUri: String?,
-        sampleDrawableName: String?,
         contentHash: String
     ): MenuAnalysisOutcome? {
         val modelOrder = if (ecoLiteMode) {
@@ -611,7 +586,6 @@ class MenuLensAiRepository {
                         engineUsed = AnalysisEngine.BYOK_USER_KEY,
                         fallbackBanner = "Decoded directly using your own Gemini key ($model) — 0 app credits used.",
                         sourceImageUri = sourceImageUri,
-                        sampleDrawableName = sampleDrawableName,
                         contentHash = contentHash,
                         rawMenuText = rawMenuText
                     )
@@ -641,7 +615,6 @@ class MenuLensAiRepository {
         engineUsed: AnalysisEngine,
         fallbackBanner: String?,
         sourceImageUri: String?,
-        sampleDrawableName: String?,
         contentHash: String,
         rawMenuText: String = ""
     ): ScannedMenu {
@@ -670,7 +643,6 @@ class MenuLensAiRepository {
             fallbackReason = fallbackBanner,
             dishes = dishes,
             sourceImageUri = sourceImageUri,
-            sampleDrawableName = sampleDrawableName,
             contentHash = contentHash,
             rawOcrText = effectiveOcr
         ).withResolvedMetadata(effectiveOcr)

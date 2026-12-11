@@ -5,7 +5,6 @@
     <string name="splash_badge">AI-lens · Allergieschild · Offline klaar</string>
     <string name="nav_lens">Lens</string>
     <string name="nav_saved">Geschiedenis</string>
-    <string name="nav_guide">Gids</string>
     <string name="nav_profile">Pas</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Scan elk buitenlands menu.\nBestel als een local.</string>
     <string name="home_paste_title">Menutekst plakken</string>
     <string name="home_paste_hint">Plak gerechten of prijzen</string>
-    <string name="home_sample_title">Probeer voorbeeldmenu\'s</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Cameratoegang nodig</string>
     <string name="camera_permission_rationale">Menu Lens gebruikt je camera voor menu\'s bij weinig licht. Je kunt ook een foto importeren.</string>
     <string name="camera_permission_grant">Camera toestaan</string>
-    <string name="camera_try_sample">Probeer Tokio-menu</string>
     <string name="camera_flashlight_on">Zaklamp uit</string>
     <string name="camera_flashlight_off">Zaklamp aan</string>
     <string name="camera_flashlight_unavailable">Zaklamp niet beschikbaar op dit apparaat</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Eerste menu scannen</string>
     <string name="history_delete_title">Opgeslagen menu verwijderen?</string>
     <string name="history_open_offline">Tik om offline te openen →</string>
-    <string name="guide_title">Offline gids</string>
-    <string name="guide_subtitle">Gerechten &amp; bestelaudio zonder limiet</string>
-    <string name="guide_search_hint">Zoek pho, ramen, mole…</string>
-    <string name="guide_empty_title">Geen gerechten gevonden</string>
-    <string name="guide_empty_body">Probeer een ander trefwoord of herstel de filters.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Dieet &amp; allergenen</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Schakelt bij zwak signaal automatisch naar Flash-Lite of Offline</string>
     <string name="error_decode_title">Kan menu niet lezen</string>
     <string name="error_back_lens">Terug naar Lens</string>
-    <string name="error_open_guide">Offline gids openen</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Blij met Menu Lens?</string>

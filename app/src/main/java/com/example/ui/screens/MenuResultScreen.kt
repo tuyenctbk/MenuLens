@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -99,7 +98,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -233,7 +231,7 @@ fun MenuResultScreen(
         }
     }
 
-    val hasMenuImage = menu.sampleDrawableName == "img_sample_menu_tokyo" || !menu.sourceImageUri.isNullOrBlank()
+    val hasMenuImage = !menu.sourceImageUri.isNullOrBlank()
 
     Scaffold(
         topBar = {
@@ -404,85 +402,50 @@ fun MenuResultScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            when {
-                                menu.sampleDrawableName == "img_sample_menu_tokyo" -> {
+                            if (!menu.sourceImageUri.isNullOrBlank()) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(68.dp)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .clickable { showZoomPhotoDialog = true }
+                                        .testTag("menu_photo_thumbnail")
+                                ) {
+                                    AsyncImage(
+                                        model = menu.sourceImageUri,
+                                        contentDescription = "Tap to inspect scanned menu photo",
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
                                     Box(
                                         modifier = Modifier
-                                            .size(68.dp)
-                                            .clip(MaterialTheme.shapes.medium)
-                                            .clickable { showZoomPhotoDialog = true }
-                                            .testTag("menu_photo_thumbnail")
-                                    ) {
-                                        Image(
-                                            painter = painterResource(id = R.drawable.img_sample_menu_tokyo_1796451953939),
-                                            contentDescription = "Tap to inspect Tokyo menu photo",
-                                            contentScale = ContentScale.Crop,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .align(Alignment.BottomEnd)
-                                                .padding(4.dp)
-                                                .size(22.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(0xAA000000)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Filled.ZoomIn,
-                                                contentDescription = "Zoom menu photo",
-                                                tint = Color.White,
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                                !menu.sourceImageUri.isNullOrBlank() -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(68.dp)
-                                            .clip(MaterialTheme.shapes.medium)
-                                            .clickable { showZoomPhotoDialog = true }
-                                            .testTag("menu_photo_thumbnail")
-                                    ) {
-                                        AsyncImage(
-                                            model = menu.sourceImageUri,
-                                            contentDescription = "Tap to inspect scanned menu photo",
-                                            contentScale = ContentScale.Crop,
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                        Box(
-                                            modifier = Modifier
-                                                .align(Alignment.BottomEnd)
-                                                .padding(4.dp)
-                                                .size(22.dp)
-                                                .clip(CircleShape)
-                                                .background(Color(0xAA000000)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Filled.ZoomIn,
-                                                contentDescription = "Zoom menu photo",
-                                                tint = Color.White,
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                                else -> {
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier = Modifier
-                                            .size(48.dp)
-                                            .clip(MaterialTheme.shapes.medium)
-                                            .background(MaterialTheme.colorScheme.secondaryContainer)
+                                            .align(Alignment.BottomEnd)
+                                            .padding(4.dp)
+                                            .size(22.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(0xAA000000)),
+                                        contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.TipsAndUpdates,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                            imageVector = Icons.Filled.ZoomIn,
+                                            contentDescription = "Zoom menu photo",
+                                            tint = Color.White,
+                                            modifier = Modifier.size(14.dp)
                                         )
                                     }
+                                }
+                            } else {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .background(MaterialTheme.colorScheme.secondaryContainer)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.TipsAndUpdates,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
                                 }
                             }
                             Column(modifier = Modifier.weight(1f)) {
@@ -536,7 +499,7 @@ fun MenuResultScreen(
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = if (!menu.sourceImageUri.isNullOrBlank() || menu.sampleDrawableName != null) {
+                                            text = if (!menu.sourceImageUri.isNullOrBlank()) {
                                                 "Photo, OCR text & translations saved on-device"
                                             } else {
                                                 "OCR text & translations saved on-device"
@@ -879,7 +842,6 @@ fun MenuResultScreen(
     // Full-Screen Zoomable Menu Photo Preview
     if (showZoomPhotoDialog && hasMenuImage) {
         MenuPhotoZoomDialog(
-            sampleDrawableName = menu.sampleDrawableName,
             sourceImageUri = menu.sourceImageUri,
             onDismiss = { showZoomPhotoDialog = false }
         )
@@ -916,7 +878,6 @@ fun MenuResultScreen(
 
 @Composable
 private fun MenuPhotoZoomDialog(
-    sampleDrawableName: String?,
     sourceImageUri: String?,
     onDismiss: () -> Unit
 ) {
@@ -957,14 +918,7 @@ private fun MenuPhotoZoomDialog(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                if (sampleDrawableName == "img_sample_menu_tokyo") {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_sample_menu_tokyo_1796451953939),
-                        contentDescription = "Original menu photo",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                } else if (!sourceImageUri.isNullOrBlank()) {
+                if (!sourceImageUri.isNullOrBlank()) {
                     AsyncImage(
                         model = sourceImageUri,
                         contentDescription = "Original menu photo",

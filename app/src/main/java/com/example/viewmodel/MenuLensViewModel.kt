@@ -12,7 +12,6 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
-import com.example.R
 import com.example.ai.FingerprintDedupCache
 import com.example.ai.MealSommelierEngine
 import com.example.ai.MenuAnalysisOutcome
@@ -45,11 +44,8 @@ import com.example.model.DietaryRestriction
 import com.example.model.DishItem
 import com.example.model.MealRecommendation
 import com.example.model.QuotaState
-import com.example.model.ResilienceTestMode
-import com.example.model.SampleMenuPreset
 import com.example.model.ScannedMenu
 import com.example.model.SommelierIntent
-import com.example.model.TripPassTier
 import com.example.model.languageDisplayNameFromCode
 import java.security.MessageDigest
 import kotlin.math.max
@@ -68,7 +64,7 @@ import kotlinx.coroutines.withContext
 private const val TAG = "MenuLensViewModel"
 
 enum class BottomTab {
-    LENS, SAVED, GUIDE, PROFILE
+    LENS, SAVED, PROFILE
 }
 
 sealed interface ScanUiState {
@@ -109,7 +105,6 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         val titleHint: String,
         val languageCodeHint: String?,
         val sourceImageUri: String?,
-        val sampleDrawableName: String?,
         val contentHash: String
     )
 
@@ -569,18 +564,6 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun activateTripPass(tier: TripPassTier) {
-        viewModelScope.launch {
-            preferencesRepo.activatePass(tier)
-        }
-    }
-
-    fun topUpScans(extra: Int = 10) {
-        viewModelScope.launch {
-            preferencesRepo.addTopUpScans(extra)
-        }
-    }
-
     fun setEcoLiteMode(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepo.setEcoLiteMode(enabled)
@@ -601,8 +584,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                     rawText = pending.rawText,
                     titleHint = pending.titleHint,
                     languageCodeHint = pending.languageCodeHint,
-                    sourceImageUri = pending.sourceImageUri,
-                    sampleDrawableName = pending.sampleDrawableName
+                    sourceImageUri = pending.sourceImageUri
                 )
             } else if (granted && pendingDish != null) {
                 pendingHydrationDish = null
@@ -635,19 +617,24 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         _sommelierRecommendation.value = null
         activeAnalysisJob = viewModelScope.launch {
             val profile = preferencesRepo.dietaryProfile.first()
-            var offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
+            val parsedOffline = OfflineDishCatalog.analyzeOfflineMenu(
                 rawText = pending.rawText,
                 titleHint = pending.titleHint,
                 languageCodeHint = pending.languageCodeHint,
-                fallbackReason = "Running in free Instant Offline Cultural Mode (0 cloud credits used). Local audio & Waiter Card stay unlimited.",
+                fallbackReason = "Running in free Offline Mode (0 cloud credits used). Local audio & Waiter Card stay unlimited.",
                 sourceImageUri = pending.sourceImageUri,
-                sampleDrawableName = pending.sampleDrawableName,
                 contentHash = pending.contentHash,
                 customAllergens = profile.customAllergens
             )
-            offlineMenu = historyRepo.enrichOfflineMenuFromCache(offlineMenu)
+            if (parsedOffline == null) {
+                _scanUiState.value = ScanUiState.Error(
+                    "Photo menu scanning needs Cloud AI credits or a BYOK Gemini key. Offline, use Type or Paste to run allergen checks and Waiter Cards."
+                )
+                return@launch
+            }
+            var offlineMenu = historyRepo.enrichOfflineMenuFromCache(parsedOffline)
                 .withResolvedMetadata(pending.rawText)
-            if (pending.bitmap != null && offlineMenu.sampleDrawableName == null) {
+            if (pending.bitmap != null) {
                 val persistedUri = withContext(Dispatchers.IO) {
                     offlineImageStore.saveMenuBitmap(offlineMenu.id, pending.bitmap)
                 }
@@ -662,7 +649,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             pendingPostScanPromptCheck = true
             _scanUiState.value = ScanUiState.Ready(
                 menu = offlineMenu,
-                infoToast = "Offline Cultural Mode ready — saved to Room History."
+                infoToast = "Offline Mode ready — saved to History."
             )
         }
     }
@@ -691,9 +678,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             _isSommelierLoading.value = true
             try {
                 val latestQuota = preferencesRepo.quotaState.first()
-                val usingGrace = latestQuota.resilienceMode == ResilienceTestMode.LIVE_AI &&
-                    !latestQuota.hasByokKey &&
-                    latestQuota.isInGraceBuffer
+                val usingGrace = !latestQuota.hasByokKey && latestQuota.isInGraceBuffer
                 val profile = dietaryProfile.value
                 val result = sommelierEngine.recommendMeal(
                     menu = readyState.menu,
@@ -703,7 +688,6 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                     customAllergens = profile.customAllergens,
                     strictHiddenAlerts = profile.strictHiddenAlerts,
                     isOnline = isOnline.value,
-                    resilienceMode = latestQuota.resilienceMode,
                     ecoLiteMode = latestQuota.ecoLiteMode,
                     isUserQuotaExhausted = latestQuota.isUserQuotaExhausted,
                     byokApiKey = preferencesRepo.readByokKey()
@@ -716,18 +700,6 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             } finally {
                 _isSommelierLoading.value = false
             }
-        }
-    }
-
-    fun setResilienceMode(mode: ResilienceTestMode) {
-        viewModelScope.launch {
-            preferencesRepo.setResilienceTestMode(mode)
-        }
-    }
-
-    fun simulateUserQuotaExhausted() {
-        viewModelScope.launch {
-            preferencesRepo.simulateExhaustedUserPass()
         }
     }
 
@@ -779,8 +751,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             rawText = "",
             titleHint = "Camera Menu Scan",
             languageCodeHint = null,
-            sourceImageUri = null,
-            sampleDrawableName = null
+            sourceImageUri = null
         )
     }
 
@@ -799,8 +770,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                 rawText = "",
                 titleHint = "Imported Menu Photo",
                 languageCodeHint = null,
-                sourceImageUri = uri.toString(),
-                sampleDrawableName = null
+                sourceImageUri = uri.toString()
             )
         }
     }
@@ -813,34 +783,8 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             rawText = trimmed,
             titleHint = titleHint.ifBlank { "Custom Menu Notes" },
             languageCodeHint = null,
-            sourceImageUri = null,
-            sampleDrawableName = null
+            sourceImageUri = null
         )
-    }
-
-    fun analyzeSamplePreset(preset: SampleMenuPreset) {
-        activeAnalysisJob?.cancel()
-        _sommelierRecommendation.value = null
-        activeAnalysisJob = viewModelScope.launch {
-            val bitmap = if (preset.hasRealPhotoDrawable) {
-                withContext(Dispatchers.IO) {
-                    BitmapFactory.decodeResource(
-                        appContext.resources,
-                        R.drawable.img_sample_menu_tokyo_1796451953939
-                    )
-                }
-            } else {
-                null
-            }
-            executeMenuAnalysisPipeline(
-                bitmap = bitmap,
-                rawText = preset.rawMenuText,
-                titleHint = "${preset.title} (${preset.cityCountry})",
-                languageCodeHint = preset.languageCode,
-                sourceImageUri = null,
-                sampleDrawableName = if (preset.hasRealPhotoDrawable) "img_sample_menu_tokyo" else null
-            )
-        }
     }
 
     private fun runMenuAnalysisPipeline(
@@ -848,8 +792,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         rawText: String,
         titleHint: String,
         languageCodeHint: String?,
-        sourceImageUri: String?,
-        sampleDrawableName: String?
+        sourceImageUri: String?
     ) {
         activeAnalysisJob?.cancel()
         _sommelierRecommendation.value = null
@@ -859,8 +802,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                 rawText = rawText,
                 titleHint = titleHint,
                 languageCodeHint = languageCodeHint,
-                sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName
+                sourceImageUri = sourceImageUri
             )
         }
     }
@@ -870,8 +812,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         rawText: String,
         titleHint: String,
         languageCodeHint: String?,
-        sourceImageUri: String?,
-        sampleDrawableName: String?
+        sourceImageUri: String?
     ) {
         val currentQuota = preferencesRepo.quotaState.first()
         val profile = preferencesRepo.dietaryProfile.first()
@@ -888,41 +829,44 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
         val contentHash = sha256Short(hashInput)
 
         // TIER 0 (Offline-First): Check local Room menu history cache BEFORE touching cloud or quota
-        if (currentQuota.resilienceMode != ResilienceTestMode.SIMULATE_429_QUOTA) {
-            val includeOfflineFallback = !currentlyOnline || currentQuota.resilienceMode == ResilienceTestMode.FORCE_OFFLINE
-            val cachedMenu = historyRepo.findCachedMenuByHash(
-                hash = contentHash,
-                includeOfflineFallback = includeOfflineFallback
+        val cachedMenu = historyRepo.findCachedMenuByHash(
+            hash = contentHash,
+            includeOfflineFallback = !currentlyOnline
+        )
+        if (cachedMenu != null) {
+            _scanUiState.value = ScanUiState.Ready(
+                menu = cachedMenu,
+                infoToast = if (currentlyOnline) {
+                    "Loaded instantly from offline cache — 0 AI quota used!"
+                } else {
+                    "Offline mode — restored past scan from local history!"
+                }
             )
-            if (cachedMenu != null) {
-                _scanUiState.value = ScanUiState.Ready(
-                    menu = cachedMenu,
-                    infoToast = if (currentlyOnline) {
-                        "Loaded instantly from Room offline cache — 0 AI quota used!"
-                    } else {
-                        "Offline mode — restored past scan from local Room database!"
-                    }
-                )
-                return
-            }
+            return
         }
 
-        // True Device-Offline Route: immediately decode locally & enrich with past Room translations
-        if (!currentlyOnline && currentQuota.resilienceMode == ResilienceTestMode.LIVE_AI) {
-            _scanUiState.value = ScanUiState.Analyzing("No internet — decoding from local Room translations & cultural catalog...")
-            var offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
+        // True Device-Offline Route: decode pasted text locally & enrich with past saved translations
+        if (!currentlyOnline) {
+            _scanUiState.value = ScanUiState.Analyzing("No internet — checking saved translations & local allergen rules...")
+            val parsedOffline = OfflineDishCatalog.analyzeOfflineMenu(
                 rawText = rawText,
                 titleHint = titleHint,
                 languageCodeHint = languageCodeHint,
-                fallbackReason = "Offline mode active — decoded locally with your dietary profile & saved Room translations (0 cloud quota used).",
+                fallbackReason = "Offline mode active — decoded locally with your dietary profile & saved translations (0 cloud quota used).",
                 sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
                 contentHash = contentHash,
                 customAllergens = customAllergens
             )
-            offlineMenu = historyRepo.enrichOfflineMenuFromCache(offlineMenu)
+            if (parsedOffline == null) {
+                logEvent(AppEventType.MENU_SCAN_ERROR, "offline_photo_requires_network")
+                _scanUiState.value = ScanUiState.Error(
+                    "Camera & photo menu scanning requires an internet connection. Offline, you can open past scans in History or use Type or Paste for local allergen checks."
+                )
+                return
+            }
+            var offlineMenu = historyRepo.enrichOfflineMenuFromCache(parsedOffline)
                 .withResolvedMetadata(rawText)
-            if (bitmap != null && offlineMenu.sampleDrawableName == null) {
+            if (bitmap != null) {
                 val persistedUri = withContext(Dispatchers.IO) {
                     offlineImageStore.saveMenuBitmap(offlineMenu.id, bitmap)
                 }
@@ -937,13 +881,13 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             pendingPostScanPromptCheck = true
             _scanUiState.value = ScanUiState.Ready(
                 menu = offlineMenu,
-                infoToast = "Offline mode — saved to local Room History."
+                infoToast = "Offline mode — saved to History."
             )
             return
         }
 
         // TIER 3 CHECK: Playbook Stage 2 Smart Quota Recovery Sheet if cloud credits are exhausted
-        if (currentQuota.resilienceMode == ResilienceTestMode.LIVE_AI && currentQuota.isUserQuotaExhausted) {
+        if (currentQuota.isUserQuotaExhausted) {
             eventTracker.markQuotaFrictionInSession()
             pendingScanRequest = PendingScanRequest(
                 bitmap = bitmap,
@@ -951,26 +895,19 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                 titleHint = titleHint,
                 languageCodeHint = languageCodeHint,
                 sourceImageUri = sourceImageUri,
-                sampleDrawableName = sampleDrawableName,
                 contentHash = contentHash
             )
             _showQuotaRecoverySheet.value = true
             return
         }
 
-        val usingGraceBuffer = currentQuota.resilienceMode == ResilienceTestMode.LIVE_AI &&
-            !currentQuota.hasByokKey &&
-            currentQuota.isInGraceBuffer
+        val usingGraceBuffer = !currentQuota.hasByokKey && currentQuota.isInGraceBuffer
 
-        val stageText = when (currentQuota.resilienceMode) {
-            ResilienceTestMode.FORCE_OFFLINE -> "Running on-device Room cache & cultural allergen engine..."
-            ResilienceTestMode.SIMULATE_429_QUOTA -> "Testing HTTP 429 quota cascade -> Offline Fallback..."
-            ResilienceTestMode.LIVE_AI -> when {
-                currentQuota.hasByokKey -> "Decoding with your own Gemini API key (BYOK)..."
-                currentQuota.ecoLiteMode -> "Decoding with Eco Lite AI (3× quota stretch)..."
-                bitmap != null -> "Reading menu photo with Gemini 4 Hydrogen..."
-                else -> "Decoding dishes, hidden allergens & local audio..."
-            }
+        val stageText = when {
+            currentQuota.hasByokKey -> "Decoding with your own Gemini API key (BYOK)..."
+            currentQuota.ecoLiteMode -> "Decoding with Eco Lite AI (3× quota stretch)..."
+            bitmap != null -> "Reading menu photo with Gemini 4 Hydrogen..."
+            else -> "Decoding dishes, hidden allergens & local audio..."
         }
         _scanUiState.value = ScanUiState.Analyzing(stageText)
 
@@ -981,11 +918,9 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
             languageCodeHint = languageCodeHint,
             activeRestrictions = activeRestrictions,
             customAllergens = customAllergens,
-            resilienceMode = currentQuota.resilienceMode,
             ecoLiteMode = currentQuota.ecoLiteMode,
             byokApiKey = preferencesRepo.readByokKey(),
             sourceImageUri = sourceImageUri,
-            sampleDrawableName = sampleDrawableName,
             contentHash = contentHash
         )
 
@@ -995,7 +930,7 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                 if (finalMenu.engineUsed == AnalysisEngine.OFFLINE_CULTURAL_FALLBACK) {
                     finalMenu = historyRepo.enrichOfflineMenuFromCache(finalMenu)
                 }
-                if (bitmap != null && finalMenu.sampleDrawableName == null) {
+                if (bitmap != null) {
                     val persistedUri = withContext(Dispatchers.IO) {
                         offlineImageStore.saveMenuBitmap(finalMenu.id, bitmap)
                     }
@@ -1080,15 +1015,13 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                 }
 
                 val currentQuota = preferencesRepo.quotaState.first()
-                if (currentQuota.resilienceMode == ResilienceTestMode.LIVE_AI && currentQuota.isUserQuotaExhausted) {
+                if (currentQuota.isUserQuotaExhausted) {
                     pendingHydrationDish = dish
                     _showQuotaRecoverySheet.value = true
                     return@launch
                 }
 
-                val usingGrace = currentQuota.resilienceMode == ResilienceTestMode.LIVE_AI &&
-                    !currentQuota.hasByokKey &&
-                    currentQuota.isInGraceBuffer
+                val usingGrace = !currentQuota.hasByokKey && currentQuota.isInGraceBuffer
 
                 val profile = dietaryProfile.value
                 val result = aiRepo.hydrateSingleDish(
@@ -1097,7 +1030,6 @@ class MenuLensViewModel(application: Application) : AndroidViewModel(application
                     languageCode = menu.languageCode,
                     activeRestrictions = profile.restrictions,
                     customAllergens = profile.customAllergens,
-                    resilienceMode = currentQuota.resilienceMode,
                     ecoLiteMode = currentQuota.ecoLiteMode,
                     byokApiKey = preferencesRepo.readByokKey()
                 )

@@ -5,7 +5,6 @@
     <string name="splash_badge">Lente IA · Escudo alérgenos · Sin conexión</string>
     <string name="nav_lens">Lente</string>
     <string name="nav_saved">Historial</string>
-    <string name="nav_guide">Guía</string>
     <string name="nav_profile">Pase</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Fotografía cualquier menú.\nPide como un local.</string>
     <string name="home_paste_title">Pegar texto del menú</string>
     <string name="home_paste_hint">Pega platos o precios</string>
-    <string name="home_sample_title">Probar menús de ejemplo</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Acceso a la cámara</string>
     <string name="camera_permission_rationale">Menu Lens usa tu cámara para leer menús con poca luz. También puedes importar una foto sin dar permiso.</string>
     <string name="camera_permission_grant">Permitir cámara</string>
-    <string name="camera_try_sample">Probar menú de Tokio</string>
     <string name="camera_flashlight_on">Apagar linterna</string>
     <string name="camera_flashlight_off">Encender linterna</string>
     <string name="camera_flashlight_unavailable">Linterna no disponible en este dispositivo</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Escanear primer menú</string>
     <string name="history_delete_title">¿Eliminar menú guardado?</string>
     <string name="history_open_offline">Toca para abrir sin conexión →</string>
-    <string name="guide_title">Guía sin conexión</string>
-    <string name="guide_subtitle">Guía de platos y audio sin cuota</string>
-    <string name="guide_search_hint">Buscar pho, ramen, mole…</string>
-    <string name="guide_empty_title">Sin platos encontrados</string>
-    <string name="guide_empty_body">Prueba otra palabra o restablece los filtros.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Preferencias dietéticas</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Cambia automáticamente a Flash-Lite o sin conexión si baja la señal</string>
     <string name="error_decode_title">No se pudo leer el menú</string>
     <string name="error_back_lens">Volver a Lente</string>
-    <string name="error_open_guide">Abrir guía sin conexión</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">¿Te gusta Menu Lens?</string>

@@ -19,7 +19,6 @@ import com.example.donation.EngagementState
 import com.example.model.DietaryProfile
 import com.example.model.DietaryRestriction
 import com.example.model.QuotaState
-import com.example.model.ResilienceTestMode
 import com.example.model.TripPassTier
 import com.example.model.currentLocalDateIso
 import kotlinx.coroutines.flow.Flow
@@ -54,7 +53,6 @@ class PreferencesRepository(private val context: Context) {
         val OFFLINE_MENUS_TODAY = intPreferencesKey("offline_menus_today")
         val WAITER_CARDS_TODAY = intPreferencesKey("waiter_cards_today")
         val FALLBACK_CASCADE_COUNT = intPreferencesKey("fallback_cascade_count")
-        val RESILIENCE_MODE = stringPreferencesKey("resilience_mode")
 
         // Smart donation engagement & satisfaction metrics
         val FIRST_INSTALL_AT_MS = longPreferencesKey("first_install_at_ms")
@@ -132,10 +130,7 @@ class PreferencesRepository(private val context: Context) {
                 waiterCardsToday = if (rolledOver) 0 else (prefs[Keys.WAITER_CARDS_TODAY] ?: 0),
                 fallbackCascadeCount = prefs[Keys.FALLBACK_CASCADE_COUNT] ?: 0,
                 hasByokKey = byokVault.hasSavedKey(),
-                byokKeyHint = byokVault.getMaskedHint(),
-                resilienceMode = ResilienceTestMode.fromId(
-                    prefs[Keys.RESILIENCE_MODE] ?: ResilienceTestMode.LIVE_AI.id
-                )
+                byokKeyHint = byokVault.getMaskedHint()
             )
         }
 
@@ -352,38 +347,6 @@ class PreferencesRepository(private val context: Context) {
             }
         }
         return granted
-    }
-
-    suspend fun activatePass(tier: TripPassTier) {
-        context.menuLensDataStore.edit { prefs ->
-            prefs[Keys.PASS_TIER] = tier.id
-            prefs[Keys.DEEP_SCANS_USED] = 0
-            prefs[Keys.GRACE_SCANS_USED] = 0
-        }
-    }
-
-    suspend fun addTopUpScans(extraScans: Int = 10) {
-        context.menuLensDataStore.edit { prefs ->
-            prefs[Keys.BONUS_SCANS] = (prefs[Keys.BONUS_SCANS] ?: 0) + extraScans
-            prefs[Keys.GRACE_SCANS_USED] = 0
-        }
-    }
-
-    suspend fun setResilienceTestMode(mode: ResilienceTestMode) {
-        context.menuLensDataStore.edit { prefs ->
-            prefs[Keys.RESILIENCE_MODE] = mode.id
-        }
-    }
-
-    suspend fun simulateExhaustedUserPass() {
-        context.menuLensDataStore.edit { prefs ->
-            applyDailyRolloverIfNeeded(prefs)
-            val tier = TripPassTier.fromId(prefs[Keys.PASS_TIER] ?: TripPassTier.FREE_EXPLORER.id)
-            val bonus = prefs[Keys.BONUS_SCANS] ?: 0
-            val bonusGrace = prefs[Keys.BONUS_GRACE_CREDITS] ?: 0
-            prefs[Keys.DEEP_SCANS_USED] = tier.totalDeepScans + bonus
-            prefs[Keys.GRACE_SCANS_USED] = tier.graceBufferScans + bonusGrace
-        }
     }
 
     suspend fun recordAppLaunch(nowMs: Long = System.currentTimeMillis()) {

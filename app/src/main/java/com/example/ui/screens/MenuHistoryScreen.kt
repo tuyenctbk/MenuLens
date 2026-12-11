@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,7 +70,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -551,7 +549,7 @@ private fun MenuHistoryCard(
             .take(2)
             .joinToString(" / ")
     }
-    val hasPhoto = menu.sampleDrawableName == "img_sample_menu_tokyo" || !menu.sourceImageUri.isNullOrBlank()
+    val hasPhoto = !menu.sourceImageUri.isNullOrBlank()
 
     Card(
         onClick = onClick,
@@ -579,41 +577,28 @@ private fun MenuHistoryCard(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    when {
-                        menu.sampleDrawableName == "img_sample_menu_tokyo" -> {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_sample_menu_tokyo_1796451953939),
-                                contentDescription = "Saved menu thumbnail for ${menu.restaurantTitle}",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .size(56.dp)
-                                    .clip(MaterialTheme.shapes.medium)
+                    if (!menu.sourceImageUri.isNullOrBlank()) {
+                        AsyncImage(
+                            model = menu.sourceImageUri,
+                            contentDescription = "Saved menu photo for ${menu.restaurantTitle}",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(MaterialTheme.shapes.medium)
+                        )
+                    } else {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(52.dp)
+                                .clip(MaterialTheme.shapes.medium)
+                                .background(MaterialTheme.colorScheme.primaryContainer)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.RestaurantMenu,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer
                             )
-                        }
-                        !menu.sourceImageUri.isNullOrBlank() -> {
-                            AsyncImage(
-                                model = menu.sourceImageUri,
-                                contentDescription = "Saved menu photo for ${menu.restaurantTitle}",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .size(56.dp)
-                                    .clip(MaterialTheme.shapes.medium)
-                            )
-                        }
-                        else -> {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .clip(MaterialTheme.shapes.medium)
-                                    .background(MaterialTheme.colorScheme.primaryContainer)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.RestaurantMenu,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
-                            }
                         }
                     }
                     Column(modifier = Modifier.weight(1f)) {

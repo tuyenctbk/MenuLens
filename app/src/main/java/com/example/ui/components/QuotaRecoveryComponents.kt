@@ -375,7 +375,7 @@ fun SmartQuotaRecoverySheet(
             ) {
                 Icon(Icons.Filled.ConfirmationNumber, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Trip Packs ($3.99) or Own API Key (BYOK)")
+                Text("Quota Settings & Own API Key (BYOK)")
             }
         }
     }

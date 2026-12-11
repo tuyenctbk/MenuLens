@@ -4,7 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,21 +22,17 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.HealthAndSafety
-import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -47,7 +42,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -65,8 +59,6 @@ import com.example.donation.EngagementState
 import com.example.model.DietaryProfile
 import com.example.model.DietaryRestriction
 import com.example.model.QuotaState
-import com.example.model.ResilienceTestMode
-import com.example.model.TripPassTier
 import com.example.ui.components.ByokSettingsCard
 import com.example.ui.components.ValueReceiptCard
 import com.example.ui.theme.LocalDiningSafetyColors
@@ -80,10 +72,6 @@ fun DietaryPassScreen(
     cachedDishCount: Int,
     onOpenDietarySettings: () -> Unit,
     onToggleRestriction: (DietaryRestriction) -> Unit,
-    onActivatePass: (TripPassTier) -> Unit,
-    onTopUpScans: () -> Unit,
-    onSelectResilienceMode: (ResilienceTestMode) -> Unit,
-    onSimulateUserQuotaEmpty: () -> Unit,
     onOpenSupportSheet: () -> Unit,
     onToggleEcoLite: (Boolean) -> Unit,
     onClaimDailyGrace: () -> Unit,
@@ -343,179 +331,15 @@ fun DietaryPassScreen(
                         }
 
                         Text(
-                            text = "No recurring subscriptions. Even when deep AI scans run out, Offline Cultural Mode, Saved Menus, and Waiter Audio Cards stay unlimited forever.",
+                            text = "No recurring subscriptions. Saved Menus, Cached Translations, and Waiter Audio Cards stay unlimited offline, or add your own Gemini API key below for unlimited live vision.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                        // Prepaid Pass & Consumable Pack Options
-                        TripPassTier.entries.forEach { tier ->
-                            val isActive = quotaState.passTier == tier
-                            Surface(
-                                color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                                else MaterialTheme.colorScheme.surfaceContainer,
-                                shape = MaterialTheme.shapes.large,
-                                border = BorderStroke(
-                                    width = if (isActive) 1.5.dp else 1.dp,
-                                    color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onActivatePass(tier) }
-                                    .testTag("pass_option_${tier.id}")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(14.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = tier.title,
-                                            style = MaterialTheme.typography.titleSmall
-                                        )
-                                        Text(
-                                            text = tier.subtitle,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    Spacer(Modifier.width(10.dp))
-                                    Surface(
-                                        color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
-                                        contentColor = if (isActive) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                        shape = RoundedCornerShape(100.dp)
-                                    ) {
-                                        Text(
-                                            text = if (isActive) "Active" else tier.priceLabel,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            FilledTonalButton(
-                                onClick = onTopUpScans,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("top_up_scans_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.AddCircleOutline,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text("+10 Top-Up Scans")
-                            }
-                            OutlinedButton(
-                                onClick = onSimulateUserQuotaEmpty,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("test_grace_buffer_button")
-                            ) {
-                                Text(
-                                    text = "Test Quota Exhausted",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
                     }
                 }
             }
 
-            // Section 3: AI API Quota & Offline Fallback Cascade Verification
-            item {
-                Card(
-                    shape = MaterialTheme.shapes.extraLarge,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                    ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Filled.Science,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = "AI Quota Resilience Engine",
-                                style = MaterialTheme.typography.headlineSmall
-                            )
-                        }
-                        Text(
-                            text = "Built with a 4-tier cascade: Room Semantic Cache → Gemini 4 Hydrogen → Gemini 3.5 Flash-Lite Failover → Instant Offline Cultural Catalog. Switch modes below to verify graceful fallback behavior.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        ResilienceTestMode.entries.forEach { mode ->
-                            val selected = quotaState.resilienceMode == mode
-                            Surface(
-                                color = if (selected) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
-                                else MaterialTheme.colorScheme.surfaceContainer,
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onSelectResilienceMode(mode) }
-                                    .testTag("resilience_mode_${mode.id}")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    RadioButton(
-                                        selected = selected,
-                                        onClick = { onSelectResilienceMode(mode) }
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = mode.label,
-                                            style = MaterialTheme.typography.titleSmall
-                                        )
-                                        Text(
-                                            text = mode.description,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        if (quotaState.resilienceMode != ResilienceTestMode.LIVE_AI) {
-                            Button(
-                                onClick = { onSelectResilienceMode(ResilienceTestMode.LIVE_AI) },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Icon(Icons.Filled.CloudDone, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Return to Live Gemini AI")
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Section 3B: Optional End-User BYOK Key Pass-Through
+            // Section 3: Optional End-User BYOK Key Pass-Through
             item {
                 ByokSettingsCard(
                     quotaState = quotaState,

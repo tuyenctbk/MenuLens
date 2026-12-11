@@ -5,7 +5,6 @@
     <string name="splash_badge">AI-lins · Allergiskydd · Redo offline</string>
     <string name="nav_lens">Lins</string>
     <string name="nav_saved">Historik</string>
-    <string name="nav_guide">Guide</string>
     <string name="nav_profile">Pass</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Fota valfri utländsk meny.\nBeställ som en lokalbo.</string>
     <string name="home_paste_title">Klistra in menytext</string>
     <string name="home_paste_hint">Klistra in rätter eller priser</string>
-    <string name="home_sample_title">Testa exempelmenyer</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Kameraåtkomst krävs</string>
     <string name="camera_permission_rationale">Menu Lens använder kameran för menyer i svagt ljus. Du kan även importera ett foto.</string>
     <string name="camera_permission_grant">Tillåt kamera</string>
-    <string name="camera_try_sample">Testa Tokyo-meny</string>
     <string name="camera_flashlight_on">Släck ficklampa</string>
     <string name="camera_flashlight_off">Tänd ficklampa</string>
     <string name="camera_flashlight_unavailable">Ficklampa saknas på denna enhet</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Skanna första menyn</string>
     <string name="history_delete_title">Radera sparad meny?</string>
     <string name="history_open_offline">Tryck för att öppna offline →</string>
-    <string name="guide_title">Offlineguide</string>
-    <string name="guide_subtitle">Rättsguide &amp; uttal utan kvot</string>
-    <string name="guide_search_hint">Sök pho, ramen, mole…</string>
-    <string name="guide_empty_title">Inga matchande rätter</string>
-    <string name="guide_empty_body">Prova ett annat sökord eller återställ filtren.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Kost &amp; allergener</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Växlar automatiskt till Flash-Lite eller Offline vid svag signal</string>
     <string name="error_decode_title">Kunde inte läsa menyn</string>
     <string name="error_back_lens">Tillbaka till Lins</string>
-    <string name="error_open_guide">Öppna offlineguide</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Gillar du Menu Lens?</string>

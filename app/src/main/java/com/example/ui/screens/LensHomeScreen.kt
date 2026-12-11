@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.RestaurantMenu
 import androidx.compose.material.icons.filled.Shield
@@ -62,12 +63,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.R
-import com.example.data.local.OfflineDishCatalog
 import com.example.donation.EngagementState
 import com.example.model.DietaryProfile
 import com.example.model.QuotaState
-import com.example.model.SampleMenuPreset
+import com.example.model.ScannedMenu
 import com.example.ui.components.HeaderSupportAction
 import com.example.ui.components.HomeCompactDonationBanner
 import com.example.ui.components.QuotaSummaryPill
@@ -80,12 +81,14 @@ fun LensHomeScreen(
     quotaState: QuotaState,
     engagementState: EngagementState,
     dietaryProfile: DietaryProfile,
+    savedMenus: List<ScannedMenu>,
     isOnline: Boolean,
     cachedDishCount: Int,
     onOpenCamera: () -> Unit,
     onPhotoPicked: (Uri) -> Unit,
     onPasteMenuSubmit: (title: String, rawText: String) -> Unit,
-    onSamplePresetSelected: (SampleMenuPreset) -> Unit,
+    onOpenSavedMenu: (ScannedMenu) -> Unit,
+    onOpenHistoryTab: () -> Unit,
     onOpenDietarySettings: () -> Unit,
     onOpenProfileTab: () -> Unit,
     onOpenSupportSheet: () -> Unit,
@@ -426,38 +429,48 @@ fun LensHomeScreen(
                 }
             }
 
-            // Section Header for Live Test Menus
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.home_sample_title),
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        Text(
-                            text = if (isOnline) {
-                                "Tap any menu for instant cultural notes & allergen checks · $cachedDishCount dishes cached offline"
-                            } else {
-                                "Offline mode · Decoding from $cachedDishCount saved dishes & built-in cultural catalog"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+            // Recent Saved Menus (from real user Room history) or Getting Started guide
+            if (savedMenus.isNotEmpty()) {
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Recent Scans",
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                            Text(
+                                text = if (isOnline) {
+                                    "${savedMenus.size} saved ${if (savedMenus.size == 1) "menu" else "menus"} · $cachedDishCount cached ${if (cachedDishCount == 1) "dish" else "dishes"} offline"
+                                } else {
+                                    "Offline mode · All ${savedMenus.size} saved ${if (savedMenus.size == 1) "menu" else "menus"} ready below"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        TextButton(onClick = onOpenHistoryTab) {
+                            Text(stringResource(R.string.history_title))
+                        }
                     }
                 }
-            }
 
-            // Real Photo Menu Card (Tokyo Izakaya) + Text Presets
-            items(OfflineDishCatalog.sampleMenuPresets, key = { it.id }) { preset ->
-                SampleMenuPresetCard(
-                    preset = preset,
-                    onClick = { onSamplePresetSelected(preset) }
-                )
+                items(savedMenus.take(3), key = { it.id }) { menu ->
+                    RecentScannedMenuCard(
+                        menu = menu,
+                        onClick = { onOpenSavedMenu(menu) }
+                    )
+                }
+            } else {
+                item {
+                    GettingStartedGuideCard(
+                        isOnline = isOnline
+                    )
+                }
             }
         }
     }
@@ -474,8 +487,8 @@ fun LensHomeScreen(
 }
 
 @Composable
-private fun SampleMenuPresetCard(
-    preset: SampleMenuPreset,
+private fun RecentScannedMenuCard(
+    menu: ScannedMenu,
     onClick: () -> Unit
 ) {
     Card(
@@ -487,7 +500,7 @@ private fun SampleMenuPresetCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("sample_menu_${preset.id}")
+            .testTag("recent_menu_${menu.id}")
     ) {
         Row(
             modifier = Modifier
@@ -496,20 +509,20 @@ private fun SampleMenuPresetCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            if (preset.hasRealPhotoDrawable) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_sample_menu_tokyo_1796451953939),
-                    contentDescription = "Sample Japanese izakaya paper menu photo",
+            if (!menu.sourceImageUri.isNullOrBlank()) {
+                AsyncImage(
+                    model = menu.sourceImageUri,
+                    contentDescription = "Saved menu photo for ${menu.restaurantTitle}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(72.dp)
+                        .size(60.dp)
                         .clip(MaterialTheme.shapes.medium)
                 )
             } else {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(56.dp)
+                        .size(52.dp)
                         .clip(MaterialTheme.shapes.medium)
                         .background(MaterialTheme.colorScheme.primaryContainer)
                 ) {
@@ -517,7 +530,7 @@ private fun SampleMenuPresetCard(
                         imageVector = Icons.Filled.RestaurantMenu,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(26.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }
@@ -529,7 +542,7 @@ private fun SampleMenuPresetCard(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = preset.title,
+                        text = menu.restaurantTitle,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -538,43 +551,123 @@ private fun SampleMenuPresetCard(
                     )
                     Spacer(Modifier.width(6.dp))
                     Surface(
-                        color = if (preset.hasRealPhotoDrawable) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerHigh
-                        },
-                        contentColor = if (preset.hasRealPhotoDrawable) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         shape = RoundedCornerShape(100.dp)
                     ) {
                         Text(
-                            text = preset.languageCode.substringBefore("-").uppercase(),
+                            text = menu.languageCode.substringBefore("-").uppercase(),
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
                 }
                 Text(
-                    text = "${preset.cityCountry} · ${preset.languageName}",
+                    text = "${menu.detectedLanguage} · ${menu.dishes.size} ${if (menu.dishes.size == 1) "dish" else "dishes"}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = if (preset.hasRealPhotoDrawable) {
-                        "Real menu photo · Multimodal Vision scan"
-                    } else {
-                        preset.rawMenuText.lines().take(2).joinToString(" · ")
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                val dishPreview = menu.dishes.take(2).joinToString(" · ") { it.englishName }
+                if (dishPreview.isNotBlank()) {
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        text = dishPreview,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun GettingStartedGuideCard(
+    isOnline: Boolean
+) {
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = "How Menu Lens Works",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = if (isOnline) {
+                    "Every menu you scan or type is automatically saved on-device for offline access."
+                } else {
+                    "Offline mode — type or paste dish names above to run local allergen checks and open Waiter Cards."
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            QuickStepRow(
+                icon = Icons.Filled.CameraAlt,
+                title = "Capture or paste a menu",
+                subtitle = "Point at printed text, pick a gallery photo, or type dish lines directly."
+            )
+            QuickStepRow(
+                icon = Icons.Filled.Shield,
+                title = "Spot hidden allergens",
+                subtitle = "Your Dietary Shield highlights safe, caution, and high-risk dishes."
+            )
+            QuickStepRow(
+                icon = Icons.Filled.Fullscreen,
+                title = "Show the Waiter Card",
+                subtitle = "Display large local script with allergy notes and spoken audio at the table."
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickStepRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String
+) {
+    Row(
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(34.dp)
+                .clip(MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f))
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -606,7 +699,7 @@ private fun PasteMenuDialog(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text("Restaurant name (optional)") },
-                    placeholder = { Text("e.g. Kyoto Ramen Bar") },
+                    placeholder = { Text("Enter restaurant or café name") },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -616,7 +709,7 @@ private fun PasteMenuDialog(
                     value = menuText,
                     onValueChange = { menuText = it },
                     label = { Text("Dish names & prices") },
-                    placeholder = { Text("親子丼 980円\nBún chả Hà Nội\nMole Negro con Pollo") },
+                    placeholder = { Text("Enter one dish per line with optional prices") },
                     minLines = 4,
                     maxLines = 7,
                     modifier = Modifier

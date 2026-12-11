@@ -5,7 +5,6 @@
     <string name="splash_badge">Lente IA · Escudo alérgico · Offline</string>
     <string name="nav_lens">Lente</string>
     <string name="nav_saved">Histórico</string>
-    <string name="nav_guide">Guia</string>
     <string name="nav_profile">Passe</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Fotografe qualquer cardápio.\nPeça como um local.</string>
     <string name="home_paste_title">Colar texto do cardápio</string>
     <string name="home_paste_hint">Cole pratos ou preços</string>
-    <string name="home_sample_title">Testar cardápios de exemplo</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Acesso à câmera</string>
     <string name="camera_permission_rationale">O Menu Lens usa a câmera para ler cardápios com pouca luz. Você também pode importar fotos.</string>
     <string name="camera_permission_grant">Permitir câmera</string>
-    <string name="camera_try_sample">Testar cardápio de Tóquio</string>
     <string name="camera_flashlight_on">Desligar lanterna</string>
     <string name="camera_flashlight_off">Ligar lanterna</string>
     <string name="camera_flashlight_unavailable">Lanterna indisponível neste aparelho</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Escanear primeiro cardápio</string>
     <string name="history_delete_title">Excluir cardápio salvo?</string>
     <string name="history_open_offline">Abrir offline →</string>
-    <string name="guide_title">Guia offline</string>
-    <string name="guide_subtitle">Pratos e áudio local sem cota</string>
-    <string name="guide_search_hint">Buscar pho, ramen, mole…</string>
-    <string name="guide_empty_title">Nenhum prato encontrado</string>
-    <string name="guide_empty_body">Tente outra palavra ou limpe os filtros.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Preferências alimentares</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Alterna para Flash-Lite ou Offline se o sinal cair</string>
     <string name="error_decode_title">Não foi possível ler o cardápio</string>
     <string name="error_back_lens">Voltar para Lente</string>
-    <string name="error_open_guide">Abrir guia offline</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Gostando do Menu Lens?</string>

@@ -5,7 +5,6 @@
     <string name="splash_badge">AI Lens · Allergen Shield · Offline Ready</string>
     <string name="nav_lens">Lens</string>
     <string name="nav_saved">History</string>
-    <string name="nav_guide">Guide</string>
     <string name="nav_profile">Pass</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Snap any foreign menu.\nOrder like a local.</string>
     <string name="home_paste_title">Paste Menu Text</string>
     <string name="home_paste_hint">Paste dishes or prices</string>
-    <string name="home_sample_title">Try Sample Menus</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Camera Access Needed</string>
     <string name="camera_permission_rationale">Menu Lens uses your camera to read foreign menus in dim light. You can also import a menu photo without camera access.</string>
     <string name="camera_permission_grant">Allow Camera</string>
-    <string name="camera_try_sample">Try Sample Tokyo Menu</string>
     <string name="camera_flashlight_on">Turn off flashlight</string>
     <string name="camera_flashlight_off">Turn on flashlight</string>
     <string name="camera_flashlight_unavailable">Flashlight unavailable on this device</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Scan First Menu</string>
     <string name="history_delete_title">Delete Saved Menu?</string>
     <string name="history_open_offline">Tap to open offline →</string>
-    <string name="guide_title">Offline Guide</string>
-    <string name="guide_subtitle">Zero-quota dish guide &amp; waiter audio</string>
-    <string name="guide_search_hint">Search pho, ramen, mole...</string>
-    <string name="guide_empty_title">No Matching Dishes</string>
-    <string name="guide_empty_body">Try another keyword or reset filters.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Dietary Preferences</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Auto-switches to Flash-Lite or Offline Mode if signal drops</string>
     <string name="error_decode_title">Could Not Decode Menu</string>
     <string name="error_back_lens">Back to Lens</string>
-    <string name="error_open_guide">Open Offline Guide</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Enjoying Menu Lens?</string>

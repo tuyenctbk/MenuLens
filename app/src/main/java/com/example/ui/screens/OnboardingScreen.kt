@@ -81,8 +81,6 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.model.DietaryProfile
 import com.example.model.DietaryRestriction
-import com.example.model.DishItem
-import com.example.model.SafetyStatus
 import com.example.ui.theme.LocalDiningSafetyColors
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
@@ -90,13 +88,6 @@ import kotlinx.coroutines.launch
 private data class OnboardingFeaturePill(
     val icon: ImageVector,
     val label: String
-)
-
-private data class PreviewBadgeStyle(
-    val icon: ImageVector,
-    val label: String,
-    val container: Color,
-    val content: Color
 )
 
 private data class OnboardingStoryPage(
@@ -543,41 +534,20 @@ private fun OnboardingDietarySetupPage(
 
         Spacer(Modifier.height(10.dp))
 
-        // Live Interactive Highlight Preview Card (updates instantly as user toggles chips below!)
-        val samplePreviewDish = androidx.compose.runtime.remember {
-            DishItem(
-                id = "onboard_preview_ramen",
-                menuId = "preview",
-                localName = "豚骨ラーメン",
-                englishName = "Tonkotsu Ramen",
-                pronunciation = "tohn-koh-tsoo rah-men",
-                category = "Mains",
-                price = "¥1,100",
-                culturalExplanation = "Rich pork bone broth with wheat noodles, soy tare, and soft-boiled egg.",
-                referenceVisualDescription = "Creamy bowl of noodles",
-                hiddenIngredients = listOf("Pork bone broth", "Wheat noodles", "Soy tare", "Soft-boiled egg"),
-                allergenTags = listOf("GLUTEN", "PORK", "SOY", "EGGS"),
-                spiceLevel = 0,
-                orderPhraseLocal = "豚骨ラーメンをください",
-                orderPhrasePhonetic = "tohn-koh-tsoo rah-men oh koo-dah-sai"
-            )
-        }
-        val previewEval = samplePreviewDish.evaluateSafety(dietaryProfile)
+        // Live Dietary Shield Status & Color Overlay Legend (reacts directly to selected rules)
         val previewContainer by animateColorAsState(
-            targetValue = when {
-                !dietaryProfile.hasActiveRules -> MaterialTheme.colorScheme.surfaceContainerLow
-                previewEval.status == SafetyStatus.AVOID -> safetyColors.avoidContainer.copy(alpha = 0.35f)
-                previewEval.status == SafetyStatus.CAUTION -> safetyColors.cautionContainer.copy(alpha = 0.32f)
-                else -> safetyColors.safeContainer.copy(alpha = 0.32f)
+            targetValue = if (dietaryProfile.hasActiveRules) {
+                safetyColors.avoidContainer.copy(alpha = 0.35f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
             },
             label = "onboard_preview_bg"
         )
         val previewBorder by animateColorAsState(
-            targetValue = when {
-                !dietaryProfile.hasActiveRules -> MaterialTheme.colorScheme.outlineVariant
-                previewEval.status == SafetyStatus.AVOID -> safetyColors.avoidContent
-                previewEval.status == SafetyStatus.CAUTION -> safetyColors.cautionContent
-                else -> safetyColors.safeContent
+            targetValue = if (dietaryProfile.hasActiveRules) {
+                safetyColors.avoidContent.copy(alpha = 0.65f)
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
             },
             label = "onboard_preview_border"
         )
@@ -592,7 +562,7 @@ private fun OnboardingDietarySetupPage(
         ) {
             Column(
                 modifier = Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -600,47 +570,55 @@ private fun OnboardingDietarySetupPage(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = samplePreviewDish.englishName,
+                        text = if (dietaryProfile.hasActiveRules) {
+                            "Active Shield · $activeCount ${if (activeCount == 1) "rule" else "rules"}"
+                        } else {
+                            stringResource(R.string.dietary_title)
+                        },
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = if (dietaryProfile.hasActiveRules) {
+                            safetyColors.avoidContent
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        }
                     )
-                    val badgeStyle = when {
-                        !dietaryProfile.hasActiveRules -> PreviewBadgeStyle(
-                            icon = Icons.Filled.Shield,
-                            label = stringResource(R.string.onboard_optional),
-                            container = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            content = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        previewEval.status == SafetyStatus.AVOID -> PreviewBadgeStyle(
-                            icon = Icons.Filled.Dangerous,
-                            label = stringResource(R.string.status_high_risk),
-                            container = safetyColors.avoidContainer,
-                            content = safetyColors.avoidContent
-                        )
-                        previewEval.status == SafetyStatus.CAUTION -> PreviewBadgeStyle(
-                            icon = Icons.Filled.Warning,
-                            label = stringResource(R.string.status_caution),
-                            container = safetyColors.cautionContainer,
-                            content = safetyColors.cautionContent
-                        )
-                        else -> PreviewBadgeStyle(
-                            icon = Icons.Filled.CheckCircle,
-                            label = stringResource(R.string.status_safe),
-                            container = safetyColors.safeContainer,
-                            content = safetyColors.safeContent
-                        )
-                    }
                     OverlayLegendChip(
-                        icon = badgeStyle.icon,
-                        label = badgeStyle.label,
-                        container = badgeStyle.container,
-                        content = badgeStyle.content
+                        icon = if (dietaryProfile.hasActiveRules) Icons.Filled.CheckCircle else Icons.Filled.Shield,
+                        label = if (dietaryProfile.hasActiveRules) "Active" else stringResource(R.string.onboard_optional),
+                        container = if (dietaryProfile.hasActiveRules) safetyColors.safeContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        content = if (dietaryProfile.hasActiveRules) safetyColors.safeContent else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    OverlayLegendChip(
+                        icon = Icons.Filled.CheckCircle,
+                        label = stringResource(R.string.status_safe),
+                        container = safetyColors.safeContainer,
+                        content = safetyColors.safeContent
+                    )
+                    OverlayLegendChip(
+                        icon = Icons.Filled.Warning,
+                        label = stringResource(R.string.status_caution),
+                        container = safetyColors.cautionContainer,
+                        content = safetyColors.cautionContent
+                    )
+                    OverlayLegendChip(
+                        icon = Icons.Filled.Dangerous,
+                        label = stringResource(R.string.status_high_risk),
+                        container = safetyColors.avoidContainer,
+                        content = safetyColors.avoidContent
+                    )
+                }
+                val watchedPreview = dietaryProfile.restrictions
+                    .take(2)
+                    .joinToString(" · ") { it.watchedTriggersSummary }
                 Text(
                     text = if (dietaryProfile.hasActiveRules) {
-                        previewEval.note
+                        "Watching for: $watchedPreview"
                     } else {
                         stringResource(R.string.onboard_preview_hint)
                     },

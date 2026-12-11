@@ -5,7 +5,6 @@
     <string name="splash_badge">Yapay Zeka · Alerjen Kalkanı · Çevrimdışı</string>
     <string name="nav_lens">Lens</string>
     <string name="nav_saved">Geçmiş</string>
-    <string name="nav_guide">Rehber</string>
     <string name="nav_profile">Kart</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Yabancı menüleri çekin.\nYerli gibi sipariş verin.</string>
     <string name="home_paste_title">Menü Metni Yapıştır</string>
     <string name="home_paste_hint">Yemek adlarını veya fiyatları yapıştırın</string>
-    <string name="home_sample_title">Örnek Menüleri Dene</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Kamera İzni Gerekli</string>
     <string name="camera_permission_rationale">Menu Lens loş ışıklı restoranlarda menü okumak için kamerayı kullanır. İsterseniz fotoğraf da yükleyebilirsiniz.</string>
     <string name="camera_permission_grant">Kameraya İzin Ver</string>
-    <string name="camera_try_sample">Tokyo Menüsünü Dene</string>
     <string name="camera_flashlight_on">Feneri kapat</string>
     <string name="camera_flashlight_off">Feneri aç</string>
     <string name="camera_flashlight_unavailable">Bu cihazda fener bulunmuyor</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">İlk Menüyü Tara</string>
     <string name="history_delete_title">Kayıtlı menü silinsin mi?</string>
     <string name="history_open_offline">Çevrimdışı açmak için dokun →</string>
-    <string name="guide_title">Çevrimdışı Rehber</string>
-    <string name="guide_subtitle">Kotasız yemek rehberi &amp; sipariş sesi</string>
-    <string name="guide_search_hint">Pho, ramen, mole ara…</string>
-    <string name="guide_empty_title">Eşleşen Yemek Yok</string>
-    <string name="guide_empty_body">Başka bir anahtar kelime dene veya filtreleri sıfırla.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Beslenme &amp; Alerjenler</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Sinyal düşerse otomatik Flash-Lite veya Çevrimdışı moda geçer</string>
     <string name="error_decode_title">Menü Okunamadı</string>
     <string name="error_back_lens">Lense Dön</string>
-    <string name="error_open_guide">Çevrimdışı Rehberi Aç</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Menu Lens\'i beğendiniz mi?</string>

@@ -37,8 +37,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.History
@@ -81,7 +79,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ai.configureAppCheck
-import com.example.data.local.OfflineDishCatalog
 import com.example.donation.EngagementState
 import com.example.donation.findActivity
 import com.example.model.languageDisplayNameFromCode
@@ -99,7 +96,6 @@ import com.example.ui.screens.DietaryPreferencesScreen
 import com.example.ui.screens.LensHomeScreen
 import com.example.ui.screens.MenuHistoryScreen
 import com.example.ui.screens.MenuResultScreen
-import com.example.ui.screens.OfflineGuideScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.WaiterCardScreen
 import com.example.ui.theme.MenuLensTheme
@@ -140,7 +136,6 @@ private data class NavDestination(
 private val Destinations = listOf(
     NavDestination(BottomTab.LENS, R.string.nav_lens, Icons.Filled.CameraAlt, Icons.Outlined.CameraAlt, "nav_lens"),
     NavDestination(BottomTab.SAVED, R.string.nav_saved, Icons.Filled.History, Icons.Outlined.History, "nav_saved"),
-    NavDestination(BottomTab.GUIDE, R.string.nav_guide, Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook, "nav_guide"),
     NavDestination(BottomTab.PROFILE, R.string.nav_profile, Icons.Filled.Shield, Icons.Outlined.Shield, "nav_profile")
 )
 
@@ -298,10 +293,6 @@ fun MenuLensApp(
                 ActiveScreenLayer.CAMERA -> {
                     CameraScannerScreen(
                         onBitmapCaptured = viewModel::analyzeCapturedBitmap,
-                        onTrySampleMenu = {
-                            viewModel.closeCamera()
-                            viewModel.analyzeSamplePreset(OfflineDishCatalog.sampleMenuPresets.first())
-                        },
                         onClose = viewModel::closeCamera,
                         dietaryProfile = dietaryProfile,
                         onOpenDietarySettings = viewModel::openDietarySettings
@@ -335,9 +326,9 @@ fun MenuLensApp(
                     MenuErrorScreen(
                         message = errorMsg,
                         onDismiss = viewModel::closeScanResult,
-                        onOpenOfflineGuide = {
+                        onOpenHistory = {
                             viewModel.closeScanResult()
-                            viewModel.selectTab(BottomTab.GUIDE)
+                            viewModel.selectTab(BottomTab.SAVED)
                         }
                     )
                 }
@@ -624,12 +615,14 @@ private fun TabContent(
                 quotaState = quotaState,
                 engagementState = engagementState,
                 dietaryProfile = dietaryProfile,
+                savedMenus = savedMenus,
                 isOnline = isOnline,
                 cachedDishCount = cachedDishCount,
                 onOpenCamera = viewModel::openCamera,
                 onPhotoPicked = viewModel::analyzePickedImageUri,
                 onPasteMenuSubmit = { title, text -> viewModel.analyzePastedMenuText(text, title) },
-                onSamplePresetSelected = viewModel::analyzeSamplePreset,
+                onOpenSavedMenu = viewModel::openSavedMenu,
+                onOpenHistoryTab = { viewModel.selectTab(BottomTab.SAVED) },
                 onOpenDietarySettings = viewModel::openDietarySettings,
                 onOpenProfileTab = { viewModel.selectTab(BottomTab.PROFILE) },
                 onOpenSupportSheet = viewModel::openDonationSheet,
@@ -669,18 +662,6 @@ private fun TabContent(
                 onOpenDietarySettings = viewModel::openDietarySettings
             )
 
-            BottomTab.GUIDE -> OfflineGuideScreen(
-                dietaryProfile = dietaryProfile,
-                speechState = speechState,
-                onSpeakEntry = { entry ->
-                    viewModel.speakPhrase(entry.orderPhraseLocal, entry.languageCode, entry.id)
-                },
-                onStopSpeak = viewModel::stopSpeaking,
-                onShowWaiterCard = { dish, langCode, langName ->
-                    viewModel.openWaiterCard(dish, langCode, langName, 1)
-                }
-            )
-
             BottomTab.PROFILE -> DietaryPassScreen(
                 dietaryProfile = dietaryProfile,
                 quotaState = quotaState,
@@ -688,10 +669,6 @@ private fun TabContent(
                 cachedDishCount = cachedDishCount,
                 onOpenDietarySettings = viewModel::openDietarySettings,
                 onToggleRestriction = viewModel::toggleDietaryRestriction,
-                onActivatePass = viewModel::activateTripPass,
-                onTopUpScans = { viewModel.topUpScans(10) },
-                onSelectResilienceMode = viewModel::setResilienceMode,
-                onSimulateUserQuotaEmpty = viewModel::simulateUserQuotaExhausted,
                 onOpenSupportSheet = viewModel::openDonationSheet,
                 onToggleEcoLite = viewModel::setEcoLiteMode,
                 onClaimDailyGrace = { viewModel.claimDailyGraceCredits() },
@@ -712,7 +689,7 @@ private fun TabContent(
 private fun MenuErrorScreen(
     message: String,
     onDismiss: () -> Unit,
-    onOpenOfflineGuide: () -> Unit
+    onOpenHistory: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -771,12 +748,12 @@ private fun MenuErrorScreen(
                     Text(stringResource(R.string.error_back_lens))
                 }
                 OutlinedButton(
-                    onClick = onOpenOfflineGuide,
+                    onClick = onOpenHistory,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("error_open_offline_guide_button")
+                        .testTag("error_open_history_button")
                 ) {
-                    Text(stringResource(R.string.error_open_guide))
+                    Text(stringResource(R.string.history_title))
                 }
             }
         }

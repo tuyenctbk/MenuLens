@@ -39,16 +39,30 @@ class ExampleUnitTest {
 
     @Test
     fun `dietary safety detects direct allergen and hidden broth caution`() {
-        val bunCha = OfflineDishCatalog.entries.first { it.id == "vi_buncha" }
-        val dish = OfflineDishCatalog.toDishItem(bunCha)
+        val porkDish = DishItem(
+            id = "test_pork",
+            menuId = "m1",
+            localName = "Grilled Pork Noodles",
+            englishName = "Charcoal-Grilled Pork & Vermicelli",
+            pronunciation = "boon chah",
+            category = "Mains",
+            price = "55.000đ",
+            culturalExplanation = "Grilled pork patties served with warm fish-sauce broth.",
+            referenceVisualDescription = "Bowl of dipping broth with vermicelli",
+            hiddenIngredients = listOf("Fermented fish sauce", "Pork belly"),
+            allergenTags = listOf("PORK", "MEAT", "FISH"),
+            spiceLevel = 1,
+            orderPhraseLocal = "Cho tôi một suất.",
+            orderPhrasePhonetic = "Chaw toy moht swaht."
+        )
 
         // Direct pork match -> AVOID
-        val porkEval = dish.evaluateSafety(setOf(DietaryRestriction.NO_PORK_HALAL))
+        val porkEval = porkDish.evaluateSafety(setOf(DietaryRestriction.NO_PORK_HALAL))
         assertEquals(SafetyStatus.AVOID, porkEval.status)
         assertTrue(porkEval.matchedRestrictions.contains(DietaryRestriction.NO_PORK_HALAL))
 
         // Unrelated allergen (Dairy) -> SAFE
-        val dairyEval = dish.evaluateSafety(setOf(DietaryRestriction.DAIRY_FREE))
+        val dairyEval = porkDish.evaluateSafety(setOf(DietaryRestriction.DAIRY_FREE))
         assertEquals(SafetyStatus.SAFE, dairyEval.status)
 
         // Hidden ingredient caution test on unseen dish without explicit tag
@@ -74,8 +88,21 @@ class ExampleUnitTest {
 
     @Test
     fun `waiter order sentence includes all active restrictions and mild option`() {
-        val dish = OfflineDishCatalog.toDishItem(
-            OfflineDishCatalog.entries.first { it.id == "ja_edamame" }
+        val dish = DishItem(
+            id = "test_edamame",
+            menuId = "m1",
+            localName = "枝豆",
+            englishName = "Salted Steamed Young Soybeans",
+            pronunciation = "eh-dah-mah-meh",
+            category = "Starters",
+            price = "¥420",
+            culturalExplanation = "Steamed soybeans in the pod.",
+            referenceVisualDescription = "Green pods with sea salt",
+            hiddenIngredients = listOf("Soybeans"),
+            allergenTags = listOf("SOY"),
+            spiceLevel = 0,
+            orderPhraseLocal = "枝豆をひとつお願いします。",
+            orderPhrasePhonetic = "Eh-dah-mah-meh oh hee-toh-tsu oh-neh-gai shee-masu."
         )
         val restrictions = setOf(
             DietaryRestriction.PEANUT_NUT,
@@ -96,18 +123,29 @@ class ExampleUnitTest {
     }
 
     @Test
-    fun `offline fallback decodes known and unknown menu items gracefully`() {
+    fun `offline fallback parses user menu text locally and never fabricates dishes for blank text`() {
         val menu = OfflineDishCatalog.analyzeOfflineMenu(
-            rawText = "親子丼 980円\n特製豚バラ丼 1200円",
+            rawText = "特製豚バラ丼 1200円\n海老天ぷら 980円",
             titleHint = "Test Diner",
             languageCodeHint = "ja-JP",
-            fallbackReason = "Simulated 429"
+            fallbackReason = "Offline"
         )
-        assertEquals(AnalysisEngine.OFFLINE_CULTURAL_FALLBACK, menu.engineUsed)
+        assertNotNull(menu)
+        assertEquals(AnalysisEngine.OFFLINE_CULTURAL_FALLBACK, menu!!.engineUsed)
         assertEquals(2, menu.dishes.size)
-        assertTrue(menu.dishes[0].isDeepHydrated)
-        assertFalse(menu.dishes[1].isDeepHydrated)
-        assertTrue(menu.dishes[1].allergenTags.contains("PORK"))
+        assertFalse(menu.dishes[0].isDeepHydrated)
+        assertTrue(menu.dishes[0].allergenTags.contains("PORK"))
+        assertTrue(menu.dishes[1].allergenTags.contains("SHELLFISH"))
+        assertTrue(menu.dishes[1].allergenTags.contains("GLUTEN"))
+
+        // Blank text must return null instead of fabricating hardcoded sample dishes
+        val emptyResult = OfflineDishCatalog.analyzeOfflineMenu(
+            rawText = "   \n  ",
+            titleHint = "Camera Scan",
+            languageCodeHint = null,
+            fallbackReason = "Offline"
+        )
+        assertNull(emptyResult)
     }
 
     @Test
@@ -129,10 +167,11 @@ class ExampleUnitTest {
 
     @Test
     fun `quota state playbook soft nudge byok bypass daily grace and countdown work`() {
-        // 20 of 25 scans used == 80% -> soft nudge banner active unless Eco Lite or BYOK is enabled
+        // 8 of 10 scans used == 80% -> soft nudge banner active unless Eco Lite or BYOK is enabled
         val atEightyPercent = QuotaState(
-            passTier = TripPassTier.TRIP_PACK_25,
-            deepScansUsed = 20,
+            passTier = TripPassTier.FREE_EXPLORER,
+            bonusScans = 7,
+            deepScansUsed = 8,
             ecoLiteMode = false
         )
         assertTrue(atEightyPercent.usageRatio >= 0.80f)
@@ -173,8 +212,21 @@ class ExampleUnitTest {
 
     @Test
     fun `sommelier local reflex excludes avoid dishes and builds combined waiter order`() {
-        val porkDish = OfflineDishCatalog.toDishItem(
-            OfflineDishCatalog.entries.first { it.id == "vi_buncha" }
+        val porkDish = DishItem(
+            id = "pork_dish",
+            menuId = "m_vn",
+            localName = "Thịt Nướng",
+            englishName = "Grilled Pork",
+            pronunciation = "teet nung",
+            category = "Mains",
+            price = "55,000đ",
+            culturalExplanation = "Charcoal-grilled pork slices.",
+            referenceVisualDescription = "Grilled pork with vermicelli",
+            hiddenIngredients = listOf("Pork belly", "Fish sauce"),
+            allergenTags = listOf("PORK", "MEAT", "FISH"),
+            spiceLevel = 1,
+            orderPhraseLocal = "Thịt Nướng",
+            orderPhrasePhonetic = "teet nung"
         )
         val safeMain = DishItem(
             id = "safe_pho",
@@ -228,7 +280,7 @@ class ExampleUnitTest {
 
         assertEquals(AnalysisEngine.OFFLINE_CULTURAL_FALLBACK, recommendation.engineUsed)
         assertEquals(2, recommendation.recommendedDishes.size)
-        assertFalse(recommendation.recommendedDishes.any { it.id == "vi_buncha" })
+        assertFalse(recommendation.recommendedDishes.any { it.id == "pork_dish" })
         assertTrue(recommendation.recommendedDishes.any { it.id == "safe_pho" })
         assertTrue(recommendation.recommendedDishes.any { it.id == "safe_tea" })
         assertNotNull(recommendation.combinedWaiterPhrase)
@@ -336,7 +388,7 @@ class ExampleUnitTest {
             titleHint = "Street Bistro",
             languageCodeHint = null,
             fallbackReason = "Offline test"
-        )
+        )!!
         assertEquals(2, menu.dishes.size)
         val riceDish = menu.dishes[0]
         assertEquals("Vegetable Fried Rice", riceDish.localName)
@@ -432,8 +484,21 @@ class ExampleUnitTest {
 
     @Test
     fun `scanned menu resolves ocr text and translated content metadata for offline room storage`() {
-        val dish = OfflineDishCatalog.toDishItem(
-            OfflineDishCatalog.entries.first { it.id == "ja_oyakodon" }
+        val dish = DishItem(
+            id = "d_oyakodon",
+            menuId = "m_meta",
+            localName = "親子丼",
+            englishName = "Chicken & Egg Rice Bowl",
+            pronunciation = "oh-yah-koh-dohn",
+            category = "Mains",
+            price = "¥980",
+            culturalExplanation = "Simmered chicken and egg over rice.",
+            referenceVisualDescription = "Warm rice bowl with egg ribbons",
+            hiddenIngredients = listOf("Dashi", "Soy sauce"),
+            allergenTags = listOf("CHICKEN", "EGGS", "FISH", "GLUTEN", "SOY"),
+            spiceLevel = 0,
+            orderPhraseLocal = "親子丼をひとつお願いします。",
+            orderPhrasePhonetic = "Oh-yah-koh-dohn oh hee-toh-tsu oh-neh-gai shee-masu."
         )
         val rawMenu = ScannedMenu(
             id = "m_meta",
@@ -465,7 +530,7 @@ class ExampleUnitTest {
             languageCodeHint = "ja-JP",
             fallbackReason = "Offline mode",
             customAllergens = setOf("Sesame")
-        )
+        )!!
         assertTrue(menu.rawOcrText.contains("Sesame Cold Noodles"))
         assertTrue(menu.translatedContent.isNotBlank())
         val sesameDish = menu.dishes.first { it.localName.contains("Sesame") }
@@ -499,7 +564,6 @@ class ExampleUnitTest {
             fallbackReason = null,
             scannedAt = 1_750_000_000_000L,
             sourceImageUri = "file:///data/user/0/com.soloprono.menulens/files/menu_photos/menu_tokyo_01.jpg",
-            sampleDrawableName = null,
             contentHash = "abc123def456",
             rawOcrText = "親子丼 ¥980\n焼き鳥盛り合わせ ¥1,200",
             translatedContent = "親子丼 -> Oyakodon (Chicken & Egg Rice Bowl)\n焼き鳥盛り合わせ -> Assorted Charcoal Yakitori"
@@ -654,23 +718,6 @@ class ExampleUnitTest {
         assertTrue(localizedCustomAllergensPhrase("th-TH", setOf("Sesame"))!!.contains("Sesame"))
         assertTrue(localizedCustomAllergensPhrase("ko-KR", setOf("Cilantro"))!!.contains("Cilantro"))
         assertTrue(localizedCustomAllergensPhrase("it-IT", setOf("Garlic"))!!.contains("senza: Garlic"))
-    }
-
-    @Test
-    fun `all four built-in sample menus decode completely offline with deep cultural notes`() {
-        for (preset in OfflineDishCatalog.sampleMenuPresets) {
-            val decoded = OfflineDishCatalog.analyzeOfflineMenu(
-                rawText = preset.rawMenuText,
-                titleHint = preset.title,
-                languageCodeHint = preset.languageCode,
-                fallbackReason = "Offline verification"
-            )
-            assertTrue("Expected dishes for ${preset.id}", decoded.dishes.isNotEmpty())
-            assertTrue(
-                "All dishes in ${preset.id} should be deeply hydrated offline",
-                decoded.dishes.all { it.isDeepHydrated }
-            )
-        }
     }
 }
 

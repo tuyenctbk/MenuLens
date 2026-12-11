@@ -5,7 +5,6 @@
     <string name="splash_badge">Lensa AI · Pelindung Alergi · Siap Offline</string>
     <string name="nav_lens">Lensa</string>
     <string name="nav_saved">Riwayat</string>
-    <string name="nav_guide">Panduan</string>
     <string name="nav_profile">Pas</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Foto menu asing apa saja.\nPesan seperti warga lokal.</string>
     <string name="home_paste_title">Tempel Teks Menu</string>
     <string name="home_paste_hint">Tempel nama hidangan atau harga</string>
-    <string name="home_sample_title">Coba Menu Contoh</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Izin Kamera Diperlukan</string>
     <string name="camera_permission_rationale">Menu Lens memakai kamera untuk membaca menu di tempat redup. Anda juga bisa mengimpor foto menu.</string>
     <string name="camera_permission_grant">Izinkan Kamera</string>
-    <string name="camera_try_sample">Coba Menu Tokyo</string>
     <string name="camera_flashlight_on">Matikan senter</string>
     <string name="camera_flashlight_off">Nyalakan senter</string>
     <string name="camera_flashlight_unavailable">Senter tidak tersedia di perangkat ini</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Pindai Menu Pertama</string>
     <string name="history_delete_title">Hapus Menu Tersimpan?</string>
     <string name="history_open_offline">Ketuk untuk buka offline →</string>
-    <string name="guide_title">Panduan Offline</string>
-    <string name="guide_subtitle">Panduan hidangan &amp; audio tanpa kuota</string>
-    <string name="guide_search_hint">Cari pho, ramen, mole…</string>
-    <string name="guide_empty_title">Tidak Ada Hidangan Cocok</string>
-    <string name="guide_empty_body">Coba kata kunci lain atau atur ulang filter.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Preferensi Diet &amp; Alergi</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Beralih otomatis ke Flash-Lite atau Offline saat sinyal lemah</string>
     <string name="error_decode_title">Gagal Membaca Menu</string>
     <string name="error_back_lens">Kembali ke Lensa</string>
-    <string name="error_open_guide">Buka Panduan Offline</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Suka dengan Menu Lens?</string>

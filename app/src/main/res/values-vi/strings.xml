@@ -5,7 +5,6 @@
     <string name="splash_badge">Ống kính AI · Khiên dị ứng · Dùng ngoại tuyến</string>
     <string name="nav_lens">Quét</string>
     <string name="nav_saved">Lịch sử</string>
-    <string name="nav_guide">Cẩm nang</string>
     <string name="nav_profile">Thẻ</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">Chụp mọi thực đơn nước ngoài.\nGọi món như người bản địa.</string>
     <string name="home_paste_title">Dán nội dung thực đơn</string>
     <string name="home_paste_hint">Dán tên món hoặc giá</string>
-    <string name="home_sample_title">Thử thực đơn mẫu</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">Cần quyền camera</string>
     <string name="camera_permission_rationale">Menu Lens dùng camera để đọc thực đơn trong quán thiếu sáng. Bạn cũng có thể chọn ảnh có sẵn.</string>
     <string name="camera_permission_grant">Cho phép camera</string>
-    <string name="camera_try_sample">Thử thực đơn Tokyo</string>
     <string name="camera_flashlight_on">Tắt đèn pin</string>
     <string name="camera_flashlight_off">Bật đèn pin</string>
     <string name="camera_flashlight_unavailable">Thiết bị này không có đèn pin</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">Quét thực đơn đầu tiên</string>
     <string name="history_delete_title">Xóa thực đơn đã lưu?</string>
     <string name="history_open_offline">Chạm để mở ngoại tuyến →</string>
-    <string name="guide_title">Cẩm nang ngoại tuyến</string>
-    <string name="guide_subtitle">Tra cứu món &amp; phát âm không tốn lượt</string>
-    <string name="guide_search_hint">Tìm phở, ramen, mole…</string>
-    <string name="guide_empty_title">Không tìm thấy món phù hợp</string>
-    <string name="guide_empty_body">Thử từ khóa khác hoặc đặt lại bộ lọc.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">Chế độ ăn &amp; Dị ứng</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">Tự chuyển sang Flash-Lite hoặc Ngoại tuyến khi sóng yếu</string>
     <string name="error_decode_title">Không thể đọc thực đơn</string>
     <string name="error_back_lens">Quay lại Ống kính</string>
-    <string name="error_open_guide">Mở Cẩm nang ngoại tuyến</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Bạn thích Menu Lens chứ?</string>

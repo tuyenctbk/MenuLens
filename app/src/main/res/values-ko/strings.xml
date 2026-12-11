@@ -5,7 +5,6 @@
     <string name="splash_badge">AI 렌즈 · 알레르기 보호 · 오프라인 지원</string>
     <string name="nav_lens">렌즈</string>
     <string name="nav_saved">기록</string>
-    <string name="nav_guide">가이드</string>
     <string name="nav_profile">패스</string>
 
     <!-- Core Actions -->
@@ -45,13 +44,11 @@
     <string name="home_hero_headline">해외 메뉴를 찍어보세요.\n현지인처럼 주문하세요.</string>
     <string name="home_paste_title">메뉴 텍스트 붙여넣기</string>
     <string name="home_paste_hint">요리명이나 가격 붙여넣기</string>
-    <string name="home_sample_title">샘플 메뉴 체험</string>
 
     <!-- CameraX Preview -->
     <string name="camera_permission_title">카메라 권한 필요</string>
     <string name="camera_permission_rationale">어두운 식당에서 메뉴를 읽기 위해 카메라를 사용합니다. 권한 없이 사진을 불러올 수도 있습니다.</string>
     <string name="camera_permission_grant">카메라 허용</string>
-    <string name="camera_try_sample">도쿄 샘플 메뉴 체험</string>
     <string name="camera_flashlight_on">플래시 끄기</string>
     <string name="camera_flashlight_off">플래시 켜기</string>
     <string name="camera_flashlight_unavailable">이 기기에서는 플래시를 사용할 수 없습니다</string>
@@ -87,11 +84,6 @@
     <string name="history_scan_first">첫 메뉴 스캔하기</string>
     <string name="history_delete_title">저장된 메뉴를 삭제할까요?</string>
     <string name="history_open_offline">오프라인으로 열기 →</string>
-    <string name="guide_title">오프라인 가이드</string>
-    <string name="guide_subtitle">무제한 요리 가이드 및 주문 음성</string>
-    <string name="guide_search_hint">쌀국수, 라멘, 몰레 검색…</string>
-    <string name="guide_empty_title">일치하는 요리 없음</string>
-    <string name="guide_empty_body">다른 검색어를 입력하거나 필터를 초기화하세요.</string>
 
     <!-- Dietary Preferences -->
     <string name="dietary_title">식단 및 알레르기 설정</string>
@@ -120,7 +112,6 @@
     <string name="scanning_fallback_note">신호가 약하면 Flash-Lite 또는 오프라인 모드로 자동 전환됩니다</string>
     <string name="error_decode_title">메뉴를 분석할 수 없습니다</string>
     <string name="error_back_lens">렌즈로 돌아가기</string>
-    <string name="error_open_guide">오프라인 가이드 열기</string>
 
     <!-- Smart Low-Frequency Auto-Prompt Suggestions -->
     <string name="prompt_rate_title">Menu Lens가 도움이 되었나요?</string>
