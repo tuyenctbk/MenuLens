@@ -9,6 +9,7 @@ import com.example.model.ResilienceTestMode
 import com.example.model.SafetyStatus
 import com.example.model.ScannedMenu
 import com.example.model.SommelierIntent
+import com.example.model.localizedCustomAllergensPhrase
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -271,7 +272,7 @@ class MealSommelierEngine {
                 activeRestrictions = activeRestrictions,
                 customAllergens = customAllergens,
                 strictHiddenAlerts = strictHiddenAlerts,
-                note = "Cloud AI busy — Instant Local Reflex Engine balanced your order locally (0 quota used)."
+                note = "Curated privately on-device for your dietary profile (0 credits used)."
             )
             cache.put(dedupKey, localRec)
             SommelierResult(localRec, consumedAiQuota = false)
@@ -369,6 +370,8 @@ class MealSommelierEngine {
             picked.isEmpty() -> "No dishes available on this menu yet."
             safeDishes.isEmpty() && hasAnyRule ->
                 "Picked lowest-risk options (${picked.joinToString(" + ") { it.englishName }}). Confirm hidden sauces with your server using the phrase below."
+            picked.size == 1 ->
+                "Picked ${picked.first().englishName} as the safest dish matching your dietary profile."
             else ->
                 "Balanced ${picked.joinToString(" + ") { it.englishName }} across textures and courses while matching your dietary profile."
         }
@@ -392,21 +395,33 @@ class MealSommelierEngine {
         if (dishes.isEmpty()) return ""
         val namesJoined = dishes.joinToString(", ") { it.localName }
         val baseLang = languageCode.substringBefore("-").lowercase()
-        val orderLine = when (baseLang) {
-            "ja" -> "すみません、${dishes.joinToString(" と ") { "「${it.localName}」" }} をひとつずつお願いします。"
-            "vi" -> "Xin chào, cho tôi gọi mỗi món 1 phần: $namesJoined nhé."
-            "es" -> "Hola, nos gustaría pedir uno de cada: $namesJoined, por favor."
-            "fr" -> "Bonjour, nous voudrions commander un de chaque : $namesJoined, s'il vous plaît."
-            "it" -> "Buongiorno, vorremmo ordinare uno ciascuno di: $namesJoined, per favore."
-            "th" -> "ขอสั่ง $namesJoined อย่างละ 1 ที่ครับ/ค่ะ"
-            "ko" -> "저기요, $namesJoined 하나씩 주세요."
-            else -> "Please may we order 1 each of: $namesJoined?"
+        val orderLine = if (dishes.size == 1) {
+            val single = dishes.first().localName
+            when (baseLang) {
+                "ja" -> "すみません、「$single」をひとつお願いします。"
+                "vi" -> "Xin chào, cho tôi gọi 1 phần $single nhé."
+                "es" -> "Hola, me gustaría pedir $single, por favor."
+                "fr" -> "Bonjour, je voudrais commander $single, s'il vous plaît."
+                "it" -> "Buongiorno, vorrei ordinare $single, per favore."
+                "th" -> "ขอสั่ง $single 1 ที่ครับ/ค่ะ"
+                "ko" -> "저기요, $single 하나 주세요."
+                else -> "Please may I order 1 $single?"
+            }
+        } else {
+            when (baseLang) {
+                "ja" -> "すみません、${dishes.joinToString(" と ") { "「${it.localName}」" }} をひとつずつお願いします。"
+                "vi" -> "Xin chào, cho tôi gọi mỗi món 1 phần: $namesJoined nhé."
+                "es" -> "Hola, nos gustaría pedir uno de cada: $namesJoined, por favor."
+                "fr" -> "Bonjour, nous voudrions commander un de chaque : $namesJoined, s'il vous plaît."
+                "it" -> "Buongiorno, vorremmo ordinare uno ciascuno di: $namesJoined, per favore."
+                "th" -> "ขอสั่ง $namesJoined อย่างละ 1 ที่ครับ/ค่ะ"
+                "ko" -> "저기요, $namesJoined 하나씩 주세요."
+                else -> "Please may we order 1 each of: $namesJoined?"
+            }
         }
         val notes = buildList {
             activeRestrictions.forEach { add(it.localizedAllergyPhrase(languageCode)) }
-            if (customAllergens.isNotEmpty()) {
-                add("Please avoid: ${customAllergens.joinToString(", ")}.")
-            }
+            localizedCustomAllergensPhrase(languageCode, customAllergens)?.let { add(it) }
         }.joinToString(" ")
         return if (notes.isNotBlank()) "$orderLine\n\n$notes" else orderLine
     }

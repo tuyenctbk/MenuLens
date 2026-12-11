@@ -158,8 +158,12 @@ fun ValueReceiptCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
+            val scanWord = if (quota.visionUsedToday == 1) "AI scan" else "AI scans"
+            val pickWord = if (quota.sommelierUsedToday == 1) "meal pick" else "meal picks"
+            val offlineWord = if (quota.offlineMenusToday == 1) "offline decode" else "offline decodes"
+            val cardWord = if (quota.waiterCardsToday == 1) "waiter card" else "waiter cards"
             Text(
-                text = "${quota.visionUsedToday} AI scans · ${quota.sommelierUsedToday} meal picks · ${quota.offlineMenusToday} offline decodes · ${quota.waiterCardsToday} waiter cards",
+                text = "${quota.visionUsedToday} $scanWord · ${quota.sommelierUsedToday} $pickWord · ${quota.offlineMenusToday} $offlineWord · ${quota.waiterCardsToday} $cardWord",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

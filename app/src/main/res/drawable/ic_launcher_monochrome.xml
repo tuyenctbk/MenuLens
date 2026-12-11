@@ -4,19 +4,23 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Magnifying lens ring + handle -->
+    <!-- Four camera viewfinder corner brackets -->
     <path
         android:fillColor="#000000"
-        android:pathData="M50,24A24,24 0,1 0,50 72A24,24 0,0 0,66.2 65.7L79.6,79.1A3.2,3.2 0,0 0,84.1 74.6L70.7,61.2A24,24 0,0 0,50 24ZM50,30A18,18 0,1 1,50 66A18,18 0,1 1,50 30Z" />
-    <!-- Ramen bowl silhouette inside lens -->
+        android:pathData="M26,26H41V30H30V41H26V26ZM67,26H82V41H78V30H67V26ZM26,67H30V78H41V82H26V67ZM78,67H82V82H67V78H78V67Z" />
+    <!-- Ceramic noodle bowl silhouette -->
     <path
         android:fillColor="#000000"
-        android:pathData="M37,49H63C63,56.5 57.5,61 50,61C42.5,61 37,56.5 37,49ZM43,62.5H57V64.5H43V62.5Z" />
-    <!-- Chopsticks across top of bowl -->
+        android:pathData="M34,54H74C74,64.5 65.5,72 54,72C42.5,72 34,64.5 34,54ZM44,73.5H64V76.5H44V73.5Z" />
+    <!-- Resting chopsticks angled across the bowl rim -->
     <path
         android:fillColor="#000000"
-        android:pathData="M38,44L62,40.5L62.5,42.5L38.3,46Z" />
+        android:pathData="M37,52.5L74.5,43L75.4,45.8L37.8,54.8Z" />
     <path
         android:fillColor="#000000"
-        android:pathData="M38,47L62,45.2L62.2,47.2L38,48.6Z" />
+        android:pathData="M39,55.5L76.5,47.5L77.2,50.2L39.7,57.6Z" />
+    <!-- Rising steam wisps -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M48,47C46.2,44 49.8,41 48,37.5C47.5,36.6 48.6,35.8 49.4,36.7C51.8,39.5 48.4,42.5 50,46.2C50.3,47.1 48.6,47.8 48,47ZM54,46C52.2,42.5 56,39 54,34.5C53.5,33.5 54.8,32.7 55.6,33.7C58.2,37 54.6,40.8 56.2,45.2C56.5,46.2 54.6,46.9 54,46ZM60,46.8C58.4,44.2 61.5,41.6 60,38.4C59.5,37.6 60.6,36.9 61.3,37.7C63.4,40.2 60.4,42.8 61.8,46C62.1,46.8 60.5,47.5 60,46.8Z" />
 </vector>

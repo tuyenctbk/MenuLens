@@ -24,6 +24,7 @@ import com.example.model.ScannedMenu
 import com.example.model.SommelierIntent
 import com.example.model.TripPassTier
 import com.example.model.languageDisplayNameFromCode
+import com.example.model.localizedCustomAllergensPhrase
 import com.example.ui.screens.computeClampedZoomRatio
 import com.example.ui.screens.formatZoomRatioLabel
 import java.util.concurrent.TimeUnit
@@ -625,6 +626,51 @@ class ExampleUnitTest {
         assertTrue(tracker.session.value.shownAutoPromptInSession)
         assertEquals(4, tracker.session.value.totalSessionEvents)
         assertEquals(AppEventType.PROMPT_SHOWN_RATE, tracker.session.value.recentEvents.first().type)
+    }
+
+    @Test
+    fun `lifestyle caution labels use natural culinary wording and custom allergens localize across 7 languages`() {
+        val brothDish = DishItem(
+            id = "d_broth",
+            menuId = "m_1",
+            localName = "Vegetable Soup",
+            englishName = "House Vegetable Soup",
+            pronunciation = "house vegetable soup",
+            category = "Starters",
+            price = "$8",
+            culturalExplanation = "Seasonal root vegetables simmered in rich house broth.",
+            referenceVisualDescription = "Warm clear soup bowl",
+            hiddenIngredients = listOf("Slow-simmered broth"),
+            allergenTags = emptyList(),
+            spiceLevel = 0,
+            orderPhraseLocal = "Vegetable Soup",
+            orderPhrasePhonetic = "Vegetable Soup"
+        )
+        val veganEval = brothDish.evaluateSafety(setOf(DietaryRestriction.VEGAN))
+        assertEquals(SafetyStatus.CAUTION, veganEval.status)
+        assertFalse(veganEval.note.contains("possible vegan", ignoreCase = true))
+        assertTrue(veganEval.note.contains("animal broth", ignoreCase = true))
+
+        assertTrue(localizedCustomAllergensPhrase("th-TH", setOf("Sesame"))!!.contains("Sesame"))
+        assertTrue(localizedCustomAllergensPhrase("ko-KR", setOf("Cilantro"))!!.contains("Cilantro"))
+        assertTrue(localizedCustomAllergensPhrase("it-IT", setOf("Garlic"))!!.contains("senza: Garlic"))
+    }
+
+    @Test
+    fun `all four built-in sample menus decode completely offline with deep cultural notes`() {
+        for (preset in OfflineDishCatalog.sampleMenuPresets) {
+            val decoded = OfflineDishCatalog.analyzeOfflineMenu(
+                rawText = preset.rawMenuText,
+                titleHint = preset.title,
+                languageCodeHint = preset.languageCode,
+                fallbackReason = "Offline verification"
+            )
+            assertTrue("Expected dishes for ${preset.id}", decoded.dishes.isNotEmpty())
+            assertTrue(
+                "All dishes in ${preset.id} should be deeply hydrated offline",
+                decoded.dishes.all { it.isDeepHydrated }
+            )
+        }
     }
 }
 

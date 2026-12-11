@@ -86,14 +86,18 @@ import com.example.R
 import com.example.model.DietaryCategory
 import com.example.model.DietaryProfile
 import com.example.model.DietaryRestriction
+import com.example.model.localizedCustomAllergensPhrase
 import com.example.ui.theme.LocalDiningSafetyColors
 
 private val QUICK_CUSTOM_TRIGGERS = listOf("Sesame", "MSG", "Cilantro", "Garlic", "Buckwheat", "Mustard")
 private val PREVIEW_LANGUAGES = listOf(
     "ja-JP" to "Japanese",
-    "es-ES" to "Spanish",
     "vi-VN" to "Vietnamese",
-    "fr-FR" to "French"
+    "es-MX" to "Spanish",
+    "fr-FR" to "French",
+    "it-IT" to "Italian",
+    "th-TH" to "Thai",
+    "ko-KR" to "Korean"
 )
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -144,9 +148,9 @@ fun DietaryPreferencesScreen(
                         )
                         Text(
                             text = if (profile.hasActiveRules) {
-                                "${profile.totalActiveCount} active · ${stringResource(R.string.status_online_cache)}"
+                                "${profile.totalActiveCount} active · Saved on-device"
                             } else {
-                                stringResource(R.string.status_online_cache)
+                                "Saved on-device · Active online & offline"
                             },
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -570,16 +574,7 @@ fun DietaryPreferencesScreen(
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                         }
-                                        if (profile.customAllergens.isNotEmpty()) {
-                                            val joined = profile.customAllergens.sorted().joinToString(", ")
-                                            val baseLang = previewLangCode.substringBefore("-")
-                                            val customLine = when (baseLang) {
-                                                "ja" -> "また、$joined も食べられません。"
-                                                "vi" -> "Vui lòng không cho: $joined."
-                                                "es" -> "Por favor, sin: $joined."
-                                                "fr" -> "Merci d'éviter : $joined."
-                                                else -> "Please avoid: $joined."
-                                            }
+                                        localizedCustomAllergensPhrase(previewLangCode, profile.customAllergens)?.let { customLine ->
                                             Text(
                                                 text = "• $customLine",
                                                 style = MaterialTheme.typography.bodyMedium,

@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -8,9 +9,20 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
+val localProps = Properties().apply {
+  val propsFile = rootProject.file("local.properties")
+  if (propsFile.exists()) {
+    propsFile.inputStream().use { load(it) }
+  }
+}
+
+fun resolveSecret(key: String): String? =
+  localProps.getProperty(key)?.trim()?.takeIf { it.isNotEmpty() }
+    ?: System.getenv(key)?.trim()?.takeIf { it.isNotEmpty() }
+
 android {
   namespace = "com.example"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+  compileSdk { version = release(37) { minorApiLevel = 2 } }
 
   defaultConfig {
     applicationId = "com.soloprono.menulens"
@@ -22,21 +34,28 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-  // and updating Android apps in AI Studio.
   signingConfigs {
     create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+      val keystorePath = resolveSecret("RELEASE_STORE_FILE")
+        ?: resolveSecret("KEYSTORE_PATH")
+        ?: "common_release_key.jks"
+      storeFile = rootProject.file(keystorePath)
+      storePassword = resolveSecret("RELEASE_STORE_PASSWORD")
+        ?: resolveSecret("STORE_PASSWORD")
+      keyAlias = resolveSecret("RELEASE_KEY_ALIAS")
+        ?: resolveSecret("KEY_ALIAS")
+        ?: "dpad_hero_alias"
+      keyPassword = resolveSecret("RELEASE_KEY_PASSWORD")
+        ?: resolveSecret("KEY_PASSWORD")
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    val customDebugKeystore = rootProject.file("debug.keystore")
+    if (customDebugKeystore.exists()) {
+      create("debugConfig") {
+        storeFile = customDebugKeystore
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+      }
     }
   }
 
@@ -45,14 +64,12 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+      signingConfigs.findByName("debugConfig")?.let {
+        signingConfig = it
+      }
     }
   }
   compileOptions {

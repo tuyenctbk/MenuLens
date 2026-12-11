@@ -59,6 +59,7 @@ import com.example.model.DietaryProfile
 import com.example.model.DishItem
 import com.example.model.SafetyStatus
 import com.example.ui.components.SafetyBadge
+import com.example.ui.components.SpeakingSoundwaveBars
 import com.example.ui.components.SpiceIndicator
 import com.example.ui.theme.LocalDiningSafetyColors
 
@@ -100,11 +101,28 @@ fun OfflineGuideScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                Column {
-                    Text(
-                        text = stringResource(R.string.guide_title),
-                        style = MaterialTheme.typography.displayMedium
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.guide_title),
+                            style = MaterialTheme.typography.displayMedium
+                        )
+                        Surface(
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            shape = RoundedCornerShape(100.dp)
+                        ) {
+                            Text(
+                                text = "${filteredEntries.size} dishes",
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                            )
+                        }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Filled.CloudOff,
@@ -234,6 +252,7 @@ fun OfflineGuideScreen(
                         border = cardBorder,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .animateItem()
                             .testTag("guide_entry_${entry.id}")
                     ) {
                         Column(
@@ -317,13 +336,19 @@ fun OfflineGuideScreen(
                                     },
                                     modifier = Modifier.weight(1f)
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(17.dp)
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(stringResource(if (isEntrySpeaking) R.string.action_stop else R.string.action_listen))
+                                    if (isEntrySpeaking) {
+                                        SpeakingSoundwaveBars(barColor = MaterialTheme.colorScheme.onSecondaryContainer)
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(stringResource(R.string.action_stop))
+                                    } else {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(17.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(stringResource(R.string.action_listen))
+                                    }
                                 }
                                 OutlinedButton(
                                     onClick = {

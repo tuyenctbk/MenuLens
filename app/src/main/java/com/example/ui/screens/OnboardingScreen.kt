@@ -495,7 +495,7 @@ private fun OnboardingDietarySetupPage(
     ) {
         Box(
             modifier = Modifier
-                .size(72.dp)
+                .size(56.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.tertiaryContainer),
             contentAlignment = Alignment.Center
@@ -504,11 +504,11 @@ private fun OnboardingDietarySetupPage(
                 imageVector = Icons.Filled.HealthAndSafety,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(30.dp)
             )
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
 
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
@@ -519,29 +519,29 @@ private fun OnboardingDietarySetupPage(
                 text = "04 · PERSONAL ALLERGEN SHIELD",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
             )
         }
-
-        Spacer(Modifier.height(10.dp))
-
-        Text(
-            text = stringResource(R.string.onboard_p4_title),
-            style = MaterialTheme.typography.displayMedium,
-            textAlign = TextAlign.Center
-        )
 
         Spacer(Modifier.height(8.dp))
 
         Text(
+            text = stringResource(R.string.onboard_p4_title),
+            style = MaterialTheme.typography.headlineLarge,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(Modifier.height(6.dp))
+
+        Text(
             text = stringResource(R.string.onboard_p4_body),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 6.dp)
         )
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
 
         // Live Interactive Highlight Preview Card (updates instantly as user toggles chips below!)
         val samplePreviewDish = androidx.compose.runtime.remember {
@@ -650,7 +650,7 @@ private fun OnboardingDietarySetupPage(
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
 
         Card(
             shape = MaterialTheme.shapes.extraLarge,
@@ -659,8 +659,8 @@ private fun OnboardingDietarySetupPage(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -688,20 +688,20 @@ private fun OnboardingDietarySetupPage(
 
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     DietaryRestriction.entries.forEach { restriction ->
                         val selected = restriction in dietaryProfile.restrictions
                         FilterChip(
                             selected = selected,
                             onClick = { onToggleRestriction(restriction) },
-                            label = { Text(restriction.label) },
+                            label = { Text(restriction.label, style = MaterialTheme.typography.labelMedium) },
                             leadingIcon = if (selected) {
                                 {
                                     Icon(
                                         imageVector = Icons.Filled.Check,
                                         contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Modifier.size(15.dp)
                                     )
                                 }
                             } else null,
@@ -711,8 +711,8 @@ private fun OnboardingDietarySetupPage(
                 }
 
                 Text(
-                    text = "Saved instantly on-device via DataStore. You can add custom allergens like Sesame or MSG anytime under Dietary & Pass.",
-                    style = MaterialTheme.typography.labelSmall,
+                    text = "Saved privately on-device. Add custom allergens anytime under Dietary & Pass.",
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

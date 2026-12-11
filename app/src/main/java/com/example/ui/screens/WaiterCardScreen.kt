@@ -4,7 +4,14 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,6 +52,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -208,19 +216,51 @@ fun WaiterCardScreen(
                         )
                     }
 
-                    Text(
-                        text = fullWaiterText,
-                        style = MaterialTheme.typography.displayMedium.copy(
-                            fontSize = 28.sp,
-                            lineHeight = 38.sp,
-                            fontWeight = FontWeight.Bold
-                        ),
-                        color = Color(0xFF1A1411),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.testTag("waiter_card_local_text")
-                    )
+                    val textParts = fullWaiterText.split("\n\n", limit = 2)
+                    val primaryOrderLine = textParts.firstOrNull().orEmpty()
+                    val dietaryNotesBlock = textParts.getOrNull(1).orEmpty()
 
-                    if (payload.dish.orderPhrasePhonetic.isNotBlank()) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("waiter_card_local_text")
+                    ) {
+                        Text(
+                            text = primaryOrderLine,
+                            style = MaterialTheme.typography.displayMedium.copy(
+                                fontSize = 27.sp,
+                                lineHeight = 36.sp,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = Color(0xFF1A1411),
+                            textAlign = TextAlign.Center
+                        )
+                        if (dietaryNotesBlock.isNotBlank()) {
+                            HorizontalDivider(
+                                color = Color(0xFFE5D8C8),
+                                modifier = Modifier.padding(horizontal = 24.dp)
+                            )
+                            Text(
+                                text = dietaryNotesBlock,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontSize = 19.sp,
+                                    lineHeight = 28.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                ),
+                                color = Color(0xFF4A251A),
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+
+                    val hasExactSinglePhonetic = payload.quantity == 1 && !payload.requestMildSpice &&
+                        payload.dish.orderPhrasePhonetic.isNotBlank()
+                    val fallbackDishPhonetic = payload.dish.pronunciation.takeIf {
+                        it.isNotBlank() && it != payload.dish.localName
+                    }
+                    if (hasExactSinglePhonetic || !fallbackDishPhonetic.isNullOrBlank()) {
                         Surface(
                             color = Color(0xFFF3EAE0),
                             shape = RoundedCornerShape(12.dp),
@@ -231,13 +271,22 @@ fun WaiterCardScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Say it out loud:",
+                                    text = if (hasExactSinglePhonetic) {
+                                        "Say it out loud:"
+                                    } else {
+                                        "Dish pronunciation (tap Speak Order below for ${payload.quantity}×):"
+                                    },
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color(0xFF6B5D52)
+                                    color = Color(0xFF6B5D52),
+                                    textAlign = TextAlign.Center
                                 )
                                 Spacer(Modifier.height(2.dp))
                                 Text(
-                                    text = payload.dish.orderPhrasePhonetic,
+                                    text = if (hasExactSinglePhonetic) {
+                                        payload.dish.orderPhrasePhonetic
+                                    } else {
+                                        "/$fallbackDishPhonetic/"
+                                    },
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                                     color = Color(0xFF2E2620),
                                     textAlign = TextAlign.Center
@@ -359,6 +408,7 @@ fun WaiterCardScreen(
                         ) {
                             IconButton(
                                 onClick = { onQuantityChange(payload.quantity - 1) },
+                                enabled = payload.quantity > 1,
                                 modifier = Modifier
                                     .size(48.dp)
                                     .testTag("waiter_qty_minus")
@@ -366,17 +416,28 @@ fun WaiterCardScreen(
                                 Icon(
                                     imageVector = Icons.Filled.Remove,
                                     contentDescription = "Decrease order count",
-                                    tint = Color.White
+                                    tint = if (payload.quantity > 1) Color.White else Color.White.copy(alpha = 0.35f)
                                 )
                             }
-                            Text(
-                                text = "${payload.quantity}×",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = Color.White,
-                                modifier = Modifier.padding(horizontal = 8.dp)
-                            )
+                            AnimatedContent(
+                                targetState = payload.quantity,
+                                transitionSpec = {
+                                    val dir = if (targetState > initialState) 1 else -1
+                                    (slideInVertically(tween(180)) { dir * it / 2 } + fadeIn(tween(160))) togetherWith
+                                        (slideOutVertically(tween(150)) { -dir * it / 2 } + fadeOut(tween(130)))
+                                },
+                                label = "waiter_qty_counter"
+                            ) { qty ->
+                                Text(
+                                    text = "${qty}×",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 8.dp)
+                                )
+                            }
                             IconButton(
                                 onClick = { onQuantityChange(payload.quantity + 1) },
+                                enabled = payload.quantity < 8,
                                 modifier = Modifier
                                     .size(48.dp)
                                     .testTag("waiter_qty_plus")
@@ -384,7 +445,7 @@ fun WaiterCardScreen(
                                 Icon(
                                     imageVector = Icons.Filled.Add,
                                     contentDescription = "Increase order count",
-                                    tint = Color.White
+                                    tint = if (payload.quantity < 8) Color.White else Color.White.copy(alpha = 0.35f)
                                 )
                             }
                         }

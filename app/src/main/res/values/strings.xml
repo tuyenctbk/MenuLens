@@ -36,7 +36,7 @@
     <string name="status_caution">Caution</string>
     <string name="status_high_risk">High Risk</string>
     <string name="status_offline">Offline Mode</string>
-    <string name="status_online_cache">Offline-Ready Room DB</string>
+    <string name="status_online_cache">Offline-Ready</string>
     <string name="label_photo">Photo</string>
     <string name="label_ocr_saved">OCR Saved</string>
 

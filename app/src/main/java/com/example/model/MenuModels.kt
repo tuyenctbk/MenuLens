@@ -9,6 +9,8 @@ enum class DietaryRestriction(
     val id: String,
     val label: String,
     val shortLabel: String,
+    val riskConflictLabel: String,
+    val cautionIngredientLabel: String,
     val category: DietaryCategory,
     val watchedTriggersSummary: String,
     val matchingAllergenTags: Set<String>,
@@ -18,6 +20,8 @@ enum class DietaryRestriction(
         id = "GLUTEN_FREE",
         label = "Gluten-Free",
         shortLabel = "Gluten-Free",
+        riskConflictLabel = "Gluten",
+        cautionIngredientLabel = "gluten or soy sauce",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Wheat, barley, soy sauce, noodles, tempura batter",
         matchingAllergenTags = setOf("GLUTEN", "WHEAT"),
@@ -35,6 +39,8 @@ enum class DietaryRestriction(
         id = "PEANUT_NUT",
         label = "Nut-Free",
         shortLabel = "Nut-Free",
+        riskConflictLabel = "Nuts",
+        cautionIngredientLabel = "peanuts or tree nuts",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Peanuts, tree nuts, satay sauce, mole, nut oils",
         matchingAllergenTags = setOf("PEANUTS", "TREE_NUTS", "NUTS"),
@@ -52,6 +58,8 @@ enum class DietaryRestriction(
         id = "SHELLFISH_FISH",
         label = "Shellfish & Fish-Free",
         shortLabel = "No Seafood",
+        riskConflictLabel = "Seafood",
+        cautionIngredientLabel = "fish stock or seafood sauce",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Shrimp, crab, fish, bonito dashi, fish & oyster sauce",
         matchingAllergenTags = setOf("SHELLFISH", "FISH", "SEAFOOD"),
@@ -69,6 +77,8 @@ enum class DietaryRestriction(
         id = "DAIRY_FREE",
         label = "Dairy-Free",
         shortLabel = "Dairy-Free",
+        riskConflictLabel = "Dairy",
+        cautionIngredientLabel = "dairy or butter",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Milk, cheese, butter, cream, condensed milk, gelato",
         matchingAllergenTags = setOf("DAIRY", "MILK"),
@@ -86,6 +96,8 @@ enum class DietaryRestriction(
         id = "SOY_FREE",
         label = "Soy-Free",
         shortLabel = "Soy-Free",
+        riskConflictLabel = "Soy",
+        cautionIngredientLabel = "soy or miso",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Tofu, edamame, soy sauce, miso, kinako soy flour",
         matchingAllergenTags = setOf("SOY", "SOYA"),
@@ -103,6 +115,8 @@ enum class DietaryRestriction(
         id = "EGG_FREE",
         label = "Egg-Free",
         shortLabel = "Egg-Free",
+        riskConflictLabel = "Egg",
+        cautionIngredientLabel = "egg or mayo",
         category = DietaryCategory.ALLERGENS,
         watchedTriggersSummary = "Eggs, mayonnaise, egg noodles, custards, batters",
         matchingAllergenTags = setOf("EGGS", "EGG"),
@@ -120,6 +134,8 @@ enum class DietaryRestriction(
         id = "VEGAN",
         label = "Vegan",
         shortLabel = "Vegan",
+        riskConflictLabel = "Non-Vegan",
+        cautionIngredientLabel = "animal broth, egg, or dairy",
         category = DietaryCategory.LIFESTYLE,
         watchedTriggersSummary = "All meat, seafood, dairy, eggs, honey & animal broths",
         matchingAllergenTags = setOf("MEAT", "PORK", "BEEF", "CHICKEN", "FISH", "SHELLFISH", "SEAFOOD", "DAIRY", "EGGS"),
@@ -137,6 +153,8 @@ enum class DietaryRestriction(
         id = "VEGETARIAN",
         label = "Vegetarian",
         shortLabel = "Vegetarian",
+        riskConflictLabel = "Meat / Fish",
+        cautionIngredientLabel = "meat or fish stock",
         category = DietaryCategory.LIFESTYLE,
         watchedTriggersSummary = "Meat, poultry, fish, shellfish, lard & bone stocks",
         matchingAllergenTags = setOf("MEAT", "PORK", "BEEF", "CHICKEN", "FISH", "SHELLFISH", "SEAFOOD"),
@@ -154,6 +172,8 @@ enum class DietaryRestriction(
         id = "NO_PORK_HALAL",
         label = "No Pork / Halal-Aware",
         shortLabel = "No Pork",
+        riskConflictLabel = "Pork / Alcohol",
+        cautionIngredientLabel = "pork lard or cooking wine",
         category = DietaryCategory.LIFESTYLE,
         watchedTriggersSummary = "Pork, bacon, lard, tonkotsu broth & cooking alcohol",
         matchingAllergenTags = setOf("PORK", "ALCOHOL"),
@@ -171,6 +191,8 @@ enum class DietaryRestriction(
         id = "NO_ALCOHOL",
         label = "Alcohol-Free",
         shortLabel = "No Alcohol",
+        riskConflictLabel = "Alcohol",
+        cautionIngredientLabel = "cooking wine or mirin",
         category = DietaryCategory.LIFESTYLE,
         watchedTriggersSummary = "Wine reductions, sake, mirin, beer batters & spirits",
         matchingAllergenTags = setOf("ALCOHOL"),
@@ -270,6 +292,22 @@ fun localizedMildSpicePhrase(languageCode: String): String =
         "ko" -> "맵지 않게 해 주세요."
         else -> "Not spicy / mild, please."
     }
+
+fun localizedCustomAllergensPhrase(languageCode: String, customAllergens: Set<String>): String? {
+    val cleaned = customAllergens.map { it.trim() }.filter { it.isNotBlank() }.sorted()
+    if (cleaned.isEmpty()) return null
+    val joined = cleaned.joinToString(", ")
+    return when (languageCode.substringBefore("-").lowercase()) {
+        "ja" -> "また、$joined も食べられません。"
+        "vi" -> "Vui lòng không cho: $joined."
+        "es" -> "Por favor, sin: $joined."
+        "fr" -> "Merci d'éviter : $joined."
+        "it" -> "Per favore senza: $joined."
+        "th" -> "กรุณาไม่ใส่: $joined ครับ/ค่ะ"
+        "ko" -> "또한 $joined 재료는 빼 주세요."
+        else -> "Please avoid: $joined."
+    }
+}
 
 enum class SafetyStatus {
     SAFE,
@@ -478,7 +516,7 @@ data class DishItem(
 
         if (directMatches.isNotEmpty() || matchedCustoms.isNotEmpty()) {
             val parts = buildList {
-                directMatches.forEach { add(it.shortLabel.removePrefix("No ").removeSuffix("-Free")) }
+                directMatches.forEach { add(it.riskConflictLabel) }
                 matchedCustoms.forEach { add(it) }
             }
             return SafetyEvaluation(
@@ -510,7 +548,7 @@ data class DishItem(
                 return SafetyEvaluation(
                     status = SafetyStatus.CAUTION,
                     matchedRestrictions = cautionMatches,
-                    note = "Check kitchen: possible ${cautionMatches.joinToString { it.shortLabel.removePrefix("No ").removeSuffix("-Free").lowercase() }}"
+                    note = "Check kitchen: possible ${cautionMatches.joinToString { it.cautionIngredientLabel }}"
                 )
             }
         }
@@ -560,18 +598,7 @@ data class DishItem(
             orderedRestrictions.forEach { restriction ->
                 add(restriction.localizedAllergyPhrase(languageCode))
             }
-            if (customAllergens.isNotEmpty()) {
-                val joined = customAllergens.joinToString(", ")
-                val customNote = when (baseLang) {
-                    "ja" -> "また、$joined も食べられません。"
-                    "vi" -> "Vui lòng không cho: $joined."
-                    "es" -> "Por favor, sin: $joined."
-                    "fr" -> "Merci d'éviter : $joined."
-                    "it" -> "Per favore senza: $joined."
-                    else -> "Please avoid: $joined."
-                }
-                add(customNote)
-            }
+            localizedCustomAllergensPhrase(languageCode, customAllergens)?.let { add(it) }
         }.joinToString(" ")
 
         return if (tailNotes.isNotBlank()) "$baseOrder\n\n$tailNotes" else baseOrder

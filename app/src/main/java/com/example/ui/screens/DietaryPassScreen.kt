@@ -199,7 +199,11 @@ fun DietaryPassScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(Modifier.width(8.dp))
-                            Text("Allergen Switches, Custom Triggers & Preview")
+                            Text(
+                                text = "Customize Allergens & Waiter Preview",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }

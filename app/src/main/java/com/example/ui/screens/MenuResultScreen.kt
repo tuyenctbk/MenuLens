@@ -122,7 +122,7 @@ import com.example.ui.components.SpeakingSoundwaveBars
 import com.example.ui.components.SpiceIndicator
 import com.example.ui.theme.LocalDiningSafetyColors
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun MenuResultScreen(
     menu: ScannedMenu,
@@ -246,8 +246,15 @@ fun MenuResultScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
+                        val subtitleLine = remember(menu.cuisineType, menu.detectedLanguage) {
+                            if (menu.cuisineType.contains(menu.detectedLanguage, ignoreCase = true)) {
+                                menu.cuisineType
+                            } else {
+                                "${menu.cuisineType} · ${menu.detectedLanguage}"
+                            }
+                        }
                         Text(
-                            text = "${menu.cuisineType} · ${menu.detectedLanguage}",
+                            text = subtitleLine,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -327,50 +334,53 @@ fun MenuResultScreen(
                     }
                 }
 
-                // Graceful Quota / Failover / Cache Notice Banner
+                // Compact Quota / Failover / Cache Notice Strip
                 if (!menu.fallbackReason.isNullOrBlank()) {
                     item {
                         val isOffline = menu.engineUsed == AnalysisEngine.OFFLINE_CULTURAL_FALLBACK
-                        Card(
+                        Surface(
                             shape = MaterialTheme.shapes.large,
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isOffline) MaterialTheme.colorScheme.secondaryContainer
-                                else MaterialTheme.colorScheme.tertiaryContainer
+                            color = if (isOffline) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
+                            else MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f),
+                            border = BorderStroke(
+                                1.dp,
+                                if (isOffline) MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f)
+                                else MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f)
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("fallback_status_banner")
                         ) {
-                            Column(modifier = Modifier.padding(14.dp)) {
-                                Row(
-                                    verticalAlignment = Alignment.Top,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Info,
-                                        contentDescription = null,
-                                        tint = if (isOffline) MaterialTheme.colorScheme.onSecondaryContainer
-                                        else MaterialTheme.colorScheme.onTertiaryContainer,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Text(
-                                        text = menu.fallbackReason,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = if (isOffline) MaterialTheme.colorScheme.onSecondaryContainer
-                                        else MaterialTheme.colorScheme.onTertiaryContainer,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Info,
+                                    contentDescription = null,
+                                    tint = if (isOffline) MaterialTheme.colorScheme.onSecondaryContainer
+                                    else MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Text(
+                                    text = menu.fallbackReason,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (isOffline) MaterialTheme.colorScheme.onSecondaryContainer
+                                    else MaterialTheme.colorScheme.onTertiaryContainer,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
                                 if (isOffline) {
-                                    Spacer(Modifier.height(8.dp))
-                                    OutlinedButton(
+                                    TextButton(
                                         onClick = onOpenPassSettings,
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                         modifier = Modifier.testTag("banner_manage_pass_button")
                                     ) {
                                         Text(
-                                            text = "Pass & Resilience Settings",
-                                            style = MaterialTheme.typography.labelMedium
+                                            text = "Pass",
+                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                                         )
                                     }
                                 }
@@ -526,12 +536,12 @@ fun MenuResultScreen(
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = if (!menu.sourceImageUri.isNullOrBlank()) {
-                                                "Photo, OCR text & translations stored in Room for offline access"
+                                            text = if (!menu.sourceImageUri.isNullOrBlank() || menu.sampleDrawableName != null) {
+                                                "Photo, OCR text & translations saved on-device"
                                             } else {
-                                                "OCR text & translations stored in Room for offline access"
+                                                "OCR text & translations saved on-device"
                                             },
-                                            style = MaterialTheme.typography.labelSmall,
+                                            style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
@@ -678,32 +688,26 @@ fun MenuResultScreen(
                                         Text("Edit")
                                     }
                                 }
-                                Row(
+                                FlowRow(
                                     modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        ColorOverlayDotBadge(
-                                            label = "Safe $safeCount",
-                                            dotColor = safetyColors.safeContent,
-                                            containerColor = safetyColors.safeContainer
-                                        )
-                                        ColorOverlayDotBadge(
-                                            label = "Caution $cautionCount",
-                                            dotColor = safetyColors.cautionContent,
-                                            containerColor = safetyColors.cautionContainer
-                                        )
-                                        ColorOverlayDotBadge(
-                                            label = "Risk $highRiskCount",
-                                            dotColor = safetyColors.avoidContent,
-                                            containerColor = safetyColors.avoidContainer
-                                        )
-                                    }
+                                    ColorOverlayDotBadge(
+                                        label = "Safe $safeCount",
+                                        dotColor = safetyColors.safeContent,
+                                        containerColor = safetyColors.safeContainer
+                                    )
+                                    ColorOverlayDotBadge(
+                                        label = "Caution $cautionCount",
+                                        dotColor = safetyColors.cautionContent,
+                                        containerColor = safetyColors.cautionContainer
+                                    )
+                                    ColorOverlayDotBadge(
+                                        label = "Risk $highRiskCount",
+                                        dotColor = safetyColors.avoidContent,
+                                        containerColor = safetyColors.avoidContainer
+                                    )
                                     Surface(
                                         onClick = { showHighlightOverlays = !showHighlightOverlays },
                                         shape = RoundedCornerShape(100.dp),
@@ -717,7 +721,7 @@ fun MenuResultScreen(
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Filled.Layers,

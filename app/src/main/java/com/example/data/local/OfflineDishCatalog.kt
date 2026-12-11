@@ -382,6 +382,25 @@ object OfflineDishCatalog {
             orderPhrasePhonetic = "Chaw toy moht dee-ah goy kwoon."
         ),
         OfflineDishEntry(
+            id = "vi_banhxeo",
+            country = "Vietnam",
+            languageName = "Vietnamese",
+            languageCode = "vi-VN",
+            localName = "Bánh xèo miền Trung",
+            aliases = listOf("bánh xèo", "banh xeo"),
+            englishName = "Crispy Turmeric Sizzling Crepe",
+            pronunciation = "bahn seh-oh mee-en troong",
+            category = "Mains",
+            typicalPrice = "50.000đ",
+            culturalExplanation = "Named for the loud sizzle ('xèo') when turmeric-tinted rice batter hits a blazing skillet. Stuffed with shrimp, pork slices, and bean sprouts—tear a piece, wrap it in rice paper and leafy greens, and dip in tangy fish sauce.",
+            referenceVisualDescription = "Golden, lace-edged folded crepe bursting with plump prawns and crunchy bean sprouts, served beside crisp mustard greens, rice paper sheets, and sweet chili dipping sauce.",
+            hiddenIngredients = listOf("Dipping sauce uses fish sauce (nước mắm) or peanut-fermented soy sauce", "Contains both shrimp and pork belly", "Batter is rice flour (gluten-free) tinted with coconut milk"),
+            allergenTags = listOf("SHELLFISH", "PORK", "MEAT", "FISH", "PEANUTS"),
+            spiceLevel = 1,
+            orderPhraseLocal = "Cho tôi một phần bánh xèo miền Trung nhé.",
+            orderPhrasePhonetic = "Chaw toy moht fuhn bahn seh-oh mee-en troong nyeh."
+        ),
+        OfflineDishEntry(
             id = "vi_caphetrung",
             country = "Vietnam",
             languageName = "Vietnamese",
@@ -479,6 +498,26 @@ object OfflineDishCatalog {
             orderPhrasePhonetic = "Oo-nohs ehs-kee-tehs kohn poh-koh chee-leh, por fah-vor."
         ),
 
+        OfflineDishEntry(
+            id = "es_horchata",
+            country = "Mexico",
+            languageName = "Spanish",
+            languageCode = "es-MX",
+            localName = "Agua de Horchata con Tuna",
+            aliases = listOf("horchata", "agua de horchata"),
+            englishName = "Oaxacan Cinnamon Rice Drink with Prickly Pear",
+            pronunciation = "ah-gwah deh or-chah-tah kohn too-nah",
+            category = "Drinks",
+            typicalPrice = "$45 MXN",
+            culturalExplanation = "Oaxaca's festive signature agua fresca: chilled sweet rice-and-cinnamon milk crowned with vibrant magenta prickly pear cactus syrup, diced melon, and crushed pecans.",
+            referenceVisualDescription = "Tall frosted glass of creamy ivory cinnamon horchata marbled with ruby-pink cactus fruit juice and studded with crunchy nuts and cantaloupe cubes.",
+            hiddenIngredients = listOf("Often sweetened with evaporated or condensed milk (dairy)", "Oaxacan style is topped with crushed pecans or almonds (tree nuts)"),
+            allergenTags = listOf("DAIRY", "TREE_NUTS"),
+            spiceLevel = 0,
+            orderPhraseLocal = "Un vaso de agua de horchata con tuna, por favor.",
+            orderPhrasePhonetic = "Oon vah-soh deh ah-gwah deh or-chah-tah kohn too-nah, por fah-vor."
+        ),
+
         // FRANCE
         OfflineDishEntry(
             id = "fr_quenelle",
@@ -519,6 +558,25 @@ object OfflineDishCatalog {
             orderPhrasePhonetic = "Zhuh veh prahn-druh luh buhf boor-gee-nyohn, seel voo pleh."
         ),
         OfflineDishEntry(
+            id = "fr_salade_lyonnaise",
+            country = "France",
+            languageName = "French",
+            languageCode = "fr-FR",
+            localName = "Salade Lyonnaise",
+            aliases = listOf("salade lyonnaise", "lyonnaise"),
+            englishName = "Frisée Salad with Warm Lardons & Poached Egg",
+            pronunciation = "sah-lahd lee-oh-nehz",
+            category = "Starters",
+            typicalPrice = "14€",
+            culturalExplanation = "A classic Lyon bistro starter where crisp curly frisée lettuce is tossed in warm Dijon mustard vinaigrette with sizzling smoked bacon lardons, garlic croutons, and a runny poached egg that doubles as a rich dressing.",
+            referenceVisualDescription = "Generous mound of pale-green frisée topped with golden toasted bread cubes, glossy browned bacon bits, and a trembling poached egg ready to break.",
+            hiddenIngredients = listOf("Smoked pork bacon lardons", "Poached egg", "Wheat bread croutons & Dijon mustard vinaigrette"),
+            allergenTags = listOf("PORK", "MEAT", "EGGS", "GLUTEN"),
+            spiceLevel = 0,
+            orderPhraseLocal = "Je voudrais une salade lyonnaise en entrée, s'il vous plaît.",
+            orderPhrasePhonetic = "Zhuh voo-dreh oon sah-lahd lee-oh-nehz ahn ahn-tray, seel voo pleh."
+        ),
+        OfflineDishEntry(
             id = "fr_ratatouille",
             country = "France",
             languageName = "French",
@@ -536,6 +594,26 @@ object OfflineDishCatalog {
             spiceLevel = 0,
             orderPhraseLocal = "Une ratatouille provençale, s'il vous plaît.",
             orderPhrasePhonetic = "Oon rah-tah-too-yuh proh-vahn-sahl, seel voo pleh."
+        ),
+
+        OfflineDishEntry(
+            id = "fr_creme_brulee",
+            country = "France",
+            languageName = "French",
+            languageCode = "fr-FR",
+            localName = "Crème Brûlée à la Vanille",
+            aliases = listOf("crème brûlée", "creme brulee"),
+            englishName = "Caramelized Vanilla Bean Custard",
+            pronunciation = "krem broo-lay ah lah vah-nee",
+            category = "Desserts",
+            typicalPrice = "9€",
+            culturalExplanation = "Velvety chilled custard infused with Madagascar vanilla beans, sealed beneath a crackling glass-thin crust of torched amber caramel. Tap firmly with the back of your spoon to shatter the top.",
+            referenceVisualDescription = "Shallow porcelain ramekin with a gleaming amber-gold burnt sugar lid speckled with dark vanilla seeds underneath.",
+            hiddenIngredients = listOf("Heavy cream (dairy)", "Rich egg yolk custard base (naturally gluten-free)"),
+            allergenTags = listOf("DAIRY", "EGGS"),
+            spiceLevel = 0,
+            orderPhraseLocal = "Une crème brûlée à la vanille pour le dessert, s'il vous plaît.",
+            orderPhrasePhonetic = "Oon krem broo-lay ah lah vah-nee poor luh deh-sehr, seel voo pleh."
         ),
 
         // ITALY
@@ -559,6 +637,26 @@ object OfflineDishCatalog {
             orderPhrasePhonetic = "Vor-ray deh-lyee spah-get-tee ah-lah kar-boh-nah-rah."
         ),
 
+        OfflineDishEntry(
+            id = "it_tiramisu",
+            country = "Italy",
+            languageName = "Italian",
+            languageCode = "it-IT",
+            localName = "Tiramisù della Casa",
+            aliases = listOf("tiramisu", "tiramisù"),
+            englishName = "Espresso-Soaked Mascarpone Layer Dessert",
+            pronunciation = "tee-rah-mee-soo",
+            category = "Desserts",
+            typicalPrice = "8€",
+            culturalExplanation = "Literally 'pick me up': airy savoiardi sponge biscuits soaked in bold Italian espresso and layered with whipped mascarpone cream, dusted generously with unsweetened bitter cocoa.",
+            referenceVisualDescription = "Plump square slice showing alternating pale-ivory cream clouds and dark coffee-soaked sponge layers under a velvety cocoa blanket.",
+            hiddenIngredients = listOf("Mascarpone cream (dairy)", "Raw whipped egg yolks & wheat ladyfingers", "Traditional recipes often include Marsala wine or coffee liqueur (alcohol)"),
+            allergenTags = listOf("DAIRY", "EGGS", "GLUTEN", "ALCOHOL"),
+            spiceLevel = 0,
+            orderPhraseLocal = "Vorrei un tiramisù della casa, per favore.",
+            orderPhrasePhonetic = "Vor-ray oon tee-rah-mee-soo del-lah kah-zah, pehr fah-voh-reh."
+        ),
+
         // THAILAND
         OfflineDishEntry(
             id = "th_pad_kra_pao",
@@ -580,6 +678,26 @@ object OfflineDishCatalog {
             orderPhrasePhonetic = "Kaw paht grah-pow kai dow neung jahn, pet noy krap/kah."
         ),
 
+        OfflineDishEntry(
+            id = "th_pad_thai",
+            country = "Thailand",
+            languageName = "Thai",
+            languageCode = "th-TH",
+            localName = "ผัดไทยกุ้งสด",
+            aliases = listOf("pad thai", "ผัดไทย"),
+            englishName = "Tamarind Stir-Fried Rice Noodles with Prawns",
+            pronunciation = "paht tai goong soht",
+            category = "Mains",
+            typicalPrice = "110฿",
+            culturalExplanation = "Chewy thin rice noodles wok-tossed in sweet-tart tamarind glaze with fresh prawns, firm tofu cubes, pickled radish, and egg. Squeeze fresh lime and mix in crushed roasted peanuts from the side of the plate.",
+            referenceVisualDescription = "Tangled amber-glossy rice noodles studded with pink shrimp and garlic chives, flanked by raw bean sprouts, a lime wedge, and a pile of crushed peanuts.",
+            hiddenIngredients = listOf("Crushed roasted peanuts", "Dried shrimp & fish sauce in tamarind glaze", "Scrambled egg & tofu (soy); rice noodles are naturally gluten-free"),
+            allergenTags = listOf("SHELLFISH", "FISH", "PEANUTS", "EGGS", "SOY"),
+            spiceLevel = 1,
+            orderPhraseLocal = "ขอผัดไทยกุ้งสดหนึ่งจานครับ/ค่ะ",
+            orderPhrasePhonetic = "Kaw paht tai goong soht neung jahn krap/kah."
+        ),
+
         // KOREA
         OfflineDishEntry(
             id = "ko_bibimbap",
@@ -599,6 +717,25 @@ object OfflineDishCatalog {
             spiceLevel = 2,
             orderPhraseLocal = "돌솥비빔밥 하나 주세요.",
             orderPhrasePhonetic = "Dohl-soht bee-beem-bahp hah-nah joo-seh-yoh."
+        ),
+        OfflineDishEntry(
+            id = "ko_kimchi_jjigae",
+            country = "Korea",
+            languageName = "Korean",
+            languageCode = "ko-KR",
+            localName = "돼지고기 김치찌개",
+            aliases = listOf("kimchi jjigae", "김치찌개"),
+            englishName = "Bubbling Aged Kimchi & Pork Stew",
+            pronunciation = "keem-chee jee-geh",
+            category = "Mains",
+            typicalPrice = "₩10,000",
+            culturalExplanation = "Korea's beloved comforting stew simmered with tangy well-fermented napa cabbage kimchi, savory pork belly, silken tofu, and scallions in a crimson chili broth. Served roaring hot with a bowl of steamed rice.",
+            referenceVisualDescription = "Black earthenware pot bubbling vigorously with ruby-red broth, tender slices of pork, white tofu blocks, and green onion rings.",
+            hiddenIngredients = listOf("Traditional kimchi is fermented with salted shrimp (saeujeot) and anchovy fish sauce", "Pork belly & silken tofu (soy)"),
+            allergenTags = listOf("PORK", "MEAT", "SHELLFISH", "FISH", "SOY"),
+            spiceLevel = 2,
+            orderPhraseLocal = "김치찌개 하나 주세요.",
+            orderPhrasePhonetic = "Keem-chee jee-geh hah-nah joo-seh-yoh."
         )
     )
 

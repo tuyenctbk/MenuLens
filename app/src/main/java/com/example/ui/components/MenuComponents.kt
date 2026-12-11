@@ -1,6 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -44,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -462,6 +466,14 @@ fun EditorialDishCard(
                                 }
                             }
                         }
+                        val bookmarkScale by animateFloatAsState(
+                            targetValue = if (dish.isFavorite) 1.16f else 1f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            ),
+                            label = "bookmark_bounce"
+                        )
                         IconButton(
                             onClick = onFavoriteClick,
                             modifier = Modifier
@@ -471,7 +483,8 @@ fun EditorialDishCard(
                             Icon(
                                 imageVector = if (dish.isFavorite) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                                 contentDescription = if (dish.isFavorite) "Remove bookmark" else "Bookmark dish",
-                                tint = if (dish.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                tint = if (dish.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.scale(bookmarkScale)
                             )
                         }
                     }
@@ -492,10 +505,12 @@ fun EditorialDishCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                SafetyBadge(
-                    evaluation = evaluation,
-                    hasActiveProfile = hasProfile
-                )
+                if (!applyOverlay) {
+                    SafetyBadge(
+                        evaluation = evaluation,
+                        hasActiveProfile = hasProfile
+                    )
+                }
                 if (hasProfile && (evaluation.matchedRestrictions.isNotEmpty() || evaluation.matchedCustomTriggers.isNotEmpty())) {
                     val chipBg = if (evaluation.status == SafetyStatus.AVOID) {
                         safetyColors.avoidContainer

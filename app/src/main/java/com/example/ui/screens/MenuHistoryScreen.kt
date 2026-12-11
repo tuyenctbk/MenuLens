@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -44,10 +45,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -199,7 +202,7 @@ fun MenuHistoryScreen(
                         }
                     }
                     Text(
-                        text = "${savedMenus.size} · ${cachedTranslations.size}",
+                        text = "${savedMenus.size} saved ${if (savedMenus.size == 1) "menu" else "menus"} · ${cachedTranslations.size} cached ${if (cachedTranslations.size == 1) "dish" else "dishes"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -320,8 +323,16 @@ fun MenuHistoryScreen(
                         item {
                             EmptyHistoryCard(
                                 icon = Icons.Filled.History,
-                                title = stringResource(R.string.history_empty_title),
-                                subtitle = stringResource(R.string.history_empty_body),
+                                title = if (q.isBlank()) {
+                                    stringResource(R.string.history_empty_title)
+                                } else {
+                                    "No Matching Menus"
+                                },
+                                subtitle = if (q.isBlank()) {
+                                    stringResource(R.string.history_empty_body)
+                                } else {
+                                    "No saved menus matched \"$searchQuery\"."
+                                },
                                 actionLabel = stringResource(
                                     if (q.isBlank()) R.string.history_scan_first else R.string.action_reset
                                 ),
@@ -673,7 +684,7 @@ private fun MenuHistoryCard(
                         )
                         Text(
                             text = menu.diningEtiquetteTip,
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
@@ -862,40 +873,15 @@ private fun CachedTranslationCard(
                         )
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = onSpeakClick,
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        if (isSpeaking) {
-                            SpeakingSoundwaveBars(barColor = MaterialTheme.colorScheme.primary)
-                        } else {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Pronounce ${translation.localName}",
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                    FilledTonalIconButton(
-                        onClick = onWaiterCardClick,
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Fullscreen,
-                            contentDescription = "Open waiter card for ${translation.localName}"
-                        )
-                    }
-                    IconButton(
-                        onClick = onDeleteClick,
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.DeleteOutline,
-                            contentDescription = "Remove cached translation",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                IconButton(
+                    onClick = onDeleteClick,
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.DeleteOutline,
+                        contentDescription = "Remove cached translation",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
 
@@ -926,6 +912,43 @@ private fun CachedTranslationCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                FilledTonalButton(
+                    onClick = onSpeakClick,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    if (isSpeaking) {
+                        SpeakingSoundwaveBars(barColor = MaterialTheme.colorScheme.onSecondaryContainer)
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_stop))
+                    } else {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = "Pronounce ${translation.localName}",
+                            modifier = Modifier.size(17.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_listen))
+                    }
+                }
+                OutlinedButton(
+                    onClick = onWaiterCardClick,
+                    modifier = Modifier.weight(1.15f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Fullscreen,
+                        contentDescription = "Open waiter card for ${translation.localName}",
+                        modifier = Modifier.size(17.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.action_show_waiter))
                 }
             }
         }

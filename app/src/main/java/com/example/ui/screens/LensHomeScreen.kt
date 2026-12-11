@@ -441,9 +441,9 @@ fun LensHomeScreen(
                         )
                         Text(
                             text = if (isOnline) {
-                                "Runs live Gemini multimodal lens (or Room cache) · $cachedDishCount dishes cached offline"
+                                "Tap any menu for instant cultural notes & allergen checks · $cachedDishCount dishes cached offline"
                             } else {
-                                "Offline mode · Decoding from $cachedDishCount Room-cached dishes & local catalog"
+                                "Offline mode · Decoding from $cachedDishCount saved dishes & built-in cultural catalog"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -524,16 +524,38 @@ private fun SampleMenuPresetCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
                         text = preset.title,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
                     )
+                    Spacer(Modifier.width(6.dp))
+                    Surface(
+                        color = if (preset.hasRealPhotoDrawable) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        },
+                        contentColor = if (preset.hasRealPhotoDrawable) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        shape = RoundedCornerShape(100.dp)
+                    ) {
+                        Text(
+                            text = preset.languageCode.substringBefore("-").uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
                 }
                 Text(
                     text = "${preset.cityCountry} · ${preset.languageName}",
@@ -583,8 +605,8 @@ private fun PasteMenuDialog(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text(stringResource(R.string.onboard_optional)) },
-                    placeholder = { Text("Kyoto Ramen Bar") },
+                    label = { Text("Restaurant name (optional)") },
+                    placeholder = { Text("e.g. Kyoto Ramen Bar") },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -593,7 +615,7 @@ private fun PasteMenuDialog(
                 OutlinedTextField(
                     value = menuText,
                     onValueChange = { menuText = it },
-                    label = { Text(stringResource(R.string.home_paste_title)) },
+                    label = { Text("Dish names & prices") },
                     placeholder = { Text("親子丼 980円\nBún chả Hà Nội\nMole Negro con Pollo") },
                     minLines = 4,
                     maxLines = 7,
@@ -609,7 +631,7 @@ private fun PasteMenuDialog(
                 enabled = menuText.isNotBlank(),
                 modifier = Modifier.testTag("paste_submit_button")
             ) {
-                Text(stringResource(R.string.scanning_title))
+                Text("Decode Menu")
             }
         },
         dismissButton = {

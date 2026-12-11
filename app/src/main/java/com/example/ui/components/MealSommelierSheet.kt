@@ -183,7 +183,7 @@ fun PickMyMealBottomSheet(
                         if (!recommendation.note.isNullOrBlank()) {
                             Text(
                                 text = recommendation.note,
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
                         }

@@ -179,7 +179,21 @@ class MenuLensAiRepository {
         )
     }
 
+    private fun isFirebaseUnavailable(e: Throwable): Boolean {
+        if (e is IllegalStateException) {
+            val msg = e.message.orEmpty().lowercase()
+            if ("firebaseapp" in msg || "not initialized" in msg || "default firebase" in msg) {
+                return true
+            }
+        }
+        val cause = e.cause
+        return cause != null && cause !== e && isFirebaseUnavailable(cause)
+    }
+
     private fun isTransientOrQuotaFailure(e: Exception): Boolean {
+        if (isFirebaseUnavailable(e)) {
+            return true
+        }
         if (e is RequestTimeoutException || e is QuotaExceededException || e is UnknownHostException || e is IOException) {
             return true
         }
@@ -408,10 +422,13 @@ class MenuLensAiRepository {
         } catch (e: Exception) {
             if (isTransientOrQuotaFailure(e)) {
                 Log.w(TAG, "Upstream AI quota/network unavailable; activating Tier-4 Offline Cultural Fallback", e)
-                val reason = if (e is QuotaExceededException || e.message.orEmpty().contains("429") || e.message.orEmpty().contains("quota", ignoreCase = true)) {
-                    "Peak dinner rush (AI API quota reached)! Showing Instant Offline Translations, Allergen Flags & Local Audio. Tap any dish to retry deep AI."
-                } else {
-                    "No cloud AI connection right now — switched to Instant Offline Cultural Mode & Local Audio."
+                val reason = when {
+                    isFirebaseUnavailable(e) ->
+                        "Showing Instant Offline Cultural Mode, Allergen Shield & Local Audio (0 cloud credits used). Add a BYOK Gemini key in Pass & Settings for live cloud vision."
+                    e is QuotaExceededException || e.message.orEmpty().contains("429") || e.message.orEmpty().contains("quota", ignoreCase = true) ->
+                        "Peak dinner rush (AI API quota reached)! Showing Instant Offline Translations, Allergen Flags & Local Audio. Tap any dish to retry deep AI."
+                    else ->
+                        "No cloud AI connection right now — switched to Instant Offline Cultural Mode & Local Audio."
                 }
                 val offlineMenu = OfflineDishCatalog.analyzeOfflineMenu(
                     rawText = rawMenuText,
@@ -545,10 +562,13 @@ class MenuLensAiRepository {
             throw e
         } catch (e: Exception) {
             if (isTransientOrQuotaFailure(e)) {
-                Log.w(TAG, "Single dish hydration hit quota/network limit", e)
-                SingleDishHydrationOutcome.QuotaFallback(
+                Log.w(TAG, "Single dish hydration hit quota/network/config limit", e)
+                val msg = if (isFirebaseUnavailable(e)) {
+                    "Cloud AI isn't configured on this build — Waiter Card and local audio stay ready offline. You can add a BYOK Gemini key in Pass & Settings."
+                } else {
                     "AI quota is still busy — Waiter Card and local audio remain ready offline."
-                )
+                }
+                SingleDishHydrationOutcome.QuotaFallback(msg)
             } else {
                 Log.e(TAG, "Single dish hydration failed with non-transient error", e)
                 SingleDishHydrationOutcome.Error(e.localizedMessage ?: "Failed to decode dish.")

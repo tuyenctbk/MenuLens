@@ -2,9 +2,12 @@ package com.example.ui.screens
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.net.Uri
+import android.provider.Settings
 import android.util.Log
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
@@ -109,6 +112,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.model.DietaryProfile
@@ -147,17 +152,34 @@ fun CameraScannerScreen(
     BackHandler(onBack = onClose)
 
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
                 PackageManager.PERMISSION_GRANTED
         )
     }
+    var permissionDeniedOnce by remember { mutableStateOf(false) }
+
+    // Re-check camera permission when returning from system Settings
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasCameraPermission = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.CAMERA
+                ) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasCameraPermission = granted
+        if (!granted) permissionDeniedOnce = true
     }
 
     LaunchedEffect(Unit) {
@@ -168,7 +190,18 @@ fun CameraScannerScreen(
 
     if (!hasCameraPermission) {
         CameraPermissionFallback(
+            permissionDeniedOnce = permissionDeniedOnce,
             onRequestPermission = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+            onOpenAppSettings = {
+                val settingsIntent = Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", context.packageName, null)
+                ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                try {
+                    context.startActivity(settingsIntent)
+                } catch (_: Exception) {
+                }
+            },
             onTrySampleMenu = onTrySampleMenu,
             onClose = onClose,
             modifier = modifier
@@ -186,7 +219,9 @@ fun CameraScannerScreen(
 
 @Composable
 private fun CameraPermissionFallback(
+    permissionDeniedOnce: Boolean,
     onRequestPermission: () -> Unit,
+    onOpenAppSettings: () -> Unit,
     onTrySampleMenu: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
@@ -238,6 +273,17 @@ private fun CameraPermissionFallback(
                     .testTag("grant_camera_permission_button")
             ) {
                 Text(stringResource(R.string.camera_permission_grant))
+            }
+            if (permissionDeniedOnce) {
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = onOpenAppSettings,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("open_camera_settings_button")
+                ) {
+                    Text("Open App Settings")
+                }
             }
             Spacer(Modifier.height(10.dp))
             FilledTonalButton(
@@ -357,7 +403,10 @@ private fun LiveMenuCameraView(
     DisposableEffect(Unit) {
         onDispose {
             isDisposed = true
-            runCatching { cameraRef?.cameraControl?.enableTorch(false) }
+            try {
+                cameraRef?.cameraControl?.enableTorch(false)
+            } catch (_: Exception) {
+            }
             cameraProviderRef?.unbindAll()
         }
     }

@@ -37,14 +37,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -59,7 +59,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,7 +72,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -136,7 +140,7 @@ private data class NavDestination(
 private val Destinations = listOf(
     NavDestination(BottomTab.LENS, R.string.nav_lens, Icons.Filled.CameraAlt, Icons.Outlined.CameraAlt, "nav_lens"),
     NavDestination(BottomTab.SAVED, R.string.nav_saved, Icons.Filled.History, Icons.Outlined.History, "nav_saved"),
-    NavDestination(BottomTab.GUIDE, R.string.nav_guide, Icons.Filled.MenuBook, Icons.Outlined.MenuBook, "nav_guide"),
+    NavDestination(BottomTab.GUIDE, R.string.nav_guide, Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook, "nav_guide"),
     NavDestination(BottomTab.PROFILE, R.string.nav_profile, Icons.Filled.Shield, Icons.Outlined.Shield, "nav_profile")
 )
 
@@ -205,6 +209,18 @@ fun MenuLensApp(
         scanUiState is ScanUiState.Error -> ActiveScreenLayer.SCAN_ERROR
         scanUiState is ScanUiState.Ready -> ActiveScreenLayer.SCAN_READY
         else -> ActiveScreenLayer.HOME_TABS
+    }
+
+    // Keep system status/navigation bar icons legible on always-dark Camera & Waiter Card layers
+    val isDarkTheme = isSystemInDarkTheme()
+    val view = LocalView.current
+    val forceDarkSystemBars = activeLayer == ActiveScreenLayer.CAMERA || activeLayer == ActiveScreenLayer.WAITER_CARD
+    SideEffect {
+        val window = resolvedHostActivity?.window ?: return@SideEffect
+        val controller = WindowCompat.getInsetsController(window, view)
+        val useLightIcons = forceDarkSystemBars || isDarkTheme
+        controller.isAppearanceLightStatusBars = !useLightIcons
+        controller.isAppearanceLightNavigationBars = !useLightIcons
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
