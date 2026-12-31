@@ -125,4 +125,16 @@
     <string name="prompt_update_title">发现新版本</string>
     <string name="prompt_update_body">Google Play 已有新版 Menu Lens，带来更精准的菜单解读与离线菜品指南。</string>
     <string name="prompt_update_cta">立即更新</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">有可用更新</string>
+    <string name="in_app_update_available_desc">Google Play 上有新版本可用。</string>
+    <string name="in_app_update_btn_update">立即更新</string>
+    <string name="in_app_update_downloading">正在下载更新…</string>
+    <string name="in_app_update_downloading_progress">正在下载更新 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">更新已准备好安装</string>
+    <string name="in_app_update_ready_desc">重启应用以完成更新。</string>
+    <string name="in_app_update_btn_restart">重启</string>
+    <string name="in_app_update_btn_dismiss">关闭</string>
+    <string name="in_app_update_installing">正在安装更新…</string>
 </resources>
